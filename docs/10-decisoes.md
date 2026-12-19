@@ -1,0 +1,41 @@
+# 10. Registro de decisões
+
+Atualize este arquivo sempre que uma decisão for tomada. Quando uma sugestão for aprovada, mova-a para "Confirmadas", com a data.
+
+## Confirmadas
+
+| # | Decisão | Data |
+|---|---|---|
+| C1 | O produto é um app financeiro de nicho para motoristas e entregadores de aplicativo | 2026-12-17 |
+| C2 | O foco é mostrar o lucro real (faturamento menos custos), não só o faturamento | 2026-12-17 |
+| C3 | O modelo de negócio previsto é freemium com assinatura Pro (os detalhes estão em P2 e S5) | 2026-12-17 |
+| C4 | Stack técnica (resolve P1): React Native + TypeScript, com a estrutura do projeto player-2 (Redux Toolkit, React Navigation, styled-components, React Native Paper). Detalhes em `07-arquitetura-tecnica.md` | 2026-12-19 |
+| C5 | Analytics anônimo (resolve P4): Firebase Analytics + Crashlytics, sem login; usuários ativos e retenção medidos pelo ID de instalação do Firebase | 2026-12-19 |
+
+## Sugestões (aguardando aprovação)
+
+| # | Sugestão | Onde impacta |
+|---|---|---|
+| S1 | MVP 100% gratuito, sem anúncios e sem pagamento, focado em validar uso | 02, 08 |
+| S2 | Somente Android no MVP | 02, 07 |
+| S3 | Sem login e sem backend; dados locais com backup em arquivo JSON | 02, 03 (F8) |
+| S4 | Custo fixo rateado por dias planejados (padrão 26), descontado só em dias com turno | 03 (F5) |
+| S5 | Divisão grátis x Pro descrita em `08-futuro.md` | 08 |
+| S6 | O abastecimento não entra no lucro; o combustível é calculado por km rodado | 03 (F3) |
+| S7 | Valores padrão de consumo: carro 10 km/l, moto 35 km/l | 03 (F1) |
+| S8 | Cronograma de 8 semanas descrito em `09` | 09 |
+
+## Pendentes (decidir antes de implementar)
+
+| # | Questão | Opções | Bloqueia |
+|---|---|---|---|
+| P2 | Preço do Pro | R$ 9,90/mês (ideia inicial) ou R$ 7,90/mês + R$ 49,90/ano (sugestão) | Versão Pro |
+| P3 | Nome definitivo do app | "Rodou" é provisório; verificar disponibilidade na Play Store e no INPI | Publicação |
+| P5 | Canal do "Sugerir melhoria" | WhatsApp, formulário ou e-mail | F7 |
+| P6 | O que acontece com o histórico dos usuários do MVP quando o limite de 30 dias do Pro entrar? | Manter ilimitado para quem já usava, ou aplicar o limite com aviso | Versão Pro |
+| P7 | O público inclui entregadores de moto desde o início, ou só motoristas de carro? | Ambos (atual) ou só carro | F1, comunicação |
+| P8 | Lembrete diário (notificação) no MVP? | Fora do MVP (atual) ou incluir | 02 |
+
+## Observação
+
+P1 e P4 foram resolvidos em 2026-12-19 (C4 e C5). O ponto P7 é o mais importante de resolver antes do desenvolvimento, porque afeta o onboarding e a divulgação.

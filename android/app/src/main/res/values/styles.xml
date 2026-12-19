@@ -1,0 +1,24 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <!-- Customize your theme here. -->
+        <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
+        <!-- O app é sempre escuro: sem isto, com o celular em modo claro, o
+             Android desenha a hora e a bateria em preto sobre o fundo escuro. -->
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+    </style>
+
+    <!-- Splash (react-native-bootsplash), gerada a partir de assets/logo.svg
+         pelo script splash:generate do package.json. Rodar de novo reescreve
+         este arquivo e o AndroidManifest.xml inteiros, apagando comentários e
+         os itens de barra de sistema acima: depois, restaure os dois e
+         mantenha só o android:theme da MainActivity e os bootSplash* daqui. -->
+    <style name="BootTheme" parent="Theme.BootSplash">
+        <item name="darkContentBarsStyle">false</item>
+        <item name="bootSplashBackground">@color/bootsplash_background</item>
+        <item name="bootSplashLogo">@drawable/bootsplash_logo</item>
+        <item name="postBootSplashTheme">@style/AppTheme</item>
+    </style>
+</resources>

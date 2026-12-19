@@ -1,0 +1,7 @@
+<!-- Logo PROVISÓRIO (velocímetro simples), só para a splash funcionar. Troque
+     pelo logo definitivo e rode `yarn splash:generate`. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <path d="M40 170 A80 80 0 1 1 200 170" fill="none" stroke="#3DDC97" stroke-width="22" stroke-linecap="round"/>
+  <path d="M120 150 L170 85" stroke="#F2F5F3" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="120" cy="150" r="18" fill="#F2F5F3"/>
+</svg>

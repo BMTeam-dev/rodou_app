@@ -1,0 +1,4 @@
+<resources>
+    <!-- Mesma cor de src/configs/colors.ts (base.darkest): mude nos dois lugares. -->
+    <color name="bootsplash_background">#0E1512</color>
+</resources>

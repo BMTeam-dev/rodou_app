@@ -1,0 +1,14 @@
+import { TodayProps } from '../../navigation/props';
+import { EmptyState } from '../../shared/components/EmptyState';
+import { Screen } from './styles';
+
+// T3 (docs/05): card de lucro, indicadores e o botão iniciar/encerrar turno.
+function TodayScreen(_props: TodayProps) {
+  return (
+    <Screen>
+      <EmptyState icon="speedometer" title="Lucro de hoje" description="Em construção." />
+    </Screen>
+  );
+}
+
+export default TodayScreen;

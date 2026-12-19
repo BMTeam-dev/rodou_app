@@ -1,0 +1,54 @@
+import {
+  getAnalytics,
+  logEvent,
+  logScreenView,
+  setAnalyticsCollectionEnabled,
+} from '@react-native-firebase/analytics';
+
+// Eventos de docs/07-arquitetura-tecnica.md, que medem as hipóteses do MVP
+// (docs/02): uso diário, registros por semana, interesse no Pro. Uma função
+// por evento, nomes em snake_case (convenção do GA4/Firebase).
+//
+// Sem login, quem identifica o usuário é o `app_instance_id` que o próprio
+// Firebase gera por instalação: é com ele que saem usuários ativos e a
+// retenção D7/D30 (docs/09), sem precisar de `setUserId`.
+//
+// REGRA (docs/07): nenhum evento carrega valor financeiro nem dado pessoal -
+// só contagens, categorias e flags.
+const analyticsInstance = getAnalytics();
+
+type ProFeature = 'relatorios' | 'comparacao_plataformas' | 'exportar_pdf';
+
+export const analyticsService = {
+  // Liga/desliga a coleta (ex: opção de privacidade em Ajustes). Fica salvo
+  // pelo próprio Firebase entre aberturas do app.
+  setEnabled: (enabled: boolean) => setAnalyticsCollectionEnabled(analyticsInstance, enabled),
+
+  logAppOpened: () => logEvent(analyticsInstance, 'app_opened'),
+
+  // Padrão oficial de tela vista com React Navigation + Firebase Analytics
+  // (não é automático como em apps nativos puros - precisa chamar isso a
+  // cada troca de rota). Ver App.tsx (NavigationContainer onStateChange).
+  logScreenView: (screenName: string) =>
+    logScreenView(analyticsInstance, { screen_name: screenName, screen_class: screenName }),
+
+  logOnboardingCompleted: (params: { vehicle_type: 'carro' | 'moto'; has_fixed_cost: boolean; has_goal: boolean }) =>
+    logEvent(analyticsInstance, 'onboarding_concluido', params),
+
+  // H2 (docs/02): turnos registrados por usuário por semana.
+  logShiftStarted: () => logEvent(analyticsInstance, 'turno_iniciado'),
+  logShiftEnded: (params: { platforms_count: number }) => logEvent(analyticsInstance, 'turno_encerrado', params),
+  logQuickShift: (params: { platforms_count: number }) => logEvent(analyticsInstance, 'registro_rapido', params),
+
+  logRefuelRegistered: () => logEvent(analyticsInstance, 'abastecimento_registrado'),
+  logExpenseRegistered: (params: { category: string }) => logEvent(analyticsInstance, 'despesa_registrada', params),
+  logGoalSet: () => logEvent(analyticsInstance, 'meta_definida'),
+
+  // H4 (docs/02): interesse em recursos Pro (card "Em breve" + botão "Quero!").
+  logProFeatureWanted: (feature: ProFeature) =>
+    logEvent(analyticsInstance, 'clicou_quero_recurso_pro', { feature }),
+  logFeedbackOpened: () => logEvent(analyticsInstance, 'feedback_aberto'),
+
+  logBackupExported: () => logEvent(analyticsInstance, 'backup_exportado'),
+  logBackupImported: () => logEvent(analyticsInstance, 'backup_importado'),
+};

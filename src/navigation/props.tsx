@@ -1,0 +1,10 @@
+import { StackScreenProps, TabScreenProps } from './navigationTypes';
+
+// Uma linha por tela registrada em screensTypes.ts - é o que cada
+// Screen.tsx importa pra tipar suas props de `navigation`/`route`.
+export type WelcomeProps = StackScreenProps<'Welcome'>;
+export type OnboardingProps = StackScreenProps<'Onboarding'>;
+
+export type TodayProps = TabScreenProps<'Today'>;
+export type HistoryProps = TabScreenProps<'History'>;
+export type SettingsProps = TabScreenProps<'Settings'>;

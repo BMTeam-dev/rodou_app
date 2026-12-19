@@ -1,0 +1,156 @@
+# Rodou
+
+App Android para motoristas e entregadores de aplicativo verem o **lucro
+real** do dia. React Native (0.87.x, New Architecture), TypeScript, Redux
+Toolkit, React Navigation v7, styled-components/native, React Native Paper,
+Firebase Analytics + Crashlytics. A estrutura segue o padrão do projeto
+player-2 (BMTeam-dev/player-2).
+
+## Produto: leia `docs/` antes de implementar
+
+`docs/` é a **fonte de verdade** do produto (ver `README.md`). Antes de
+implementar uma funcionalidade, leia o trecho correspondente e respeite o
+status de cada item: **[Confirmado]** pode implementar; **[Sugestão]** e
+**[Pendente]** não, sem confirmação (`docs/10-decisoes.md`). Ao tomar uma
+decisão nova, registre-a em `docs/10-decisoes.md`. O `escopo-mvp.md` da raiz
+é só histórico.
+
+Restrições do MVP que moldam o código:
+
+- **Sem login, sem backend, 100% offline.** Os dados ficam no aparelho. Não
+  adicione Firebase Auth, Firestore nem Cloud Functions sem uma decisão
+  registrada.
+- **Dinheiro em centavos inteiros** (RG1), nunca `number` com casas decimais.
+  Use `shared/money.ts` para formatar e converter.
+- **Cálculos de lucro são funções puras com teste unitário obrigatório**
+  (docs/07). Nada de cálculo dentro de componente.
+- **Analytics sem valores financeiros nem dados pessoais** nos parâmetros.
+
+## Estrutura de pastas (`src/`)
+
+- `App.tsx` - bootstrap: Redux `Provider` + `PersistGate`,
+  `NavigationContainer` (com `screen_view` do Analytics a cada troca de
+  rota), `PaperProvider`. Não deveria crescer muito além disso.
+- `navigation/` - tudo relacionado a rotas:
+  - `screensTypes.ts` - uma entrada por tela, com os parâmetros que ela
+    recebe (ou `undefined`): `ScreensTypes` pro stack raiz, `TabsTypes`
+    pras 3 abas (Hoje, Histórico, Ajustes).
+  - `navigationTypes.ts` / `props.tsx` - tipos derivados de `screensTypes.ts`
+    pra cada tela importar suas próprias `Props` já tipadas.
+  - `index.tsx` - o `Stack.Navigator` raiz. Telas condicionais: sem
+    onboarding concluído mostra Boas-vindas/Onboarding; depois, as abas e
+    as telas empilhadas por cima delas.
+  - `MainTabs.tsx` - as abas.
+- `redux/` - um arquivo de slice por domínio, mais `types.ts` (shape de cada
+  slice), `store.ts` (monta o store e decide **o que persiste**) e
+  `storage.ts` (adapter MMKV do `redux-persist`). O redux guarda só flags e
+  preferências de app: **os dados do produto vão para o banco local**.
+- `services/` - lógica que fala com o mundo de fora (Firebase, banco local,
+  APIs nativas), sem depender de nenhuma tela. Hoje: `analytics/` e
+  `crashReporting/`. Services nunca importam de `features/`; a dependência é
+  sempre features → services.
+- `features/<nome>/` - uma tela (ou grupo pequeno de telas relacionadas) +
+  tudo que só ela usa.
+- `shared/` - utilitário genérico usado por mais de um service/feature, sem
+  depender de nenhum dos dois (ex: `money.ts`). `shared/components/` tem os
+  componentes visuais reaproveitados (`EmptyState`, `KeyboardAvoider`). Os
+  componentes listados em docs/05 (CardLucro, CampoDinheiro, BarraMeta...)
+  entram aqui.
+- `configs/` - paleta (`colors.ts`) e tema do Paper (`paperTheme.ts`), num
+  lugar só.
+
+Ainda não existem (criar quando a primeira funcionalidade precisar):
+
+- `domain/calculations/` - as fórmulas de docs/03 (F2.3, F5, F6) como
+  funções puras, com testes em `domain/calculations/__tests__/`. Ficam fora
+  de `features/` porque Hoje e Histórico usam as mesmas.
+- Banco local SQLite com migrações versionadas (docs/07). A biblioteca
+  ainda não foi escolhida; o acesso fica em `services/`, nunca direto nas
+  telas.
+
+## Como adicionar um módulo/feature novo
+
+Exemplo: a tela "Iniciar turno" (T4).
+
+1. Registre a tela em `navigation/screensTypes.ts`:
+   ```ts
+   export type ScreensTypes = {
+     // ...
+     StartShift: undefined; // T4
+   };
+   ```
+2. Adicione a linha em `navigation/props.tsx`:
+   ```ts
+   export type StartShiftProps = StackScreenProps<'StartShift'>;
+   ```
+   (se for uma aba, registre em `TabsTypes` e use `TabScreenProps`)
+3. Crie `src/features/shift/`:
+   - `styles.ts` - todo o styled-components do módulo, exportado por nome
+     (`Screen`, `Title` etc.).
+   - `StartShiftScreen.tsx` - o componente, recebendo `StartShiftProps`. Se
+     a lógica crescer (vários `useState`, efeitos, chamadas assíncronas),
+     extraia para um hook `useStartShift.ts` que a Screen só chama.
+   - Regras puras do módulo (validação de formulário etc.) em
+     `shiftRules.ts`, com teste em `__tests__/shiftRules.test.ts`.
+4. Registre a tela em `navigation/index.tsx`, dentro de um
+   `<Stack.Group screenOptions={withHeader}>` ao lado de `MainTabs`.
+5. Se a ação é um evento de docs/07, chame a função correspondente de
+   `analyticsService`.
+
+Nomes de código em inglês (`StartShift`, `Refuel`, `Expense`); textos da
+interface e comentários em português. A correspondência com os nomes de
+docs/05 fica no comentário da tela em `screensTypes.ts` (T1-T12).
+
+## Redux: o que persiste e por quê
+
+`redux/store.ts` decide isso explicitamente, em duas camadas:
+
+1. `whitelist: ['persisted']` - só o slice `persisted` sobrevive a fechar o
+   app.
+2. `createWhitelistFilter('persisted', ['onboardingCompleted'])` - mesmo
+   dentro do slice `persisted`, só os campos listados são salvos. Adicionar
+   um campo em `PersistedSlice` (`redux/types.ts`) SEM incluir o nome dele
+   nessa lista não tem efeito nenhum: ele nunca sai da memória.
+
+## Convenção de comentários
+
+Comentário só quando explica um **porquê** não óbvio: uma decisão de
+produto (cite o item de `docs/`), um workaround para um bug real de uma
+biblioteca, uma armadilha de API. Nunca o "o quê".
+
+## Comandos
+
+- `node .yarn/releases/yarn-3.6.4.cjs` (ou `corepack enable` + `yarn`) -
+  instala as dependências. Nunca `npm install`: ele gera um
+  `package-lock.json` e reescreve o `yarn.lock` em formato v1.
+- `yarn android` - roda no emulador/aparelho (com `yarn start` aberto).
+- `yarn test` / `yarn lint` / `yarn typecheck`.
+- `yarn splash:generate` - regenera a splash a partir de `assets/logo.svg`.
+  Reescreve `styles.xml`, `colors.xml` e `AndroidManifest.xml` apagando os
+  comentários: restaure os três depois (`git checkout` dos arquivos) e
+  mantenha só os PNGs gerados.
+
+## Limitações conhecidas
+
+- **`google-services.json` obrigatório**: o build Android falha sem
+  `android/app/google-services.json` (Firebase Console > Configurações do
+  projeto > app Android `com.bmteam.rodou`). Fica fora do git por padrão
+  (`.gitignore`).
+- **Só Android no MVP** (docs/02). A pasta `ios/` veio do template e não tem
+  Firebase configurado; não é mantida.
+- **Formulário com teclado no Android**: envolva o conteúdo com
+  `shared/components/KeyboardAvoider`, não com `KeyboardAvoidingView` direto
+  (edge-to-edge desliga o `adjustResize`; ver comentário no componente).
+- **Safe area**: o `SafeAreaView` em `App.tsx` já afasta todas as telas das
+  barras do sistema. Não envolva telas com outro `SafeAreaView` nem use
+  `useSafeAreaInsets` por conta própria: abaixo dele as insets são 0.
+- **Dependências com versão exata** (`@react-native-firebase/*` 26.4.0,
+  `@react-navigation/bottom-tabs` 7.20.0): cada módulo do RN Firebase exige
+  a MESMA versão do `app`, e o bottom-tabs mais novo exige um
+  `@react-navigation/native` mais novo. Atualize em bloco, nunca um só.
+- **Crashlytics não funciona em build de debug**: é um gate nativo
+  (`BuildConfig.DEBUG`). Ver comentário em
+  `services/crashReporting/crashReporting.service.ts`.
+- **Identificador `com.bmteam.rodou` e nome "Rodou" são provisórios**
+  (docs/10, P3). O `applicationId` não pode mudar depois do primeiro envio à
+  Play Store: troque antes, se o nome mudar.
