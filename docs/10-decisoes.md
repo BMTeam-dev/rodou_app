@@ -11,6 +11,7 @@ Atualize este arquivo sempre que uma decisão for tomada. Quando uma sugestão f
 | C3 | O modelo de negócio previsto é freemium com assinatura Pro (os detalhes estão em P2 e S5) | 2026-12-17 |
 | C4 | Stack técnica (resolve P1): React Native + TypeScript, com a estrutura do projeto player-2 (Redux Toolkit, React Navigation, styled-components, React Native Paper). Detalhes em `07-arquitetura-tecnica.md` | 2026-12-19 |
 | C5 | Analytics anônimo (resolve P4): Firebase Analytics + Crashlytics, sem login; usuários ativos e retenção medidos pelo ID de instalação do Firebase | 2026-12-19 |
+| C6 | Biblioteca de SQLite: `@op-engineering/op-sqlite` (JSI, New Architecture, sem dependência do Expo, MIT). Validada no RN 0.87.1 com o SQLite 3.55.0. Migrações versionadas próprias, via `PRAGMA user_version`. Alternativa, se der problema: `react-native-nitro-sqlite` | 2026-12-20 |
 
 ## Sugestões (aguardando aprovação)
 

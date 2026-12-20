@@ -17,7 +17,7 @@
 | Camada | Escolha |
 |---|---|
 | Framework | React Native 0.87 (New Architecture) + TypeScript |
-| Banco local | SQLite, biblioteca a definir [Pendente] |
+| Banco local | SQLite com `@op-engineering/op-sqlite` (C6) |
 | Estado de app | Redux Toolkit + redux-persist (MMKV), só para flags e preferências |
 | Navegação | React Navigation 7 (stack + abas) |
 | Interface | React Native Paper + styled-components |
