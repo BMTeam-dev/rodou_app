@@ -7,6 +7,9 @@ import { useAppSelector } from '../redux/store';
 // Screens
 import WelcomeScreen from '../features/welcome/WelcomeScreen';
 import OnboardingScreen from '../features/onboarding/OnboardingScreen';
+import QuickShiftScreen from '../features/shift/QuickShiftScreen';
+import RefuelScreen from '../features/refuel/RefuelScreen';
+import ExpenseScreen from '../features/expenses/ExpenseScreen';
 import { MainTabs } from './MainTabs';
 import { colors } from '../configs/colors';
 
@@ -38,10 +41,15 @@ export function Routes() {
           />
         </>
       ) : (
-        // Telas empilhadas por cima das abas (turno, abastecimento, despesa,
-        // detalhe do dia...) entram aqui, num
-        // <Stack.Group screenOptions={withHeader}> ao lado de MainTabs.
-        <Stack.Screen name="MainTabs" component={MainTabs} />
+        <>
+          <Stack.Screen name="MainTabs" component={MainTabs} />
+          {/* Telas empilhadas por cima das abas (registros, detalhe do dia...). */}
+          <Stack.Group screenOptions={withHeader}>
+            <Stack.Screen name="QuickShift" component={QuickShiftScreen} options={{ title: 'Turno já encerrado' }} />
+            <Stack.Screen name="Refuel" component={RefuelScreen} options={{ title: 'Abastecimento' }} />
+            <Stack.Screen name="Expense" component={ExpenseScreen} options={{ title: 'Despesa' }} />
+          </Stack.Group>
+        </>
       )}
     </Stack.Navigator>
   );

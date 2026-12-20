@@ -86,7 +86,7 @@ uma decisão **P**, confirme a decisão em `docs/10-decisoes.md`.
 
 ## Bloco 3: Registros (semana 2)
 
-- [ ] **18.** 🤖 Botão flutuante "+" em Hoje e Histórico: Turno já encerrado | Abastecimento | Despesa
+- [x] **18.** 🤖 Botão flutuante "+" em Hoje e Histórico: Turno já encerrado | Abastecimento | Despesa (20/12/2026, decisões em `docs/tarefas/18-botao-adicionar.md`)
 - [ ] **19.** 🤖 Iniciar turno (T4 / F2.1)
   - [ ] km inicial pré-preenchido com o último km final; hora de início automática
   - [ ] Bloquear um segundo turno com um já em andamento

@@ -54,7 +54,9 @@ Restrições do MVP que moldam o código:
   `crashReporting/` e `database/`. Services nunca importam de `features/`; a dependência é
   sempre features → services.
 - `features/<nome>/` - uma tela (ou grupo pequeno de telas relacionadas) +
-  tudo que só ela usa.
+  tudo que só ela usa. `features/records/AddRecordButton` é o "+" de Hoje e
+  Histórico; as telas que ele abre (`QuickShift`, `Refuel`, `Expense`) já
+  estão registradas na navegação.
 - `shared/` - utilitário genérico usado por mais de um service/feature, sem
   depender de nenhum dos dois (ex: `money.ts`). `shared/components/` tem os
   componentes visuais reaproveitados: `EmptyState`, `KeyboardAvoider` e os

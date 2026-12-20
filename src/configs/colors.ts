@@ -36,5 +36,7 @@ export const colors = {
     invisible: 'rgba(86, 105, 95, 0.04)',
     semiTransparent: 'rgba(86, 105, 95, 0.16)',
     opaque: 'rgba(86, 105, 95, 0.4)',
+    // Fundo (`base.darkest`) quase opaco, atrás de menus abertos por cima da tela
+    backdrop: 'rgba(14, 21, 18, 0.9)',
   },
 };
