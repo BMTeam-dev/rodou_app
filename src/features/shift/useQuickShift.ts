@@ -10,13 +10,9 @@ import type { Cents } from '../../shared/money';
 import {
   buildQuickInput,
   quickDurationMinutes,
-  recentDays,
   validateQuickShift,
   type QuickShiftErrors,
 } from './shiftRules';
-
-export const OTHER_DAY = 'outro';
-export type DayChoice = LocalDate | typeof OTHER_DAY;
 
 type LoadState = { status: 'loading' } | { status: 'ready'; config: AppConfig } | { status: 'failed' };
 
@@ -27,8 +23,7 @@ export function useQuickShift(onSaved: () => void) {
   // passar com a tela aberta.
   const todayDate = useMemo(() => today(), []);
   const [load, setLoad] = useState<LoadState>({ status: 'loading' });
-  const [dayChoice, setDayChoice] = useState<DayChoice>(todayDate);
-  const [otherDate, setOtherDate] = useState<LocalDate | null>(null);
+  const [date, setDate] = useState<LocalDate | null>(todayDate);
   const [hours, setHours] = useState<number | null>(null);
   const [minutes, setMinutes] = useState<number | null>(null);
   const [kmDriven, setKmDriven] = useState<number | null>(null);
@@ -68,7 +63,7 @@ export function useQuickShift(onSaved: () => void) {
       return;
     }
     const form = {
-      date: dayChoice === OTHER_DAY ? otherDate : dayChoice,
+      date,
       hours,
       minutes,
       kmDriven,
@@ -106,14 +101,8 @@ export function useQuickShift(onSaved: () => void) {
   return {
     load,
     todayDate,
-    dayOptions: recentDays(todayDate),
-    dayChoice,
-    changeDayChoice: (choice: DayChoice) => {
-      setDayChoice(choice);
-      clearError('date');
-    },
-    changeOtherDate: (date: LocalDate | null) => {
-      setOtherDate(date);
+    changeDate: (value: LocalDate | null) => {
+      setDate(value);
       clearError('date');
     },
     hours,

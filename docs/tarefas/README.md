@@ -26,3 +26,4 @@ fora ou pendente, e como foi verificado.
 | 19. Iniciar turno | [19-iniciar-turno.md](19-iniciar-turno.md) |
 | 20. Encerrar turno | [20-encerrar-turno.md](20-encerrar-turno.md) |
 | 21. Turno já encerrado | [21-turno-ja-encerrado.md](21-turno-ja-encerrado.md) |
+| 22. Abastecimento | [22-abastecimento.md](22-abastecimento.md) |

@@ -1,16 +1,14 @@
 import { StyleSheet } from 'react-native';
 import { Button, HelperText } from 'react-native-paper';
 import type { QuickShiftProps } from '../../navigation/props';
-import { ChipSelector } from '../../shared/components/ChipSelector';
-import { DateField } from '../../shared/components/DateField';
+import { DayPicker } from '../../shared/components/DayPicker';
 import { EmptyState } from '../../shared/components/EmptyState';
 import { KeyboardAvoider } from '../../shared/components/KeyboardAvoider';
 import { MoneyField } from '../../shared/components/MoneyField';
 import { NumberField } from '../../shared/components/NumberField';
 import { PLATFORM_LABELS } from '../onboarding/onboardingOptions';
-import { dayChipLabel } from './shiftRules';
 import { Body, Footer, Hint, Question, Row, RowItem, Screen, Section } from './styles';
-import { OTHER_DAY, useQuickShift, type DayChoice } from './useQuickShift';
+import { useQuickShift } from './useQuickShift';
 
 // T6 / F2.2 (docs/03, 04 e 05): turno que já terminou e não foi registrado
 // ao vivo (fluxo 3). Sem hora de início e fim (docs/09).
@@ -34,15 +32,6 @@ function QuickShiftScreen({ navigation }: QuickShiftProps) {
     );
   }
 
-  const dayOptions = [
-    ...quick.dayOptions.map(day => ({
-      value: day as DayChoice,
-      label: dayChipLabel(day, quick.todayDate),
-      icon: 'calendar',
-    })),
-    { value: OTHER_DAY as DayChoice, label: 'Outro dia', icon: 'calendar-search' },
-  ];
-
   return (
     <Screen>
       <KeyboardAvoider>
@@ -51,11 +40,7 @@ function QuickShiftScreen({ navigation }: QuickShiftProps) {
             <Question variant="titleLarge" accessibilityRole="header">
               Que dia foi o turno?
             </Question>
-            <ChipSelector options={dayOptions} value={quick.dayChoice} onChange={quick.changeDayChoice} />
-            {quick.dayChoice === OTHER_DAY && (
-              <DateField label="Data" onChangeValue={quick.changeOtherDate} error={errors.date} autoFocus />
-            )}
-            {quick.dayChoice !== OTHER_DAY && !!errors.date && <HelperText type="error">{errors.date}</HelperText>}
+            <DayPicker todayDate={quick.todayDate} onChangeDate={quick.changeDate} error={errors.date} />
           </Section>
 
           <Section>

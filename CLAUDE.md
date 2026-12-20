@@ -63,8 +63,9 @@ Restrições do MVP que moldam o código:
   de docs/05 com nome em inglês (`MoneyField` = CampoDinheiro, `NumberField`
   = CampoNumero, `Indicator`, `ProfitCard` = CardLucro, `ChipSelector` =
   SeletorCategoria, `ConfirmDialog`) `TimeField` (hora "HH:MM" pelo
-  teclado, com `shared/clockTime.ts`) e `DateField` (data "DD/MM/AAAA", com
-  `shared/dateInput.ts`). Sem seletor nativo de data/hora. Campo de dinheiro ou número em tela
+  teclado, com `shared/clockTime.ts`), `DateField` (data "DD/MM/AAAA", com
+  `shared/dateInput.ts`) e `DayPicker` (dia de um registro: Hoje, Ontem...
+  e "Outro dia", com `shared/dayChoice.ts`). Sem seletor nativo de data/hora. Campo de dinheiro ou número em tela
   usa esses, nunca um `TextInput` com conversão própria. Os que faltam
   (BarraMeta, ItemDia, CardEmBreve) entram aqui também.
 - `configs/` - paleta (`colors.ts`) e tema do Paper (`paperTheme.ts`), num
@@ -72,6 +73,8 @@ Restrições do MVP que moldam o código:
 - `domain/calculations/` - as fórmulas de docs/03 como funções puras
   (decisões em `docs/tarefas/13-calculos.md`). Ficam fora de `features/`
   porque Hoje e Histórico usam as mesmas; dependem só de `shared/`.
+  - `refuelUnitPriceCents` (F3): preço novo do combustível a cada
+    abastecimento, gravado com `refuels.createUpdatingFuelPrice`.
   - `shiftFuelCostCents` (F2.3): chamada ao encerrar/salvar e ao editar o km
     de um turno, sempre com o snapshot de preço e consumo do próprio turno.
   - `summarizeDay` (F5) e `summarizePeriod` (F6) recebem direto os `Shift` e

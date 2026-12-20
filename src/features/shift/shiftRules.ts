@@ -4,8 +4,8 @@ import type {
   CloseShiftInput,
   QuickShiftInput,
 } from '../../services/database/shiftRepository';
-import { addDays } from '../../shared/calendar';
-import { formatClock, formatDayLabel } from '../../shared/clockTime';
+import { formatClock } from '../../shared/clockTime';
+import { validatePastDate } from '../../shared/dayChoice';
 import type { LocalDate } from '../../shared/localDateTime';
 import type { Cents } from '../../shared/money';
 
@@ -85,21 +85,6 @@ export function buildCloseInput(params: {
 
 // --- Registro rápido (F2.2) ---
 
-// Dias oferecidos em botões, de hoje para trás. O caso comum é registrar o
-// turno de hoje ou de ontem; dias mais antigos vão por "Outro dia".
-export const RECENT_DAYS = 7;
-
-export function recentDays(todayDate: LocalDate, count = RECENT_DAYS): LocalDate[] {
-  return Array.from({ length: count }, (_, index) => addDays(todayDate, -index));
-}
-
-export function dayChipLabel(date: LocalDate, todayDate: LocalDate): string {
-  if (date === todayDate) {
-    return 'Hoje';
-  }
-  return date === addDays(todayDate, -1) ? 'Ontem' : formatDayLabel(date);
-}
-
 export type QuickShiftForm = {
   date: LocalDate | null;
   hours: number | null;
@@ -118,10 +103,9 @@ export function quickDurationMinutes(form: Pick<QuickShiftForm, 'hours' | 'minut
 // registro rápido é de um turno que já terminou.
 export function validateQuickShift(form: QuickShiftForm, todayDate: LocalDate): QuickShiftErrors {
   const errors: QuickShiftErrors = {};
-  if (!form.date) {
-    errors.date = 'Escolha o dia do turno.';
-  } else if (form.date > todayDate) {
-    errors.date = 'O dia não pode ser depois de hoje.';
+  const dateError = validatePastDate(form.date, todayDate);
+  if (dateError) {
+    errors.date = dateError;
   }
   if (form.minutes !== null && form.minutes > 59) {
     errors.duration = 'Os minutos vão de 0 a 59.';

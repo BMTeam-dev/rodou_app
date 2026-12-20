@@ -33,9 +33,42 @@ describe('abastecimento', () => {
     await expect(repos.refuels.getById(created.id)).rejects.toMatchObject({ code: 'NOT_FOUND' });
   });
 
-  it('não altera a configuração (o preço é atualizado por quem orquestra o F3)', async () => {
+  it('create não altera a configuração', async () => {
     await repos.refuels.create(refuel);
     expect(await repos.config.get()).toBeNull();
+  });
+
+  describe('createUpdatingFuelPrice (F3)', () => {
+    const config = {
+      vehicleType: 'carro',
+      fuelType: 'gasolina',
+      averageConsumptionTenths: 100,
+      fuelPriceCents: 660,
+      platforms: ['uber'],
+      fixedMonthlyCostCents: 0,
+      plannedDaysPerMonth: 26,
+      monthlyGoalCents: null,
+      onboardingCompleted: true,
+    } as const;
+
+    it('grava o abastecimento e o preço novo', async () => {
+      await repos.config.save({ ...config, platforms: [...config.platforms] });
+      const created = await repos.refuels.createUpdatingFuelPrice(refuel, 629);
+      expect(await repos.refuels.getById(created.id)).toEqual(created);
+      expect((await repos.config.get())?.fuelPriceCents).toBe(629);
+    });
+
+    it('sem configuração, não grava nada', async () => {
+      await expect(repos.refuels.createUpdatingFuelPrice(refuel, 629)).rejects.toMatchObject({ code: 'NOT_FOUND' });
+      expect(await repos.refuels.listByDateRange('2026-01-01', '2026-12-31')).toEqual([]);
+    });
+
+    it('se o preço for recusado pelo banco, o abastecimento também não fica', async () => {
+      await repos.config.save({ ...config, platforms: [...config.platforms] });
+      await expect(repos.refuels.createUpdatingFuelPrice(refuel, 0)).rejects.toThrow();
+      expect(await repos.refuels.listByDateRange('2026-01-01', '2026-12-31')).toEqual([]);
+      expect((await repos.config.get())?.fuelPriceCents).toBe(660);
+    });
   });
 
   it('avisa quando o registro não existe', async () => {
