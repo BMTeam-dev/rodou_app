@@ -19,5 +19,18 @@ export const paperTheme = {
     onSurface: colors.auxiliary.white,
     onSurfaceVariant: colors.auxiliary.neutral,
     outline: colors.transparency.opaque,
+    // Sem estes, chips e diálogos herdam o lilás do MD3DarkTheme, fora da
+    // paleta. Dialog usa elevation.level3; Chip, secondaryContainer.
+    secondaryContainer: colors.base.primary,
+    onSecondaryContainer: colors.auxiliary.white,
+    surfaceVariant: colors.base.tertiary,
+    elevation: {
+      ...MD3DarkTheme.colors.elevation,
+      level1: colors.base.tertiary,
+      level2: colors.base.tertiary,
+      level3: colors.base.primary,
+      level4: colors.base.primary,
+      level5: colors.base.primary,
+    },
   },
 };

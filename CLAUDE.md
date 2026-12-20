@@ -57,9 +57,12 @@ Restrições do MVP que moldam o código:
   tudo que só ela usa.
 - `shared/` - utilitário genérico usado por mais de um service/feature, sem
   depender de nenhum dos dois (ex: `money.ts`). `shared/components/` tem os
-  componentes visuais reaproveitados (`EmptyState`, `KeyboardAvoider`). Os
-  componentes listados em docs/05 (CardLucro, CampoDinheiro, BarraMeta...)
-  entram aqui.
+  componentes visuais reaproveitados: `EmptyState`, `KeyboardAvoider` e os
+  de docs/05 com nome em inglês (`MoneyField` = CampoDinheiro, `NumberField`
+  = CampoNumero, `Indicator`, `ProfitCard` = CardLucro, `ChipSelector` =
+  SeletorCategoria, `ConfirmDialog`). Campo de dinheiro ou número em tela
+  usa esses, nunca um `TextInput` com conversão própria. Os que faltam
+  (BarraMeta, ItemDia, CardEmBreve) entram aqui também.
 - `configs/` - paleta (`colors.ts`) e tema do Paper (`paperTheme.ts`), num
   lugar só.
 

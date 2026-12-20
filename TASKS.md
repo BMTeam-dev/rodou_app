@@ -51,10 +51,10 @@ uma decisão **P**, confirme a decisão em `docs/10-decisoes.md`.
   - [x] Geração de `uuid` e datas ISO 8601 no fuso local
 - [x] **9.** 🤖 Repositórios (services) por entidade, com as telas sem acesso direto ao banco (20/12/2026, decisões em `docs/tarefas/09-repositorios.md`)
 - [x] **10.** 🤖 Funções de data em `shared/`: "dia" do registro pela data local do início (RG3), semana segunda–domingo e mês civil (F6) (20/12/2026, decisões em `docs/tarefas/10-funcoes-de-data.md`)
-- [ ] **11.** 🤖 Componentes base em `shared/components/` (`docs/05`):
-  - [ ] `CampoDinheiro` (máscara `R$ 0,00`, retorna centavos; usa `shared/money.ts`)
-  - [ ] `CampoNumero` (km, litros, consumo)
-  - [ ] `Indicador`, `CardLucro` (verde/vermelho), `SeletorCategoria`, `DialogoConfirmacao`
+- [x] **11.** 🤖 Componentes base em `shared/components/` (`docs/05`) (20/12/2026, decisões em `docs/tarefas/11-componentes-base.md`):
+  - [x] `CampoDinheiro` (máscara `R$ 0,00`, retorna centavos; usa `shared/money.ts`)
+  - [x] `CampoNumero` (km, litros, consumo)
+  - [x] `Indicador`, `CardLucro` (verde/vermelho), `SeletorCategoria`, `DialogoConfirmacao`
 - [ ] **12.** 👤 Decidir sobre o **[Sugestão]** de tema escuro e o mínimo Android 8.0 (API 26; hoje o projeto usa API 24)
 
 ---

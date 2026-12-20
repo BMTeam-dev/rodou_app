@@ -28,3 +28,14 @@ export function parseToCents(text: string): Cents | null {
   const [reais, centavos = '0'] = cleaned.split(',');
   return Number(reais) * 100 + Number(centavos.padEnd(2, '0'));
 }
+
+// Cor do CardLucro (docs/05): verde se positivo, vermelho se negativo. Zero
+// não é lucro nem prejuízo e fica neutro.
+export type MoneyTone = 'profit' | 'loss' | 'neutral';
+
+export function moneyTone(cents: Cents): MoneyTone {
+  if (cents > 0) {
+    return 'profit';
+  }
+  return cents < 0 ? 'loss' : 'neutral';
+}
