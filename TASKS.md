@@ -44,11 +44,11 @@ uma decisão **P**, confirme a decisão em `docs/10-decisoes.md`.
   - [ ] Ativar Analytics e Crashlytics no console
   - [ ] 👤 Rodar o app num aparelho ou emulador e conferir no DebugView do Analytics que `app_opened` e `screen_view` chegam
 - [x] **7.** 🤖 Escolher a biblioteca de SQLite para RN 0.87 (New Architecture), registrar a decisão em `docs/10` e atualizar `docs/07`: `op-sqlite` (C6, 20/12/2026)
-- [ ] **8.** 🤖 Criar a camada de banco local em `src/services/database/`
-  - [ ] Migrações versionadas (tabela de versão + migração 1)
-  - [ ] Tabelas de `docs/06`: `configuracao`, `turno`, `ganho_plataforma` (cascata), `abastecimento`, `despesa`
-  - [ ] Restrições: no máximo um turno em andamento; um ganho por par (turno, plataforma)
-  - [ ] Geração de `uuid` e datas ISO 8601 no fuso local
+- [x] **8.** 🤖 Criar a camada de banco local em `src/services/database/` (20/12/2026, decisões em `docs/tarefas/08-banco-local.md`)
+  - [x] Migrações versionadas (`PRAGMA user_version` + migração 1)
+  - [x] Tabelas de `docs/06`: `configuracao`, `turno`, `ganho_plataforma` (cascata), `abastecimento`, `despesa`
+  - [x] Restrições: no máximo um turno em andamento; um ganho por par (turno, plataforma)
+  - [x] Geração de `uuid` e datas ISO 8601 no fuso local
 - [ ] **9.** 🤖 Repositórios (services) por entidade, com as telas sem acesso direto ao banco
 - [ ] **10.** 🤖 Funções de data em `shared/`: "dia" do registro pela data local do início (RG3), semana segunda–domingo e mês civil (F6)
 - [ ] **11.** 🤖 Componentes base em `shared/components/` (`docs/05`):

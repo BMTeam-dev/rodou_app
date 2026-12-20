@@ -72,6 +72,14 @@ Regra: no máximo um registro por par (turno, plataforma).
 | descricao | texto (até 100) | Não | |
 | criado_em | datetime | Sim | |
 
+## Armazenamento no SQLite
+
+Os decimais não monetários são gravados como inteiros escalados:
+`consumo_medio` vira `consumo_medio_decimos` (10,5 km/l = `105`),
+`consumo_snapshot` vira `consumo_snapshot_decimos` e `quantidade` vira
+`quantidade_centesimos`. Os motivos e as demais decisões de esquema estão em
+`tarefas/08-banco-local.md`.
+
 ## Arredondamento
 
 Os cálculos intermediários usam precisão decimal. O resultado em centavos é arredondado para o inteiro mais próximo (meio para cima).

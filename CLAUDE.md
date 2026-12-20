@@ -15,6 +15,10 @@ status de cada item: **[Confirmado]** pode implementar; **[Sugestão]** e
 decisão nova, registre-a em `docs/10-decisoes.md`. O `escopo-mvp.md` da raiz
 é só histórico.
 
+**Toda tarefa do `TASKS.md` ganha um arquivo em `docs/tarefas/`**
+(`NN-nome-curto.md`, no mesmo PR) com as decisões técnicas tomadas e o
+motivo de cada uma. Formato e índice em `docs/tarefas/README.md`.
+
 Restrições do MVP que moldam o código:
 
 - **Sem login, sem backend, 100% offline.** Os dados ficam no aparelho. Não
@@ -46,8 +50,8 @@ Restrições do MVP que moldam o código:
   `storage.ts` (adapter MMKV do `redux-persist`). O redux guarda só flags e
   preferências de app: **os dados do produto vão para o banco local**.
 - `services/` - lógica que fala com o mundo de fora (Firebase, banco local,
-  APIs nativas), sem depender de nenhuma tela. Hoje: `analytics/` e
-  `crashReporting/`. Services nunca importam de `features/`; a dependência é
+  APIs nativas), sem depender de nenhuma tela. Hoje: `analytics/`,
+  `crashReporting/` e `database/`. Services nunca importam de `features/`; a dependência é
   sempre features → services.
 - `features/<nome>/` - uma tela (ou grupo pequeno de telas relacionadas) +
   tudo que só ela usa.
@@ -59,14 +63,28 @@ Restrições do MVP que moldam o código:
 - `configs/` - paleta (`colors.ts`) e tema do Paper (`paperTheme.ts`), num
   lugar só.
 
+## Banco local (`services/database/`)
+
+SQLite com `@op-engineering/op-sqlite` (docs/10, C6); decisões em
+`docs/tarefas/08-banco-local.md`. As telas nunca acessam o banco direto.
+
+- `getDatabase()` (`database.service.ts`) devolve a conexão única, já
+  migrada. O código usa só a interface `DatabaseConnection` (`types.ts`).
+- **Mudança de esquema = migração nova** em `migrations/` (próximo número,
+  adicionada ao fim de `migrations/index.ts`). Nunca edite uma migração já
+  publicada.
+- Tabelas `STRICT`, nomes em português iguais aos de docs/06. Decimais não
+  monetários como inteiros escalados (`consumo_medio_decimos` = km/l × 10).
+- Datas: use `shared/localDateTime.ts`, nunca `toISOString()` (UTC quebra
+  RG3).
+- Testes de banco usam `testing/nodeSqliteConnection.ts` (SQLite do Node,
+  em memória) com `initializeDatabase`, as mesmas migrações do app.
+
 Ainda não existem (criar quando a primeira funcionalidade precisar):
 
 - `domain/calculations/` - as fórmulas de docs/03 (F2.3, F5, F6) como
   funções puras, com testes em `domain/calculations/__tests__/`. Ficam fora
   de `features/` porque Hoje e Histórico usam as mesmas.
-- Banco local SQLite com migrações versionadas (docs/07), usando
-  `@op-engineering/op-sqlite` (docs/10, C6). O acesso fica em
-  `services/database/`, nunca direto nas telas.
 
 ## Como adicionar um módulo/feature novo
 
