@@ -26,7 +26,7 @@ Regras gerais (valem para todo o app):
 | Preço do combustível (R$ por litro ou m³) | Sim | > 0 |
 | Plataformas que usa | Sim (mín. 1) | Seleção múltipla: Uber, 99, inDrive, iFood, Rappi, Loggi, Outros |
 | Custo fixo mensal | Não | ≥ 0. Ex.: aluguel do carro, parcela, seguro |
-| Dias de trabalho planejados por mês | Não | 1 a 31. Padrão 26 [Sugestão] |
+| Dias de trabalho planejados por mês | Não | 1 a 31. Padrão 26 (C7) |
 | Meta de lucro mensal | Não | > 0 |
 
 - Todos os campos podem ser alterados depois em Configurações (F8).

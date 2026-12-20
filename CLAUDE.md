@@ -65,12 +65,17 @@ Restrições do MVP que moldam o código:
   (BarraMeta, ItemDia, CardEmBreve) entram aqui também.
 - `configs/` - paleta (`colors.ts`) e tema do Paper (`paperTheme.ts`), num
   lugar só.
-
-Ainda não existem (criar quando a primeira funcionalidade precisar):
-
-- `domain/calculations/` - as fórmulas de docs/03 (F2.3, F5, F6) como
-  funções puras, com testes em `domain/calculations/__tests__/`. Ficam fora
-  de `features/` porque Hoje e Histórico usam as mesmas.
+- `domain/calculations/` - as fórmulas de docs/03 como funções puras
+  (decisões em `docs/tarefas/13-calculos.md`). Ficam fora de `features/`
+  porque Hoje e Histórico usam as mesmas; dependem só de `shared/`.
+  - `shiftFuelCostCents` (F2.3): chamada ao encerrar/salvar e ao editar o km
+    de um turno, sempre com o snapshot de preço e consumo do próprio turno.
+  - `summarizeDay` (F5) e `summarizePeriod` (F6) recebem direto os `Shift` e
+    `Expense` dos repositórios e a `AppConfig`. `goalProgress` para a meta.
+  - Divisão por zero vem como `null`: mostre com `Indicator` (`—`, RG4).
+  - Toda divisão de dinheiro passa por `divideRounded` (inteiros, meio para
+    cima). Fórmula nova ou alterada = teste novo; os casos de docs/09 ficam
+    em `__tests__/requiredCases.test.ts`.
 
 ## Banco local (`services/database/`)
 

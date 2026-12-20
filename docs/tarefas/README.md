@@ -19,3 +19,4 @@ fora ou pendente, e como foi verificado.
 | 9. Repositórios por entidade | [09-repositorios.md](09-repositorios.md) |
 | 10. Funções de data | [10-funcoes-de-data.md](10-funcoes-de-data.md) |
 | 11. Componentes base | [11-componentes-base.md](11-componentes-base.md) |
+| 13 e 14. Cálculos de lucro e testes | [13-calculos.md](13-calculos.md) |

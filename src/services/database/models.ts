@@ -39,7 +39,7 @@ export type AppConfig = {
   fuelPriceCents: Cents;
   platforms: Platform[];
   fixedMonthlyCostCents: Cents;
-  plannedDaysPerMonth: number | null; // null = não informado (padrão 26 é a S4, [Sugestão])
+  plannedDaysPerMonth: number | null; // null = não informado; o cálculo usa 26 (C7)
   monthlyGoalCents: Cents | null;
   onboardingCompleted: boolean;
   createdAt: LocalDateTime;

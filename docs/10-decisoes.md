@@ -12,6 +12,7 @@ Atualize este arquivo sempre que uma decisão for tomada. Quando uma sugestão f
 | C4 | Stack técnica (resolve P1): React Native + TypeScript, com a estrutura do projeto player-2 (Redux Toolkit, React Navigation, styled-components, React Native Paper). Detalhes em `07-arquitetura-tecnica.md` | 2026-12-19 |
 | C5 | Analytics anônimo (resolve P4): Firebase Analytics + Crashlytics, sem login; usuários ativos e retenção medidos pelo ID de instalação do Firebase | 2026-12-19 |
 | C6 | Biblioteca de SQLite: `@op-engineering/op-sqlite` (JSI, New Architecture, sem dependência do Expo, MIT). Validada no RN 0.87.1 com o SQLite 3.55.0. Migrações versionadas próprias, via `PRAGMA user_version`. Alternativa, se der problema: `react-native-nitro-sqlite` | 2026-12-20 |
+| C7 | Custo fixo (aprova S4): `custo_fixo_mensal ÷ dias_planejados_mes`, descontado só em dias com ao menos 1 turno. Sem dias planejados informados, o divisor é 26 | 2026-12-20 |
 
 ## Sugestões (aguardando aprovação)
 
@@ -20,11 +21,12 @@ Atualize este arquivo sempre que uma decisão for tomada. Quando uma sugestão f
 | S1 | MVP 100% gratuito, sem anúncios e sem pagamento, focado em validar uso | 02, 08 |
 | S2 | Somente Android no MVP | 02, 07 |
 | S3 | Sem login e sem backend; dados locais com backup em arquivo JSON | 02, 03 (F8) |
-| S4 | Custo fixo rateado por dias planejados (padrão 26), descontado só em dias com turno | 03 (F5) |
 | S5 | Divisão grátis x Pro descrita em `08-futuro.md` | 08 |
 | S6 | O abastecimento não entra no lucro; o combustível é calculado por km rodado | 03 (F3) |
 | S7 | Valores padrão de consumo: carro 10 km/l, moto 35 km/l | 03 (F1) |
 | S8 | Cronograma de 8 semanas descrito em `09` | 09 |
+| S9 | Um turno em andamento já conta como dia trabalhado: o custo fixo do dia é descontado desde o início do turno, e a tela Hoje mostra o lucro a partir de −custo fixo. Alternativa: descontar só depois que o primeiro turno do dia for encerrado | 03 (F5) |
+| S10 | O custo fixo do histórico usa a configuração atual: mudar o custo fixo ou os dias planejados recalcula os meses passados. Alternativa: guardar o custo fixo por mês (snapshot), como já é feito com o combustível no turno | 03 (F5, F6) |
 
 ## Pendentes (decidir antes de implementar)
 
