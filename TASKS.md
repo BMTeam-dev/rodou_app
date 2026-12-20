@@ -61,13 +61,13 @@ uma decisão **P**, confirme a decisão em `docs/10-decisoes.md`.
 
 ## Bloco 1: Cálculos (semanas 1–3, antes das telas que os usam)
 
-- [ ] **13.** 🤖 Criar `src/domain/calculations/` com as fórmulas como funções puras, em centavos, com arredondamento meio para cima (`docs/06`)
-  - [ ] F2.3: custo de combustível do turno a partir do snapshot de preço e consumo
-  - [ ] F5: faturamento, combustível, despesas, custo fixo diário, lucro líquido, horas, ganho por hora, km, custo por km
-  - [ ] Custo fixo diário só em dias com ao menos 1 turno, rateado pelos dias planejados (**[Sugestão] S4**)
-  - [ ] Divisão por zero devolve "sem valor", exibido como `—` (RG4)
-  - [ ] F6: totais do período = soma dos dias; progresso da meta e quanto falta
-- [ ] **14.** 🤖 Testes unitários com **todos** os casos obrigatórios de `docs/09` (dia básico, custo fixo, despesa, prejuízo, dois turnos, abastecimento no dia, snapshot, dia sem turno)
+- [x] **13.** 🤖 Criar `src/domain/calculations/` com as fórmulas como funções puras, em centavos, com arredondamento meio para cima (`docs/06`) (20/12/2026, decisões em `docs/tarefas/13-calculos.md`)
+  - [x] F2.3: custo de combustível do turno a partir do snapshot de preço e consumo
+  - [x] F5: faturamento, combustível, despesas, custo fixo diário, lucro líquido, horas, ganho por hora, km, custo por km
+  - [x] Custo fixo diário só em dias com ao menos 1 turno, rateado pelos dias planejados (S4 aprovada como C7, 20/12/2026)
+  - [x] Divisão por zero devolve "sem valor", exibido como `—` (RG4)
+  - [x] F6: totais do período = soma dos dias; progresso da meta e quanto falta
+- [x] **14.** 🤖 Testes unitários com **todos** os casos obrigatórios de `docs/09` (dia básico, custo fixo, despesa, prejuízo, dois turnos, abastecimento no dia, snapshot, dia sem turno) (20/12/2026, em `domain/calculations/__tests__/requiredCases.test.ts`)
 
 ---
 
