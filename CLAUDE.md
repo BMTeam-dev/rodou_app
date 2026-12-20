@@ -63,13 +63,24 @@ Restrições do MVP que moldam o código:
 - `configs/` - paleta (`colors.ts`) e tema do Paper (`paperTheme.ts`), num
   lugar só.
 
+Ainda não existem (criar quando a primeira funcionalidade precisar):
+
+- `domain/calculations/` - as fórmulas de docs/03 (F2.3, F5, F6) como
+  funções puras, com testes em `domain/calculations/__tests__/`. Ficam fora
+  de `features/` porque Hoje e Histórico usam as mesmas.
+
 ## Banco local (`services/database/`)
 
 SQLite com `@op-engineering/op-sqlite` (docs/10, C6); decisões em
-`docs/tarefas/08-banco-local.md`. As telas nunca acessam o banco direto.
+`docs/tarefas/08-banco-local.md` e `09-repositorios.md`. As telas nunca acessam o banco direto.
 
-- `getDatabase()` (`database.service.ts`) devolve a conexão única, já
-  migrada. O código usa só a interface `DatabaseConnection` (`types.ts`).
+- As features usam `getRepositories()` (`database.service.ts`): `config`,
+  `shifts`, `refuels`, `expenses`, com os tipos de `models.ts`. Erro de regra
+  vem como `RecordError` (`errors.ts`): decida pelo `code` e mostre a
+  `message`, que já está em português. SQL só dentro dos repositórios.
+- O repositório não calcula lucro nem custo: o custo de combustível (F2.3) e
+  o preço por abastecimento (F3) vêm de `domain/calculations` e chegam
+  prontos.
 - **Mudança de esquema = migração nova** em `migrations/` (próximo número,
   adicionada ao fim de `migrations/index.ts`). Nunca edite uma migração já
   publicada.
@@ -79,12 +90,6 @@ SQLite com `@op-engineering/op-sqlite` (docs/10, C6); decisões em
   RG3).
 - Testes de banco usam `testing/nodeSqliteConnection.ts` (SQLite do Node,
   em memória) com `initializeDatabase`, as mesmas migrações do app.
-
-Ainda não existem (criar quando a primeira funcionalidade precisar):
-
-- `domain/calculations/` - as fórmulas de docs/03 (F2.3, F5, F6) como
-  funções puras, com testes em `domain/calculations/__tests__/`. Ficam fora
-  de `features/` porque Hoje e Histórico usam as mesmas.
 
 ## Como adicionar um módulo/feature novo
 
