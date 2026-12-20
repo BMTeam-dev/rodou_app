@@ -1,0 +1,18 @@
+# Decisões por tarefa
+
+Um arquivo por tarefa do `TASKS.md` (`NN-nome-curto.md`), com as decisões
+tomadas durante a implementação e o motivo de cada uma. Serve para quem
+mexer no código depois entender por que ele é assim.
+
+- Decisões de **produto** (o que o app faz) continuam em
+  `docs/10-decisoes.md`. Aqui ficam as **técnicas** (como foi feito), com
+  link para a entrada de `docs/10` quando houver.
+- Escreva o arquivo junto com a tarefa, no mesmo PR.
+
+Formato: contexto em uma frase, decisões (o quê + por quê), o que ficou de
+fora ou pendente, e como foi verificado.
+
+| Tarefa | Arquivo |
+|---|---|
+| 7. Biblioteca de SQLite | [07-biblioteca-sqlite.md](07-biblioteca-sqlite.md) |
+| 8. Camada de banco local | [08-banco-local.md](08-banco-local.md) |
