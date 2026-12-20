@@ -1,4 +1,4 @@
-import { formatCents, parseToCents } from '../money';
+import { formatCents, moneyTone, parseToCents } from '../money';
 
 describe('formatCents', () => {
   it('formata no padrão brasileiro', () => {
@@ -26,5 +26,13 @@ describe('parseToCents', () => {
     expect(parseToCents('abc')).toBeNull();
     expect(parseToCents('1,234')).toBeNull();
     expect(parseToCents('-5')).toBeNull();
+  });
+});
+
+describe('moneyTone', () => {
+  it('lucro, prejuízo e zero', () => {
+    expect(moneyTone(1)).toBe('profit');
+    expect(moneyTone(-1)).toBe('loss');
+    expect(moneyTone(0)).toBe('neutral');
   });
 });

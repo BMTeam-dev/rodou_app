@@ -18,3 +18,4 @@ fora ou pendente, e como foi verificado.
 | 8. Camada de banco local | [08-banco-local.md](08-banco-local.md) |
 | 9. Repositórios por entidade | [09-repositorios.md](09-repositorios.md) |
 | 10. Funções de data | [10-funcoes-de-data.md](10-funcoes-de-data.md) |
+| 11. Componentes base | [11-componentes-base.md](11-componentes-base.md) |
