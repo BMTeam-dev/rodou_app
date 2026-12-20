@@ -91,11 +91,11 @@ uma decisão **P**, confirme a decisão em `docs/10-decisoes.md`.
   - [x] km inicial pré-preenchido com o último km final; hora de início automática
   - [x] Bloquear um segundo turno com um já em andamento
   - [x] Evento `turno_iniciado`
-- [ ] **20.** 🤖 Encerrar turno (T5 / F2.1)
-  - [ ] km final (bloquear se menor que o inicial) e um campo de valor por plataforma configurada (≥ 0; total zero é permitido)
-  - [ ] Mais de 16 h: pedir confirmação ("esqueceu de encerrar?") e permitir ajustar a hora de fim
-  - [ ] Gravar snapshot de preço e consumo e o custo de combustível (F2.3)
-  - [ ] Evento `turno_encerrado`
+- [x] **20.** 🤖 Encerrar turno (T5 / F2.1) (20/12/2026, decisões em `docs/tarefas/20-encerrar-turno.md`)
+  - [x] km final (bloquear se menor que o inicial) e um campo de valor por plataforma configurada (≥ 0; total zero é permitido)
+  - [x] Mais de 16 h: pedir confirmação ("esqueceu de encerrar?") e permitir ajustar a hora de fim
+  - [x] Gravar snapshot de preço e consumo e o custo de combustível (F2.3)
+  - [x] Evento `turno_encerrado`
 - [ ] **21.** 🤖 Turno já encerrado (T6 / F2.2): data, duração > 0, km ≥ 0 e valores por plataforma; evento `registro_rapido`
 - [ ] **22.** 🤖 Abastecimento (T7 / F3)
   - [ ] Valor, quantidade, km opcional e data; atualiza o preço do combustível (**[Sugestão] S6**: não entra no lucro)

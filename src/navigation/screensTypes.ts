@@ -10,6 +10,7 @@ export type ScreensTypes = {
   Onboarding: undefined; // T2
   MainTabs: NavigatorScreenParams<TabsTypes> | undefined;
   StartShift: undefined; // T4
+  CloseShift: undefined; // T5
   QuickShift: undefined; // T6 (Turno já encerrado)
   Refuel: undefined; // T7
   Expense: undefined; // T8
