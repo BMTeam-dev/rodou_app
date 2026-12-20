@@ -50,7 +50,7 @@ uma decisão **P**, confirme a decisão em `docs/10-decisoes.md`.
   - [x] Restrições: no máximo um turno em andamento; um ganho por par (turno, plataforma)
   - [x] Geração de `uuid` e datas ISO 8601 no fuso local
 - [x] **9.** 🤖 Repositórios (services) por entidade, com as telas sem acesso direto ao banco (20/12/2026, decisões em `docs/tarefas/09-repositorios.md`)
-- [ ] **10.** 🤖 Funções de data em `shared/`: "dia" do registro pela data local do início (RG3), semana segunda–domingo e mês civil (F6)
+- [x] **10.** 🤖 Funções de data em `shared/`: "dia" do registro pela data local do início (RG3), semana segunda–domingo e mês civil (F6) (20/12/2026, decisões em `docs/tarefas/10-funcoes-de-data.md`)
 - [ ] **11.** 🤖 Componentes base em `shared/components/` (`docs/05`):
   - [ ] `CampoDinheiro` (máscara `R$ 0,00`, retorna centavos; usa `shared/money.ts`)
   - [ ] `CampoNumero` (km, litros, consumo)
