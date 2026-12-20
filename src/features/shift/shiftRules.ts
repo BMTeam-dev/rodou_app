@@ -1,7 +1,12 @@
 import { shiftFuelCostCents } from '../../domain/calculations/fuelCost';
 import type { AppConfig, Platform, PlatformEarning } from '../../services/database/models';
-import type { CloseShiftInput } from '../../services/database/shiftRepository';
-import { formatClock } from '../../shared/clockTime';
+import type {
+  CloseShiftInput,
+  QuickShiftInput,
+} from '../../services/database/shiftRepository';
+import { addDays } from '../../shared/calendar';
+import { formatClock, formatDayLabel } from '../../shared/clockTime';
+import type { LocalDate } from '../../shared/localDateTime';
 import type { Cents } from '../../shared/money';
 
 // Regras dos formulários de turno (F2), sem tela nem banco.
@@ -71,6 +76,82 @@ export function buildCloseInput(params: {
     consumptionSnapshotTenths: config.averageConsumptionTenths,
     fuelCostCents: shiftFuelCostCents(
       endKm - startKm,
+      config.fuelPriceCents,
+      config.averageConsumptionTenths,
+    ),
+    earnings: toEarnings(config.platforms, amounts),
+  };
+}
+
+// --- Registro rápido (F2.2) ---
+
+// Dias oferecidos em botões, de hoje para trás. O caso comum é registrar o
+// turno de hoje ou de ontem; dias mais antigos vão por "Outro dia".
+export const RECENT_DAYS = 7;
+
+export function recentDays(todayDate: LocalDate, count = RECENT_DAYS): LocalDate[] {
+  return Array.from({ length: count }, (_, index) => addDays(todayDate, -index));
+}
+
+export function dayChipLabel(date: LocalDate, todayDate: LocalDate): string {
+  if (date === todayDate) {
+    return 'Hoje';
+  }
+  return date === addDays(todayDate, -1) ? 'Ontem' : formatDayLabel(date);
+}
+
+export type QuickShiftForm = {
+  date: LocalDate | null;
+  hours: number | null;
+  minutes: number | null;
+  kmDriven: number | null;
+};
+
+export type QuickShiftErrors = Partial<Record<'date' | 'duration' | 'kmDriven', string>>;
+
+// Horas e minutos em branco contam como zero: "2 h" sem minutos é comum.
+export function quickDurationMinutes(form: Pick<QuickShiftForm, 'hours' | 'minutes'>): number {
+  return (form.hours ?? 0) * 60 + (form.minutes ?? 0);
+}
+
+// F2.2: duração > 0 e km rodados ≥ 0. O dia não pode ser no futuro: o
+// registro rápido é de um turno que já terminou.
+export function validateQuickShift(form: QuickShiftForm, todayDate: LocalDate): QuickShiftErrors {
+  const errors: QuickShiftErrors = {};
+  if (!form.date) {
+    errors.date = 'Escolha o dia do turno.';
+  } else if (form.date > todayDate) {
+    errors.date = 'O dia não pode ser depois de hoje.';
+  }
+  if (form.minutes !== null && form.minutes > 59) {
+    errors.duration = 'Os minutos vão de 0 a 59.';
+  } else if (quickDurationMinutes(form) <= 0) {
+    errors.duration = 'Informe quanto tempo durou o turno.';
+  }
+  if (form.kmDriven === null) {
+    errors.kmDriven = 'Informe os km rodados (pode ser 0).';
+  }
+  return errors;
+}
+
+// F2.3: o preço e o consumo da configuração no momento de salvar viram o
+// snapshot do turno, como no encerramento.
+export function buildQuickInput(params: {
+  date: LocalDate;
+  durationMinutes: number;
+  kmDriven: number;
+  config: Pick<AppConfig, 'fuelPriceCents' | 'averageConsumptionTenths' | 'platforms'>;
+  amounts: Partial<Record<Platform, Cents | null>>;
+}): QuickShiftInput {
+  const { date, durationMinutes, kmDriven, config, amounts } = params;
+  return {
+    date,
+    durationMinutes,
+    kmDriven,
+    fuelPriceSnapshotCents: config.fuelPriceCents,
+    consumptionSnapshotTenths: config.averageConsumptionTenths,
+    fuelCostCents: shiftFuelCostCents(
+      kmDriven,
       config.fuelPriceCents,
       config.averageConsumptionTenths,
     ),

@@ -1,5 +1,10 @@
 import {
   buildCloseInput,
+  buildQuickInput,
+  dayChipLabel,
+  quickDurationMinutes,
+  recentDays,
+  validateQuickShift,
   isLongShift,
   toEarnings,
   validateEndKm,
@@ -130,5 +135,98 @@ describe('buildCloseInput', () => {
     });
     expect(input.fuelCostCents).toBe(0);
     expect(input.earnings).toEqual([]);
+  });
+});
+
+describe('recentDays e dayChipLabel', () => {
+  it('os últimos 7 dias, de hoje para trás', () => {
+    expect(recentDays('2026-12-20')).toEqual([
+      '2026-12-20',
+      '2026-12-19',
+      '2026-12-18',
+      '2026-12-17',
+      '2026-12-16',
+      '2026-12-15',
+      '2026-12-14',
+    ]);
+  });
+
+  it('atravessa a virada do mês', () => {
+    expect(recentDays('2027-01-02', 3)).toEqual(['2027-01-02', '2027-01-01', '2026-12-31']);
+  });
+
+  it('Hoje, Ontem e depois o dia da semana', () => {
+    expect(dayChipLabel('2026-12-20', '2026-12-20')).toBe('Hoje');
+    expect(dayChipLabel('2026-12-19', '2026-12-20')).toBe('Ontem');
+    expect(dayChipLabel('2026-12-18', '2026-12-20')).toBe('Sex, 18/12');
+  });
+});
+
+describe('validateQuickShift (F2.2)', () => {
+  const valid = { date: '2026-12-19', hours: 8, minutes: 30, kmDriven: 180 };
+
+  it('formulário válido', () => {
+    expect(validateQuickShift(valid, '2026-12-20')).toEqual({});
+  });
+
+  it('exige o dia e não aceita dia futuro', () => {
+    expect(validateQuickShift({ ...valid, date: null }, '2026-12-20').date).toBe(
+      'Escolha o dia do turno.',
+    );
+    expect(validateQuickShift({ ...valid, date: '2026-12-21' }, '2026-12-20').date).toBe(
+      'O dia não pode ser depois de hoje.',
+    );
+    expect(validateQuickShift({ ...valid, date: '2026-12-20' }, '2026-12-20')).toEqual({});
+  });
+
+  it('duração maior que zero', () => {
+    expect(
+      validateQuickShift({ ...valid, hours: null, minutes: null }, '2026-12-20').duration,
+    ).toBe('Informe quanto tempo durou o turno.');
+    expect(validateQuickShift({ ...valid, hours: 0, minutes: 0 }, '2026-12-20').duration).toBe(
+      'Informe quanto tempo durou o turno.',
+    );
+    expect(validateQuickShift({ ...valid, hours: null, minutes: 45 }, '2026-12-20')).toEqual({});
+    expect(validateQuickShift({ ...valid, hours: 3, minutes: null }, '2026-12-20')).toEqual({});
+  });
+
+  it('minutos de 0 a 59', () => {
+    expect(validateQuickShift({ ...valid, minutes: 60 }, '2026-12-20').duration).toBe(
+      'Os minutos vão de 0 a 59.',
+    );
+  });
+
+  it('km rodados obrigatório, zero aceito', () => {
+    expect(validateQuickShift({ ...valid, kmDriven: null }, '2026-12-20').kmDriven).toBe(
+      'Informe os km rodados (pode ser 0).',
+    );
+    expect(validateQuickShift({ ...valid, kmDriven: 0 }, '2026-12-20')).toEqual({});
+  });
+
+  it('duração em minutos', () => {
+    expect(quickDurationMinutes({ hours: 8, minutes: 30 })).toBe(510);
+    expect(quickDurationMinutes({ hours: null, minutes: 45 })).toBe(45);
+  });
+});
+
+describe('buildQuickInput', () => {
+  it('snapshot da configuração e custo de combustível pelos km rodados (F2.3)', () => {
+    expect(
+      buildQuickInput({
+        date: '2026-12-19',
+        durationMinutes: 510,
+        kmDriven: 180,
+        config: { fuelPriceCents: 660, averageConsumptionTenths: 100, platforms: ['uber', '99'] },
+        amounts: { '99': 21000 },
+      }),
+    ).toEqual({
+      date: '2026-12-19',
+      durationMinutes: 510,
+      kmDriven: 180,
+      fuelPriceSnapshotCents: 660,
+      consumptionSnapshotTenths: 100,
+      fuelCostCents: 11880, // 18 l a R$ 6,60
+      earnings: [{ platform: '99', amountCents: 21000 }],
+    });
   });
 });

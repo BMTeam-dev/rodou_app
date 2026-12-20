@@ -32,3 +32,12 @@ export const Section = styled.View`
 export const Summary = styled(Text)`
   color: ${colors.auxiliary.neutral};
 `;
+
+export const Row = styled.View`
+  flex-direction: row;
+  gap: 12px;
+`;
+
+export const RowItem = styled.View`
+  flex: 1;
+`;
