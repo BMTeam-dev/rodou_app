@@ -10,6 +10,8 @@ A pasta `docs/` é a **fonte de verdade** do projeto. Desenvolvedores e agentes 
 
 O arquivo `escopo-mvp.md` na raiz é a **proposta inicial** e fica só como histórico. Se houver conflito, vale o que está em `docs/`.
 
+O andamento do desenvolvimento fica em [`TASKS.md`](TASKS.md).
+
 ## Legenda de status
 
 Cada decisão relevante é marcada com um destes status:
