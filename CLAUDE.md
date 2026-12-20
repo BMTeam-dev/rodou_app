@@ -62,7 +62,8 @@ Restrições do MVP que moldam o código:
   componentes visuais reaproveitados: `EmptyState`, `KeyboardAvoider` e os
   de docs/05 com nome em inglês (`MoneyField` = CampoDinheiro, `NumberField`
   = CampoNumero, `Indicator`, `ProfitCard` = CardLucro, `ChipSelector` =
-  SeletorCategoria, `ConfirmDialog`). Campo de dinheiro ou número em tela
+  SeletorCategoria, `ConfirmDialog`) e `TimeField` (hora "HH:MM" pelo
+  teclado, com `shared/clockTime.ts`). Campo de dinheiro ou número em tela
   usa esses, nunca um `TextInput` com conversão própria. Os que faltam
   (BarraMeta, ItemDia, CardEmBreve) entram aqui também.
 - `configs/` - paleta (`colors.ts`) e tema do Paper (`paperTheme.ts`), num

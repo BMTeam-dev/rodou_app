@@ -5,6 +5,7 @@ import { StackScreenProps, TabScreenProps } from './navigationTypes';
 export type WelcomeProps = StackScreenProps<'Welcome'>;
 export type OnboardingProps = StackScreenProps<'Onboarding'>;
 export type StartShiftProps = StackScreenProps<'StartShift'>;
+export type CloseShiftProps = StackScreenProps<'CloseShift'>;
 export type QuickShiftProps = StackScreenProps<'QuickShift'>;
 export type RefuelProps = StackScreenProps<'Refuel'>;
 export type ExpenseProps = StackScreenProps<'Expense'>;

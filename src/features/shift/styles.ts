@@ -23,3 +23,12 @@ export const Footer = styled.View`
   padding: 8px 24px 24px;
   gap: 12px;
 `;
+
+export const Section = styled.View`
+  gap: 12px;
+  margin-top: 8px;
+`;
+
+export const Summary = styled(Text)`
+  color: ${colors.auxiliary.neutral};
+`;
