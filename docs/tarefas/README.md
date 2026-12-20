@@ -16,3 +16,4 @@ fora ou pendente, e como foi verificado.
 |---|---|
 | 7. Biblioteca de SQLite | [07-biblioteca-sqlite.md](07-biblioteca-sqlite.md) |
 | 8. Camada de banco local | [08-banco-local.md](08-banco-local.md) |
+| 9. Repositórios por entidade | [09-repositorios.md](09-repositorios.md) |
