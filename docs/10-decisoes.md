@@ -25,6 +25,8 @@ Atualize este arquivo sempre que uma decisão for tomada. Quando uma sugestão f
 | S6 | O abastecimento não entra no lucro; o combustível é calculado por km rodado | 03 (F3) |
 | S7 | Valores padrão de consumo: carro 10 km/l, moto 35 km/l | 03 (F1) |
 | S8 | Cronograma de 8 semanas descrito em `09` | 09 |
+| S9 | Um turno em andamento já conta como dia trabalhado: o custo fixo do dia é descontado desde o início do turno, e a tela Hoje mostra o lucro a partir de −custo fixo. Alternativa: descontar só depois que o primeiro turno do dia for encerrado | 03 (F5) |
+| S10 | O custo fixo do histórico usa a configuração atual: mudar o custo fixo ou os dias planejados recalcula os meses passados. Alternativa: guardar o custo fixo por mês (snapshot), como já é feito com o combustível no turno | 03 (F5, F6) |
 
 ## Pendentes (decidir antes de implementar)
 

@@ -30,7 +30,7 @@ para todo cálculo.
 | O dia soma o `fuelCostCents` gravado em cada turno, nunca recalcula com o preço atual | Snapshot de F2.3: mudar o preço em Ajustes não altera turnos já salvos (caso "Snapshot" de `docs/09`) |
 | As funções recebem tipos mínimos (`ShiftFigures`, `ExpenseFigures`, `FixedCostSettings`), que `Shift`, `Expense` e `AppConfig` dos repositórios já satisfazem | `domain/` não importa de `services/`; a tela passa as listas do repositório direto, sem conversão (conferido com o `tsc`) |
 | Abastecimento não é parâmetro de nenhum cálculo | F3/S6: o combustível já está no custo do turno. Não ter o parâmetro garante que ninguém soma por engano |
-| Turno em andamento conta como dia trabalhado: o custo fixo do dia já aparece, e km, horas e ganhos dele contam 0 até encerrar | F5 diz "dias com ao menos 1 turno", e o turno em andamento é um turno do dia. Na tela Hoje isso mostra o lucro "andando" a partir de −custo fixo. **Revisar ao fazer a tela Hoje (tarefa 26)** se isso desanimar mais do que ajuda |
+| Turno em andamento conta como dia trabalhado: o custo fixo do dia já aparece, e km, horas e ganhos dele contam 0 até encerrar | F5 diz "dias com ao menos 1 turno", e o turno em andamento é um turno do dia. Na tela Hoje isso mostra o lucro "andando" a partir de −custo fixo. Registrado como **S9** em `docs/10`, para aprovar ou mudar. Revisar ao fazer a tela Hoje (tarefa 26) |
 | Divisão por zero devolve `null` | RG4: a tela mostra `—` com o `Indicator` (`NO_VALUE`, tarefa 11) |
 | Ganho por hora em centavos por hora: `lucro × 60 ÷ minutos` | A duração é gravada em minutos; multiplicar antes de dividir mantém tudo inteiro |
 | Período (F6) = soma dos `DaySummary`, com o custo fixo arredondado dia a dia | `docs/09`: "o lucro da semana e do mês é igual à soma dos lucros diários". Calcular o custo fixo do mês de uma vez daria centavos de diferença da lista de dias |
@@ -45,8 +45,7 @@ para todo cálculo.
 - **Custo fixo no histórico usa a configuração atual.** Se a pessoa mudar o
   custo fixo ou os dias planejados, os meses passados são recalculados com o
   valor novo (o turno guarda snapshot de combustível, mas não de custo
-  fixo). `docs/` não fala disso; fica como ponto a decidir se alguém
-  reclamar.
+  fixo). Registrado como **S10** em `docs/10`, para aprovar ou mudar.
 - Formatação de horas ("8h30") e dos indicadores: entra com a tela Hoje.
 
 ## Como foi verificado
