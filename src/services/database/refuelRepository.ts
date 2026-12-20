@@ -1,7 +1,7 @@
 import { toLocalIsoDateTime } from '../../shared/localDateTime';
 import { RecordError } from './errors';
 import type { LocalDate, Refuel, RefuelInput } from './models';
-import type { DatabaseConnection, SqlRow } from './types';
+import type { DatabaseConnection, SqlExecutor, SqlRow } from './types';
 
 function toRefuel(row: SqlRow): Refuel {
   return {
@@ -14,15 +14,23 @@ function toRefuel(row: SqlRow): Refuel {
   };
 }
 
-// Só grava o abastecimento. Atualizar o preço do combustível na configuração
-// (F3: valor ÷ quantidade) é um cálculo e fica com quem orquestra o fluxo
-// de salvar, usando domain/calculations e o configRepository.
+// O preço do combustível (F3: valor ÷ quantidade) é um cálculo de
+// domain/calculations: chega pronto em `createUpdatingFuelPrice`.
 export function createRefuelRepository(db: DatabaseConnection, now: () => Date = () => new Date()) {
   const getById = async (id: string): Promise<Refuel> => {
     const [row] = await db.execute('SELECT * FROM abastecimento WHERE id = ?', [id]);
     if (!row) {
       throw new RecordError('NOT_FOUND');
     }
+    return toRefuel(row);
+  };
+
+  const insert = async (executor: SqlExecutor, input: RefuelInput): Promise<Refuel> => {
+    const [row] = await executor.execute(
+      `INSERT INTO abastecimento (data, valor_centavos, quantidade_centesimos, km_odometro, criado_em)
+       VALUES (?, ?, ?, ?, ?) RETURNING *`,
+      [input.date, input.amountCents, input.quantityHundredths, input.odometerKm, toLocalIsoDateTime(now())],
+    );
     return toRefuel(row);
   };
 
@@ -37,13 +45,22 @@ export function createRefuelRepository(db: DatabaseConnection, now: () => Date =
       return rows.map(toRefuel);
     },
 
-    async create(input: RefuelInput): Promise<Refuel> {
-      const [row] = await db.execute(
-        `INSERT INTO abastecimento (data, valor_centavos, quantidade_centesimos, km_odometro, criado_em)
-         VALUES (?, ?, ?, ?, ?) RETURNING *`,
-        [input.date, input.amountCents, input.quantityHundredths, input.odometerKm, toLocalIsoDateTime(now())],
-      );
-      return toRefuel(row);
+    create: (input: RefuelInput): Promise<Refuel> => insert(db, input),
+
+    // F3: grava o abastecimento e o preço novo na configuração juntos, para
+    // não sobrar um sem o outro se algo falhar no meio.
+    createUpdatingFuelPrice(input: RefuelInput, fuelPriceCents: number): Promise<Refuel> {
+      return db.transaction(async tx => {
+        const refuel = await insert(tx, input);
+        const updated = await tx.execute(
+          'UPDATE configuracao SET preco_combustivel_centavos = ?, atualizado_em = ? WHERE id = 1 RETURNING id',
+          [fuelPriceCents, toLocalIsoDateTime(now())],
+        );
+        if (updated.length === 0) {
+          throw new RecordError('NOT_FOUND');
+        }
+        return refuel;
+      });
     },
 
     async update(id: string, input: RefuelInput): Promise<Refuel> {

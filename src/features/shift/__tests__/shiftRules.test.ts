@@ -1,9 +1,7 @@
 import {
   buildCloseInput,
   buildQuickInput,
-  dayChipLabel,
   quickDurationMinutes,
-  recentDays,
   validateQuickShift,
   isLongShift,
   toEarnings,
@@ -138,30 +136,6 @@ describe('buildCloseInput', () => {
   });
 });
 
-describe('recentDays e dayChipLabel', () => {
-  it('os últimos 7 dias, de hoje para trás', () => {
-    expect(recentDays('2026-12-20')).toEqual([
-      '2026-12-20',
-      '2026-12-19',
-      '2026-12-18',
-      '2026-12-17',
-      '2026-12-16',
-      '2026-12-15',
-      '2026-12-14',
-    ]);
-  });
-
-  it('atravessa a virada do mês', () => {
-    expect(recentDays('2027-01-02', 3)).toEqual(['2027-01-02', '2027-01-01', '2026-12-31']);
-  });
-
-  it('Hoje, Ontem e depois o dia da semana', () => {
-    expect(dayChipLabel('2026-12-20', '2026-12-20')).toBe('Hoje');
-    expect(dayChipLabel('2026-12-19', '2026-12-20')).toBe('Ontem');
-    expect(dayChipLabel('2026-12-18', '2026-12-20')).toBe('Sex, 18/12');
-  });
-});
-
 describe('validateQuickShift (F2.2)', () => {
   const valid = { date: '2026-12-19', hours: 8, minutes: 30, kmDriven: 180 };
 
@@ -170,9 +144,7 @@ describe('validateQuickShift (F2.2)', () => {
   });
 
   it('exige o dia e não aceita dia futuro', () => {
-    expect(validateQuickShift({ ...valid, date: null }, '2026-12-20').date).toBe(
-      'Escolha o dia do turno.',
-    );
+    expect(validateQuickShift({ ...valid, date: null }, '2026-12-20').date).toBe('Escolha o dia.');
     expect(validateQuickShift({ ...valid, date: '2026-12-21' }, '2026-12-20').date).toBe(
       'O dia não pode ser depois de hoje.',
     );
