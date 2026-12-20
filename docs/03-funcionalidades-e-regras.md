@@ -22,7 +22,7 @@ Regras gerais (valem para todo o app):
 |---|---|---|
 | Tipo de veículo | Sim | `carro` ou `moto` |
 | Combustível | Sim | `gasolina`, `etanol`, `gnv`, `flex` |
-| Consumo médio (km/l ou km/m³ para GNV) | Sim | > 0. Pré-preenchido: carro 10, moto 35 [Sugestão] |
+| Consumo médio (km/l ou km/m³ para GNV) | Sim | > 0. Sem valor pré-preenchido (C9) |
 | Preço do combustível (R$ por litro ou m³) | Sim | > 0 |
 | Plataformas que usa | Sim (mín. 1) | Seleção múltipla: Uber, 99, inDrive, iFood, Rappi, Loggi, Outros |
 | Custo fixo mensal | Não | ≥ 0. Ex.: aluguel do carro, parcela, seguro |

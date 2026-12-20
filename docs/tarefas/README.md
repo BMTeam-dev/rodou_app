@@ -21,3 +21,4 @@ fora ou pendente, e como foi verificado.
 | 11. Componentes base | [11-componentes-base.md](11-componentes-base.md) |
 | 13 e 14. Cálculos de lucro e testes | [13-calculos.md](13-calculos.md) |
 | 15. Boas-vindas | [15-boas-vindas.md](15-boas-vindas.md) |
+| 16. Onboarding | [16-onboarding.md](16-onboarding.md) |
