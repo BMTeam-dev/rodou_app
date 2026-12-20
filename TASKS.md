@@ -29,7 +29,7 @@ uma decisão **P**, confirme a decisão em `docs/10-decisoes.md`.
 - [ ] **2.** 👤 Analisar concorrentes (StopClub e outros): recursos, preços e reclamações nas avaliações
 - [ ] **3.** 👤 Revisar `docs/` com o que saiu das entrevistas e aprovar (ou não) as sugestões S1–S8
 - [ ] **4.** 👤 Decidir as pendências que bloqueiam o MVP (`docs/10`):
-  - [ ] **P7:** entregadores de moto desde o início? (afeta onboarding e divulgação)
+  - [x] **P7:** entregadores de moto desde o início? Sim, carro e moto (C8, 20/12/2026)
   - [ ] **P5:** canal do "Sugerir melhoria" (WhatsApp, formulário ou e-mail)
   - [ ] **P8:** lembrete diário entra no MVP? (hoje `docs/02` deixa fora)
   - [ ] **P3:** nome definitivo (conferir Play Store e INPI). Se mudar, trocar `com.bmteam.rodou` **antes** do primeiro envio à loja
@@ -74,12 +74,12 @@ uma decisão **P**, confirme a decisão em `docs/10-decisoes.md`.
 ## Bloco 2: Onboarding (semana 1)
 
 - [x] **15.** 🤖 Boas-vindas (T1): "Começar" e "Restaurar backup" (o restaurar é ativado na tarefa 33) (20/12/2026, decisões em `docs/tarefas/15-boas-vindas.md`)
-- [ ] **16.** 🤖 Onboarding (T2 / F1) em passos curtos com barra de progresso
-  - [ ] Veículo (carro/moto) → combustível → consumo (pré-preenchido 10 ou 35, **[Sugestão] S7**; km/m³ para GNV) → preço → plataformas (mín. 1)
-  - [ ] Opcionais com "Pular": custo fixo, dias planejados (1–31, padrão 26), meta mensal
-  - [ ] Validação: não avança sem os obrigatórios válidos
-  - [ ] Salvar a configuração no banco **antes** de marcar `onboardingCompleted`
-  - [ ] Eventos `onboarding_concluido` e, se definir meta, `meta_definida`
+- [x] **16.** 🤖 Onboarding (T2 / F1) em passos curtos com barra de progresso (20/12/2026, decisões em `docs/tarefas/16-onboarding.md`)
+  - [x] Veículo (carro/moto) → combustível → consumo (sem pré-preenchimento, C9; km/m³ para GNV) → preço → plataformas (mín. 1)
+  - [x] Opcionais com "Pular": custo fixo, dias planejados (1–31, padrão 26), meta mensal
+  - [x] Validação: não avança sem os obrigatórios válidos
+  - [x] Salvar a configuração no banco **antes** de marcar `onboardingCompleted`
+  - [x] Eventos `onboarding_concluido` e, se definir meta, `meta_definida`
 - [ ] **17.** 👤 Testar no aparelho: o onboarding leva menos de 1 minuto e não reaparece depois de concluído
 
 ---

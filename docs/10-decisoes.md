@@ -13,6 +13,8 @@ Atualize este arquivo sempre que uma decisão for tomada. Quando uma sugestão f
 | C5 | Analytics anônimo (resolve P4): Firebase Analytics + Crashlytics, sem login; usuários ativos e retenção medidos pelo ID de instalação do Firebase | 2026-12-19 |
 | C6 | Biblioteca de SQLite: `@op-engineering/op-sqlite` (JSI, New Architecture, sem dependência do Expo, MIT). Validada no RN 0.87.1 com o SQLite 3.55.0. Migrações versionadas próprias, via `PRAGMA user_version`. Alternativa, se der problema: `react-native-nitro-sqlite` | 2026-12-20 |
 | C7 | Custo fixo (aprova S4): `custo_fixo_mensal ÷ dias_planejados_mes`, descontado só em dias com ao menos 1 turno. Sem dias planejados informados, o divisor é 26 | 2026-12-20 |
+| C8 | Público (resolve P7): motoristas de carro e entregadores de moto desde o MVP. O onboarding pergunta o tipo de veículo | 2026-12-20 |
+| C9 | Consumo médio sem valor pré-preenchido no onboarding (rejeita S7): o motorista informa o próprio consumo | 2026-12-20 |
 
 ## Sugestões (aguardando aprovação)
 
@@ -23,7 +25,6 @@ Atualize este arquivo sempre que uma decisão for tomada. Quando uma sugestão f
 | S3 | Sem login e sem backend; dados locais com backup em arquivo JSON | 02, 03 (F8) |
 | S5 | Divisão grátis x Pro descrita em `08-futuro.md` | 08 |
 | S6 | O abastecimento não entra no lucro; o combustível é calculado por km rodado | 03 (F3) |
-| S7 | Valores padrão de consumo: carro 10 km/l, moto 35 km/l | 03 (F1) |
 | S8 | Cronograma de 8 semanas descrito em `09` | 09 |
 | S9 | Um turno em andamento já conta como dia trabalhado: o custo fixo do dia é descontado desde o início do turno, e a tela Hoje mostra o lucro a partir de −custo fixo. Alternativa: descontar só depois que o primeiro turno do dia for encerrado | 03 (F5) |
 | S10 | O custo fixo do histórico usa a configuração atual: mudar o custo fixo ou os dias planejados recalcula os meses passados. Alternativa: guardar o custo fixo por mês (snapshot), como já é feito com o combustível no turno | 03 (F5, F6) |
@@ -36,9 +37,8 @@ Atualize este arquivo sempre que uma decisão for tomada. Quando uma sugestão f
 | P3 | Nome definitivo do app | "Rodou" é provisório; verificar disponibilidade na Play Store e no INPI | Publicação |
 | P5 | Canal do "Sugerir melhoria" | WhatsApp, formulário ou e-mail | F7 |
 | P6 | O que acontece com o histórico dos usuários do MVP quando o limite de 30 dias do Pro entrar? | Manter ilimitado para quem já usava, ou aplicar o limite com aviso | Versão Pro |
-| P7 | O público inclui entregadores de moto desde o início, ou só motoristas de carro? | Ambos (atual) ou só carro | F1, comunicação |
 | P8 | Lembrete diário (notificação) no MVP? | Fora do MVP (atual) ou incluir | 02 |
 
 ## Observação
 
-P1 e P4 foram resolvidos em 2026-12-19 (C4 e C5). O ponto P7 é o mais importante de resolver antes do desenvolvimento, porque afeta o onboarding e a divulgação.
+P1 e P4 foram resolvidos em 2026-12-19 (C4 e C5), e P7 em 2026-12-20 (C8). A S7 foi rejeitada em 2026-12-20 (C9).
