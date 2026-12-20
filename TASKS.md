@@ -98,7 +98,7 @@ uma decisão **P**, confirme a decisão em `docs/10-decisoes.md`.
   - [x] Evento `turno_encerrado`
 - [x] **21.** 🤖 Turno já encerrado (T6 / F2.2): data, duração > 0, km ≥ 0 e valores por plataforma; evento `registro_rapido` (20/12/2026, decisões em `docs/tarefas/21-turno-ja-encerrado.md`)
 - [ ] **22.** 🤖 Abastecimento (T7 / F3)
-  - [ ] Valor, quantidade, km opcional e data; atualiza o preço do combustível (**[Sugestão] S6**: não entra no lucro)
+  - [ ] Valor, quantidade, km opcional e data; atualiza o preço do combustível (não entra no lucro: S6 aprovada como C10, 20/12/2026)
   - [ ] Mensagem "Preço do combustível atualizado para R$ X,XX"; evento `abastecimento_registrado`
 - [ ] **23.** 🤖 Despesa (T8 / F4): valor > 0, categoria, descrição até 100 caracteres, data padrão hoje; evento `despesa_registrada`
 - [ ] **24.** 🤖 Editar e excluir turnos, abastecimentos e despesas, com confirmação na exclusão (RG5). Editar o km recalcula o custo com o snapshot do próprio turno

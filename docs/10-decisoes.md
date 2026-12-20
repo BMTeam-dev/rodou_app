@@ -15,6 +15,7 @@ Atualize este arquivo sempre que uma decisão for tomada. Quando uma sugestão f
 | C7 | Custo fixo (aprova S4): `custo_fixo_mensal ÷ dias_planejados_mes`, descontado só em dias com ao menos 1 turno. Sem dias planejados informados, o divisor é 26 | 2026-12-20 |
 | C8 | Público (resolve P7): motoristas de carro e entregadores de moto desde o MVP. O onboarding pergunta o tipo de veículo | 2026-12-20 |
 | C9 | Consumo médio sem valor pré-preenchido no onboarding (rejeita S7): o motorista informa o próprio consumo | 2026-12-20 |
+| C10 | Abastecimento fora do lucro (aprova S6): o valor pago no abastecimento não entra no lucro nem como despesa; o combustível entra só pelo custo por km rodado de cada turno (F2.3). O abastecimento serve para atualizar o preço do combustível | 2026-12-20 |
 
 ## Sugestões (aguardando aprovação)
 
@@ -24,7 +25,6 @@ Atualize este arquivo sempre que uma decisão for tomada. Quando uma sugestão f
 | S2 | Somente Android no MVP | 02, 07 |
 | S3 | Sem login e sem backend; dados locais com backup em arquivo JSON | 02, 03 (F8) |
 | S5 | Divisão grátis x Pro descrita em `08-futuro.md` | 08 |
-| S6 | O abastecimento não entra no lucro; o combustível é calculado por km rodado | 03 (F3) |
 | S8 | Cronograma de 8 semanas descrito em `09` | 09 |
 | S9 | Um turno em andamento já conta como dia trabalhado: o custo fixo do dia é descontado desde o início do turno, e a tela Hoje mostra o lucro a partir de −custo fixo. Alternativa: descontar só depois que o primeiro turno do dia for encerrado | 03 (F5) |
 | S10 | O custo fixo do histórico usa a configuração atual: mudar o custo fixo ou os dias planejados recalcula os meses passados. Alternativa: guardar o custo fixo por mês (snapshot), como já é feito com o combustível no turno | 03 (F5, F6) |
@@ -41,4 +41,4 @@ Atualize este arquivo sempre que uma decisão for tomada. Quando uma sugestão f
 
 ## Observação
 
-P1 e P4 foram resolvidos em 2026-12-19 (C4 e C5), e P7 em 2026-12-20 (C8). A S7 foi rejeitada em 2026-12-20 (C9).
+P1 e P4 foram resolvidos em 2026-12-19 (C4 e C5), e P7 em 2026-12-20 (C8). A S7 foi rejeitada em 2026-12-20 (C9), e a S6 aprovada no mesmo dia (C10).
