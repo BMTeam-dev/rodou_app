@@ -13,6 +13,13 @@ export const Hero = styled.View`
   justify-content: center;
 `;
 
+// 120 = --logo-width do splash:generate (package.json)
+export const Logo = styled.Image`
+  width: 120px;
+  height: 120px;
+  margin-bottom: 32px;
+`;
+
 export const Title = styled(Text)`
   color: ${colors.auxiliary.white};
 `;

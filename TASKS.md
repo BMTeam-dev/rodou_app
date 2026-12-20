@@ -73,7 +73,7 @@ uma decisão **P**, confirme a decisão em `docs/10-decisoes.md`.
 
 ## Bloco 2: Onboarding (semana 1)
 
-- [ ] **15.** 🤖 Boas-vindas (T1): "Começar" e "Restaurar backup" (o restaurar é ativado na tarefa 33)
+- [x] **15.** 🤖 Boas-vindas (T1): "Começar" e "Restaurar backup" (o restaurar é ativado na tarefa 33) (20/12/2026, decisões em `docs/tarefas/15-boas-vindas.md`)
 - [ ] **16.** 🤖 Onboarding (T2 / F1) em passos curtos com barra de progresso
   - [ ] Veículo (carro/moto) → combustível → consumo (pré-preenchido 10 ou 35, **[Sugestão] S7**; km/m³ para GNV) → preço → plataformas (mín. 1)
   - [ ] Opcionais com "Pular": custo fixo, dias planejados (1–31, padrão 26), meta mensal
