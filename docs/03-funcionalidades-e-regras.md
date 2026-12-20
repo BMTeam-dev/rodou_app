@@ -63,7 +63,7 @@ Regras gerais (valem para todo o app):
 
 - Campos: data, valor pago (R$), quantidade (litros ou m³), km do odômetro (opcional).
 - Ao salvar: `preco_combustivel = valor_pago / quantidade`, que atualiza a configuração do veículo.
-- **O valor do abastecimento NÃO entra como despesa no lucro.** O combustível já é contado pelo km rodado (F2.3). Isso evita contar duas vezes e evita que "dia de abastecer" pareça dia de prejuízo.
+- **O valor do abastecimento NÃO entra como despesa no lucro** (C10). O combustível já é contado pelo km rodado (F2.3). Isso evita contar duas vezes e evita que "dia de abastecer" pareça dia de prejuízo.
 
 ## F4. Despesas avulsas
 

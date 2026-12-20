@@ -62,7 +62,7 @@ describe('casos obrigatórios de docs/09', () => {
   });
 
   it('abastecimento de R$ 200 no dia: lucro continua R$ 180', () => {
-    // F3/S6: o abastecimento não é despesa. Ele nem entra no cálculo do dia;
+    // F3/C10: o abastecimento não é despesa. Ele nem entra no cálculo do dia;
     // o período confirma isso com um dia que tem abastecimento e nada mais.
     const refuelDate = '2026-12-16';
     const { totals } = summarizePeriod(

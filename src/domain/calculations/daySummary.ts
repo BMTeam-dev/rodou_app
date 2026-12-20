@@ -52,7 +52,7 @@ export function costPerKmCents(totalCostsCents: Cents, kmDriven: number): Cents 
 }
 
 // F5. Recebe os turnos e as despesas de um único dia. Abastecimentos não
-// entram (F3, S6): o combustível já está no custo de cada turno.
+// entram (F3, C10): o combustível já está no custo de cada turno.
 //
 // Um turno em andamento ainda não tem km, duração nem ganhos, e conta como 0
 // nessas somas. Ele já faz do dia um dia de trabalho, então o custo fixo é
