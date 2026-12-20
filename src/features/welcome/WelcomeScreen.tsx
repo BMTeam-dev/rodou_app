@@ -1,24 +1,36 @@
 import { StyleSheet } from 'react-native';
 import { Button } from 'react-native-paper';
 import { WelcomeProps } from '../../navigation/props';
-import { Actions, Hero, Screen, Subtitle, Title } from './styles';
+import { Actions, Hero, Logo, Screen, Subtitle, Title } from './styles';
 
-// T1 (docs/05). "Restaurar backup" (F8) fica desativado até existir o backup
-// em arquivo JSON.
+// O mesmo PNG da splash, no mesmo tamanho: a splash se desfaz e o logo
+// continua na tela, sem "piscar" para outra imagem.
+const logo = require('../../../assets/bootsplash/logo.png');
+
+// T1 (docs/05), com a promessa do fluxo 1 (docs/04). "Restaurar backup" (F8)
+// fica desativado até existir o backup em arquivo JSON (tarefa 33).
 function WelcomeScreen({ navigation }: WelcomeProps) {
   return (
     <Screen>
       <Hero>
-        <Title variant="displaySmall">Quanto você realmente lucrou hoje?</Title>
+        <Logo source={logo} accessibilityIgnoresInvertColors />
+        <Title variant="displaySmall" accessibilityRole="header">
+          Descubra quanto você realmente lucra
+        </Title>
         <Subtitle variant="bodyLarge">
-          Seu lucro de verdade, já descontando combustível e despesas.
+          O que sobra depois do combustível, das despesas e dos custos fixos.
         </Subtitle>
       </Hero>
       <Actions>
-        <Button mode="contained" contentStyle={styles.bigButton} onPress={() => navigation.navigate('Onboarding')}>
+        <Button
+          mode="contained"
+          contentStyle={styles.bigButton}
+          labelStyle={styles.bigLabel}
+          onPress={() => navigation.navigate('Onboarding')}
+        >
           Começar
         </Button>
-        <Button mode="text" disabled>
+        <Button mode="outlined" contentStyle={styles.bigButton} labelStyle={styles.bigLabel} disabled>
           Restaurar backup
         </Button>
       </Actions>
@@ -28,7 +40,8 @@ function WelcomeScreen({ navigation }: WelcomeProps) {
 
 // Botões grandes: uso rápido, às vezes com o carro parado no trânsito (docs/05).
 const styles = StyleSheet.create({
-  bigButton: { height: 52 },
+  bigButton: { height: 56 },
+  bigLabel: { fontSize: 17 },
 });
 
 export default WelcomeScreen;
