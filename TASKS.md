@@ -43,7 +43,7 @@ uma decisão **P**, confirme a decisão em `docs/10-decisoes.md`.
   - [x] Baixar o `google-services.json` para `android/app/` (sem ele o build falha) (20/12/2026)
   - [ ] Ativar Analytics e Crashlytics no console
   - [ ] 👤 Rodar o app num aparelho ou emulador e conferir no DebugView do Analytics que `app_opened` e `screen_view` chegam
-- [ ] **7.** 🤖 Escolher a biblioteca de SQLite para RN 0.87 (New Architecture), registrar a decisão em `docs/10` e atualizar `docs/07`
+- [x] **7.** 🤖 Escolher a biblioteca de SQLite para RN 0.87 (New Architecture), registrar a decisão em `docs/10` e atualizar `docs/07`: `op-sqlite` (C6, 20/12/2026)
 - [ ] **8.** 🤖 Criar a camada de banco local em `src/services/database/`
   - [ ] Migrações versionadas (tabela de versão + migração 1)
   - [ ] Tabelas de `docs/06`: `configuracao`, `turno`, `ganho_plataforma` (cascata), `abastecimento`, `despesa`

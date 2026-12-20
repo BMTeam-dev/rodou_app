@@ -12,6 +12,7 @@
     "test": "jest"
   },
   "dependencies": {
+    "@op-engineering/op-sqlite": "19.0.8",
     "@react-native-firebase/analytics": "26.4.0",
     "@react-native-firebase/app": "26.4.0",
     "@react-native-firebase/crashlytics": "26.4.0",

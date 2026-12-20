@@ -64,9 +64,9 @@ Ainda não existem (criar quando a primeira funcionalidade precisar):
 - `domain/calculations/` - as fórmulas de docs/03 (F2.3, F5, F6) como
   funções puras, com testes em `domain/calculations/__tests__/`. Ficam fora
   de `features/` porque Hoje e Histórico usam as mesmas.
-- Banco local SQLite com migrações versionadas (docs/07). A biblioteca
-  ainda não foi escolhida; o acesso fica em `services/`, nunca direto nas
-  telas.
+- Banco local SQLite com migrações versionadas (docs/07), usando
+  `@op-engineering/op-sqlite` (docs/10, C6). O acesso fica em
+  `services/database/`, nunca direto nas telas.
 
 ## Como adicionar um módulo/feature novo
 
