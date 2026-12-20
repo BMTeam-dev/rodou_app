@@ -25,3 +25,4 @@ fora ou pendente, e como foi verificado.
 | 18. Botão "+" de registros | [18-botao-adicionar.md](18-botao-adicionar.md) |
 | 19. Iniciar turno | [19-iniciar-turno.md](19-iniciar-turno.md) |
 | 20. Encerrar turno | [20-encerrar-turno.md](20-encerrar-turno.md) |
+| 21. Turno já encerrado | [21-turno-ja-encerrado.md](21-turno-ja-encerrado.md) |
