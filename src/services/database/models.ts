@@ -1,4 +1,7 @@
+import type { LocalDate, LocalDateTime } from '../../shared/localDateTime';
 import type { Cents } from '../../shared/money';
+
+export type { LocalDate, LocalDateTime };
 
 // Tipos que o app usa no lugar das linhas cruas do banco (docs/06). Os
 // valores dos enums ficam em português, iguais aos gravados no banco e no
@@ -28,10 +31,6 @@ export const EXPENSE_CATEGORIES = [
 ] as const;
 export type ExpenseCategory = (typeof EXPENSE_CATEGORIES)[number];
 
-// 'AAAA-MM-DD', dia local (RG3).
-export type LocalDate = string;
-// ISO 8601 com o fuso, ex: '2026-12-20T11:00:00-03:00' (shared/localDateTime).
-export type LocalDateTime = string;
 
 export type AppConfig = {
   vehicleType: VehicleType;

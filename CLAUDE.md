@@ -86,8 +86,10 @@ SQLite com `@op-engineering/op-sqlite` (docs/10, C6); decisões em
   publicada.
 - Tabelas `STRICT`, nomes em português iguais aos de docs/06. Decimais não
   monetários como inteiros escalados (`consumo_medio_decimos` = km/l × 10).
-- Datas: use `shared/localDateTime.ts`, nunca `toISOString()` (UTC quebra
-  RG3).
+- Datas: use `shared/localDateTime.ts` para gravar (nunca `toISOString()`,
+  UTC quebra RG3) e `shared/calendar.ts` para dia, semana (segunda a
+  domingo) e mês (`today`, `weekOf`, `monthOf`, `offsetWeek`...). Nunca faça
+  conta de data somando milissegundos na hora local.
 - Testes de banco usam `testing/nodeSqliteConnection.ts` (SQLite do Node,
   em memória) com `initializeDatabase`, as mesmas migrações do app.
 
