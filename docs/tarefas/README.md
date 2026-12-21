@@ -29,3 +29,4 @@ fora ou pendente, e como foi verificado.
 | 22. Abastecimento | [22-abastecimento.md](22-abastecimento.md) |
 | 23. Despesa | [23-despesa.md](23-despesa.md) |
 | 24. Editar e excluir registros | [24-editar-excluir.md](24-editar-excluir.md) |
+| 26. Tela Hoje | [26-hoje.md](26-hoje.md) |

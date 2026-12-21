@@ -108,12 +108,12 @@ uma decisão **P**, confirme a decisão em `docs/10-decisoes.md`.
 
 ## Bloco 4: Tela Hoje (semana 3)
 
-- [ ] **26.** 🤖 Hoje (T3 / F5)
-  - [ ] `CardLucro` com o lucro líquido em destaque (vermelho se negativo)
-  - [ ] Indicadores: faturamento, total de custos, ganho por hora, km, custo por km
-  - [ ] Estado do turno: "Turno em andamento desde HH:MM" e botão iniciar/encerrar
-  - [ ] Estado vazio sem turno, com botão "Iniciar turno"
-  - [ ] Atualiza ao voltar de qualquer registro
+- [x] **26.** 🤖 Hoje (T3 / F5) (21/12/2026, decisões em `docs/tarefas/26-hoje.md`; S9 aprovada como C13)
+  - [x] `CardLucro` com o lucro líquido em destaque (vermelho se negativo)
+  - [x] Indicadores: faturamento, total de custos, ganho por hora, km, custo por km
+  - [x] Estado do turno: "Turno em andamento desde HH:MM" e botão iniciar/encerrar (com "Corrigir")
+  - [x] Estado vazio sem turno, com botão "Iniciar turno"
+  - [x] Atualiza ao voltar de qualquer registro
 - [ ] **27.** 🤖 "Como calculamos" (T12): fórmulas em linguagem simples, aberta por Hoje e por Ajustes
 
 ---

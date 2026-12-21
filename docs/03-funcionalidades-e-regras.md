@@ -97,6 +97,7 @@ custo_por_km      = (combustivel_dia + despesas_dia + custo_fixo_dia) / km_dia
 - Exibir também: faturamento bruto, total de custos, ganho por hora, km rodados e custo por km.
 - Link **"Como calculamos"**, que explica as fórmulas em linguagem simples.
 - Num dia sem turno, o custo fixo não é descontado, e a tela mostra um estado vazio com um botão para iniciar turno.
+- Um turno em andamento já conta como dia trabalhado: o custo fixo é descontado desde o início do turno (C13).
 
 ## F6. Histórico e meta
 
