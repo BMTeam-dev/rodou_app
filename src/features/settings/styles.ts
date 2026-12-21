@@ -37,6 +37,15 @@ export const RowSummary = styled(Text)`
   color: ${colors.auxiliary.neutral};
 `;
 
+export const GroupLabel = styled(Text)`
+  color: ${colors.auxiliary.white};
+  margin-top: 8px;
+`;
+
+export const GroupHint = styled(Text)`
+  color: ${colors.auxiliary.neutral};
+`;
+
 export const Version = styled(Text)`
   color: ${colors.auxiliary.neutral};
   text-align: center;

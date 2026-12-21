@@ -5,13 +5,17 @@ import type { SettingsProps } from '../../navigation/props';
 import { persistedSliceActions } from '../../redux/persistedSlice';
 import { useAppDispatch } from '../../redux/store';
 import { APP_VERSION } from '../../shared/appVersion';
+import { ConfirmDialog } from '../../shared/components/ConfirmDialog';
 import { EmptyState } from '../../shared/components/EmptyState';
+import { useBackup } from '../backup/useBackup';
 import { ComingSoonSection } from '../comingSoon/ComingSoonSection';
 import { useComingSoon } from '../comingSoon/useComingSoon';
 import { useFeedback } from '../feedback/useFeedback';
 import { SECTION_TITLES, SETTINGS_SECTIONS, sectionSummary } from './settingsRules';
 import {
   Body,
+  GroupHint,
+  GroupLabel,
   Row,
   RowSummary,
   RowText,
@@ -23,13 +27,14 @@ import {
 import { useSettings } from './useSettings';
 
 // T11 / F8 (docs/03 e 05): a configuração em seções, cada uma abrindo a
-// própria edição, "Sugerir melhoria" e o card "Em breve" (F7). Backup e
-// privacidade entram aqui nas tarefas 33 e 38.
+// própria edição, "Sugerir melhoria", backup (F8) e o card "Em breve" (F7).
+// A política de privacidade entra aqui na tarefa 38.
 function SettingsScreen({ navigation }: SettingsProps) {
   const dispatch = useAppDispatch();
   const { state, reload } = useSettings();
   const comingSoon = useComingSoon();
   const feedback = useFeedback();
+  const backup = useBackup(reload);
 
   if (state.status === 'failed') {
     return (
@@ -94,6 +99,38 @@ function SettingsScreen({ navigation }: SettingsProps) {
           </SectionList>
         )}
 
+        {/* F8 / fluxo 7: backup em arquivo. */}
+        <SectionList>
+          <GroupLabel variant="titleMedium" accessibilityRole="header">
+            Backup
+          </GroupLabel>
+          <Row
+            onPress={backup.export}
+            disabled={backup.busy}
+            accessibilityRole="button"
+            accessibilityLabel="Exportar backup: salva tudo num arquivo"
+          >
+            <RowText>
+              <RowTitle variant="titleMedium">Exportar backup</RowTitle>
+              <RowSummary variant="bodyMedium">Salva tudo num arquivo para guardar ou levar para outro celular</RowSummary>
+            </RowText>
+            <Icon source="share-variant-outline" size={24} color={colors.auxiliary.neutral} />
+          </Row>
+          <Row
+            onPress={backup.choose}
+            disabled={backup.busy}
+            accessibilityRole="button"
+            accessibilityLabel="Importar backup: substitui os dados deste celular"
+          >
+            <RowText>
+              <RowTitle variant="titleMedium">Importar backup</RowTitle>
+              <RowSummary variant="bodyMedium">Substitui os dados deste celular pelos de um arquivo</RowSummary>
+            </RowText>
+            <Icon source="file-import-outline" size={24} color={colors.auxiliary.neutral} />
+          </Row>
+          <GroupHint variant="bodySmall">O arquivo tem seus ganhos e gastos. Guarde em lugar seguro.</GroupHint>
+        </SectionList>
+
         <ComingSoonSection isWanted={comingSoon.isWanted} onWant={comingSoon.want} />
 
         <Version variant="bodyMedium">Versão {APP_VERSION}</Version>
@@ -108,6 +145,18 @@ function SettingsScreen({ navigation }: SettingsProps) {
       <Snackbar visible={comingSoon.thanksVisible} onDismiss={comingSoon.hideThanks} duration={4000}>
         Valeu! Isso nos ajuda a decidir o que vem primeiro.
       </Snackbar>
+      <Snackbar visible={backup.message !== null} onDismiss={backup.hideMessage} duration={5000}>
+        {backup.message ?? ''}
+      </Snackbar>
+      <ConfirmDialog
+        visible={backup.pendingSummary !== null}
+        title="Substituir os dados?"
+        message={`${backup.pendingSummary ?? ''} Isso substitui todos os dados deste celular e não dá para desfazer.`}
+        confirmLabel="Substituir"
+        destructive
+        onConfirm={backup.confirm}
+        onDismiss={backup.cancel}
+      />
       <Snackbar visible={feedback.noMailApp} onDismiss={feedback.hideNoMailApp} duration={8000}>
         {`Não achamos um app de e-mail. Mande sua sugestão para ${feedback.email}`}
       </Snackbar>

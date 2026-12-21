@@ -51,7 +51,9 @@ Restrições do MVP que moldam o código:
   preferências de app: **os dados do produto vão para o banco local**.
 - `services/` - lógica que fala com o mundo de fora (Firebase, banco local,
   APIs nativas), sem depender de nenhuma tela. Hoje: `analytics/`,
-  `crashReporting/` e `database/`. Services nunca importam de `features/`; a dependência é
+  `crashReporting/`, `database/` e `backup/` (arquivo do backup: gravar,
+  compartilhar, escolher e ler; o formato e a validação ficam em
+  `database/backupFormat.ts`, e o SQL em `database/backupRepository.ts`). Services nunca importam de `features/`; a dependência é
   sempre features → services.
 - `features/<nome>/` - uma tela (ou grupo pequeno de telas relacionadas) +
   tudo que só ela usa. `features/records/AddRecordButton` é o "+" de Hoje e
@@ -204,6 +206,9 @@ biblioteca, uma armadilha de API. Nunca o "o quê".
   `@react-navigation/bottom-tabs` 7.20.0): cada módulo do RN Firebase exige
   a MESMA versão do `app`, e o bottom-tabs mais novo exige um
   `@react-navigation/native` mais novo. Atualize em bloco, nunca um só.
+  `@dr.pogodin/react-native-fs` fica na 2.40.4: a 2.41 usa `ArrayBuffer` na
+  especificação do módulo, e o codegen do RN 0.87 recusa (a build do Android
+  falha em `generateCodegenArtifactsFromSchema`).
 - **Crashlytics não funciona em build de debug**: é um gate nativo
   (`BuildConfig.DEBUG`). Ver comentário em
   `services/crashReporting/crashReporting.service.ts`.
