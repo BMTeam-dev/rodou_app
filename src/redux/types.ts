@@ -1,3 +1,5 @@
+import type { ProFeature } from '../services/analytics/analytics.service';
+
 // Só o que realmente precisa sobreviver a fechar/abrir o app entra aqui -
 // qualquer coisa recalculável fica de fora do persist. Ver store.ts pro
 // mecanismo de persistência seletiva.
@@ -8,4 +10,7 @@
 export type PersistedSlice = {
   // Decide entre Boas-vindas/Onboarding e as abas (navigation/index.tsx).
   onboardingCompleted: boolean;
+  // Recursos Pro em que a pessoa já tocou "Quero!" (F7). Guardado para o
+  // botão continuar como "Pedido" e o evento sair uma vez por recurso.
+  proFeaturesWanted: ProFeature[];
 };

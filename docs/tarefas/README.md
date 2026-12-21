@@ -34,3 +34,4 @@ fora ou pendente, e como foi verificado.
 | 28. Histórico | [28-historico.md](28-historico.md) |
 | 29. Detalhe do dia | [29-detalhe-do-dia.md](29-detalhe-do-dia.md) |
 | 30. Ajustes | [30-ajustes.md](30-ajustes.md) |
+| 31. Card "Em breve" | [31-em-breve.md](31-em-breve.md) |

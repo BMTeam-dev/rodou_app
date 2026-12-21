@@ -50,6 +50,6 @@ src/
 
 ## Eventos de analytics
 
-`onboarding_concluido`, `turno_iniciado`, `turno_encerrado`, `registro_rapido`, `abastecimento_registrado`, `despesa_registrada`, `meta_definida`, `clicou_quero_recurso_pro` (com o nome do recurso), `feedback_aberto`, `backup_exportado`, `backup_importado`.
+`onboarding_concluido`, `turno_iniciado`, `turno_encerrado`, `registro_rapido`, `abastecimento_registrado`, `despesa_registrada`, `meta_definida`, `clicou_quero_recurso_pro` (com o nome do recurso em `feature`: `relatorios`, `comparacao_plataformas`, `exportar_pdf` ou `backup_nuvem`; uma vez por recurso em cada aparelho), `feedback_aberto`, `backup_exportado`, `backup_importado`.
 
 Os eventos **não** carregam valores financeiros nem dados pessoais.

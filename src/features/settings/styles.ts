@@ -37,18 +37,6 @@ export const RowSummary = styled(Text)`
   color: ${colors.auxiliary.neutral};
 `;
 
-export const LinkRow = styled.Pressable`
-  flex-direction: row;
-  align-items: center;
-  gap: 12px;
-  padding: 16px 20px;
-  margin-top: 8px;
-`;
-
-export const LinkText = styled(Text)`
-  color: ${colors.brand.accent};
-`;
-
 export const Version = styled(Text)`
   color: ${colors.auxiliary.neutral};
   text-align: center;

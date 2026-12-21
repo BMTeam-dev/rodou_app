@@ -1,16 +1,16 @@
 import { StyleSheet } from 'react-native';
-import { Button, Icon } from 'react-native-paper';
+import { Button, Icon, Snackbar } from 'react-native-paper';
 import { colors } from '../../configs/colors';
 import type { SettingsProps } from '../../navigation/props';
 import { persistedSliceActions } from '../../redux/persistedSlice';
 import { useAppDispatch } from '../../redux/store';
 import { APP_VERSION } from '../../shared/appVersion';
 import { EmptyState } from '../../shared/components/EmptyState';
+import { ComingSoonSection } from '../comingSoon/ComingSoonSection';
+import { useComingSoon } from '../comingSoon/useComingSoon';
 import { SECTION_TITLES, SETTINGS_SECTIONS, sectionSummary } from './settingsRules';
 import {
   Body,
-  LinkRow,
-  LinkText,
   Row,
   RowSummary,
   RowText,
@@ -22,11 +22,12 @@ import {
 import { useSettings } from './useSettings';
 
 // T11 / F8 (docs/03 e 05): a configuração em seções, cada uma abrindo a
-// própria edição. Backup, "Em breve", feedback e privacidade entram aqui
-// nas tarefas 31 a 33 e 38.
+// própria edição, e o card "Em breve" (F7). Feedback, backup e privacidade
+// entram aqui nas tarefas 32, 33 e 38.
 function SettingsScreen({ navigation }: SettingsProps) {
   const dispatch = useAppDispatch();
   const { state, reload } = useSettings();
+  const comingSoon = useComingSoon();
 
   if (state.status === 'failed') {
     return (
@@ -63,14 +64,22 @@ function SettingsScreen({ navigation }: SettingsProps) {
                 </Row>
               );
             })}
+            {/* F8: link "Como calculamos" (T12), no mesmo formato das seções. */}
+            <Row
+              onPress={() => navigation.navigate('HowWeCalculate')}
+              accessibilityRole="button"
+              accessibilityLabel="Como calculamos: como o app chega no seu lucro"
+            >
+              <RowText>
+                <RowTitle variant="titleMedium">Como calculamos</RowTitle>
+                <RowSummary variant="bodyMedium">Como o app chega no seu lucro</RowSummary>
+              </RowText>
+              <Icon source="chevron-right" size={24} color={colors.auxiliary.neutral} />
+            </Row>
           </SectionList>
         )}
 
-        {/* F8: link "Como calculamos" (T12). */}
-        <LinkRow onPress={() => navigation.navigate('HowWeCalculate')} accessibilityRole="button">
-          <Icon source="calculator-variant-outline" size={24} color={colors.brand.accent} />
-          <LinkText variant="titleMedium">Como calculamos</LinkText>
-        </LinkRow>
+        <ComingSoonSection isWanted={comingSoon.isWanted} onWant={comingSoon.want} />
 
         <Version variant="bodyMedium">Versão {APP_VERSION}</Version>
 
@@ -81,6 +90,9 @@ function SettingsScreen({ navigation }: SettingsProps) {
           </Button>
         )}
       </Body>
+      <Snackbar visible={comingSoon.thanksVisible} onDismiss={comingSoon.hideThanks} duration={4000}>
+        Valeu! Isso nos ajuda a decidir o que vem primeiro.
+      </Snackbar>
     </Screen>
   );
 }

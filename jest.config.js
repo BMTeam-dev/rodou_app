@@ -5,4 +5,7 @@ process.env.TZ = 'America/Sao_Paulo';
 
 module.exports = {
   preset: '@react-native/jest-preset',
+  // O padrão do preset, mais o immer (usado pelo Redux Toolkit), que só é
+  // publicado como ESM: sem isso, nenhum teste de slice do redux roda.
+  transformIgnorePatterns: ['node_modules/(?!((jest-)?react-native|@react-native(-community)?|immer)/)'],
 };

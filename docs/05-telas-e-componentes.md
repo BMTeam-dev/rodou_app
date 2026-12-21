@@ -24,7 +24,7 @@ Botão flutuante "+" (em Hoje e Histórico): Turno já encerrado | Abastecimento
 | T8 | Despesa | Valor, categoria, descrição, data | F4 |
 | T9 | Histórico | Abas Semana/Mês, seletor de período, resumo, lista de dias, meta | F6 |
 | T10 | Detalhe do dia | Indicadores do dia, lista de turnos, despesas e abastecimentos editáveis (abastecimentos fora do lucro, C11). Aberto por T9 e T3. Sem "+"; excluir só pela tela de edição | F6 |
-| T11 | Ajustes | Seções Veículo e combustível, Plataformas e Custo fixo e meta (cada uma abre a própria edição), backup, feedback, privacidade, "Como calculamos" e versão | F8, F7 |
+| T11 | Ajustes | Seções Veículo e combustível, Plataformas e Custo fixo e meta (cada uma abre a própria edição), card "Em breve", backup, feedback, privacidade, "Como calculamos" e versão | F8, F7 |
 | T12 | Como calculamos | Explicação das fórmulas em linguagem simples | F5 |
 
 ## Componentes reutilizáveis

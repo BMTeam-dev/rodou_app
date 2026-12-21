@@ -1,8 +1,10 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import type { ProFeature } from '../services/analytics/analytics.service';
 import { PersistedSlice } from './types';
 
 const initialState: PersistedSlice = {
   onboardingCompleted: false,
+  proFeaturesWanted: [],
 };
 
 export const persistedSlice = createSlice({
@@ -11,6 +13,11 @@ export const persistedSlice = createSlice({
   reducers: {
     setOnboardingCompleted: (state: PersistedSlice, action: PayloadAction<boolean>) => {
       state.onboardingCompleted = action.payload;
+    },
+    markProFeatureWanted: (state: PersistedSlice, action: PayloadAction<ProFeature>) => {
+      if (!state.proFeaturesWanted.includes(action.payload)) {
+        state.proFeaturesWanted.push(action.payload);
+      }
     },
     // Adicione um reducer aqui pra cada novo campo persistido - e lembre de
     // incluir o nome do campo na whitelist em store.ts, senão ele nunca sai

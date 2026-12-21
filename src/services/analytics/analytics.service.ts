@@ -17,7 +17,8 @@ import {
 // só contagens, categorias e flags.
 const analyticsInstance = getAnalytics();
 
-type ProFeature = 'relatorios' | 'comparacao_plataformas' | 'exportar_pdf';
+// Os recursos do card "Em breve" (F7), como vão no parâmetro do evento.
+export type ProFeature = 'relatorios' | 'comparacao_plataformas' | 'exportar_pdf' | 'backup_nuvem';
 
 export const analyticsService = {
   // Liga/desliga a coleta (ex: opção de privacidade em Ajustes). Fica salvo
