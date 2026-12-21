@@ -82,18 +82,30 @@ export type DayRow = {
   date: LocalDate;
   label: string; // "Seg, 21/12"
   netProfitCents: number;
-  hours: string | null; // null num dia só com despesa
+  detail: string; // horas, "Sem turno" ou "Só abastecimento"
 };
 
 // Lista de dias (ItemDia), do mais recente para o mais antigo: o que a
 // pessoa procura primeiro é a semana que está acontecendo.
-export function dayRows(days: ReadonlyArray<DayEntry>): DayRow[] {
-  return [...days].reverse().map(({ date, summary }) => ({
-    date,
-    label: formatDayLabel(date),
-    netProfitCents: summary.netProfitCents,
-    hours: summary.hasShift ? formatDuration(summary.minutes) : null,
-  }));
+//
+// Um dia só com abastecimento também entra, com lucro zero: ele não muda o
+// lucro (C10), mas é pelo Detalhe do dia que o abastecimento se edita e se
+// exclui (C11), e sem a linha não haveria como chegar até ele.
+export function dayRows(days: ReadonlyArray<DayEntry>, refuelDates: ReadonlyArray<LocalDate>): DayRow[] {
+  const rows = new Map<LocalDate, DayRow>();
+  for (const date of refuelDates) {
+    rows.set(date, { date, label: formatDayLabel(date), netProfitCents: 0, detail: 'Só abastecimento' });
+  }
+  for (const { date, summary } of days) {
+    rows.set(date, {
+      date,
+      label: formatDayLabel(date),
+      netProfitCents: summary.netProfitCents,
+      detail: summary.hasShift ? formatDuration(summary.minutes) : 'Sem turno',
+    });
+  }
+  // 'AAAA-MM-DD' em ordem alfabética é a ordem cronológica.
+  return [...rows.values()].sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
 export function emptyPeriodMessage(kind: PeriodKind): string {

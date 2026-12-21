@@ -21,3 +21,10 @@ export function formatDuration(totalMinutes: number): string {
   }
   return minutes === 0 ? `${hours} h` : `${hours} h ${minutes} min`;
 }
+
+// Litros guardados em centésimos (3180 = "31,80 l"), como no banco.
+export function formatLiters(hundredths: number): string {
+  const whole = Math.floor(hundredths / 100);
+  const fraction = String(hundredths % 100).padStart(2, '0');
+  return `${formatInteger(whole)},${fraction} l`;
+}

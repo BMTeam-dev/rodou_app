@@ -32,3 +32,4 @@ fora ou pendente, e como foi verificado.
 | 26. Tela Hoje | [26-hoje.md](26-hoje.md) |
 | 27. Como calculamos | [27-como-calculamos.md](27-como-calculamos.md) |
 | 28. Histórico | [28-historico.md](28-historico.md) |
+| 29. Detalhe do dia | [29-detalhe-do-dia.md](29-detalhe-do-dia.md) |

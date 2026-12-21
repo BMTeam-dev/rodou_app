@@ -14,6 +14,8 @@ import EditShiftScreen from '../features/shift/EditShiftScreen';
 import RefuelScreen from '../features/refuel/RefuelScreen';
 import ExpenseScreen from '../features/expenses/ExpenseScreen';
 import HowWeCalculateScreen from '../features/howWeCalculate/HowWeCalculateScreen';
+import DayDetailScreen from '../features/dayDetail/DayDetailScreen';
+import { formatDayLabel } from '../shared/clockTime';
 import { MainTabs } from './MainTabs';
 import { colors } from '../configs/colors';
 
@@ -68,6 +70,11 @@ export function Routes() {
               options={({ route }) => ({ title: route.params ? 'Editar despesa' : 'Despesa' })}
             />
             <Stack.Screen name="HowWeCalculate" component={HowWeCalculateScreen} options={{ title: 'Como calculamos' }} />
+            <Stack.Screen
+              name="DayDetail"
+              component={DayDetailScreen}
+              options={({ route }) => ({ title: formatDayLabel(route.params.date) })}
+            />
           </Stack.Group>
         </>
       )}

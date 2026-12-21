@@ -8,6 +8,7 @@ import { formatDayLabel } from '../../shared/clockTime';
 import { AddRecordButton } from '../records/AddRecordButton';
 import {
   Body,
+  CardLinks,
   Hint,
   IndicatorCell,
   IndicatorGrid,
@@ -113,15 +114,24 @@ function TodayScreen({ navigation }: TodayProps) {
                 // ao encerrar.
                 <Hint variant="bodyMedium">Os ganhos e o combustível entram quando você encerrar o turno.</Hint>
               )}
-              {/* F5: link "Como calculamos" (T12). */}
-              <Button
-                mode="text"
-                icon="calculator-variant-outline"
-                style={styles.howLink}
-                onPress={() => navigation.navigate('HowWeCalculate')}
-              >
-                Como calculamos
-              </Button>
+              <CardLinks>
+                {/* Os registros de hoje só se editam pelo Detalhe do dia (T10). */}
+                <Button
+                  mode="text"
+                  icon="format-list-bulleted"
+                  onPress={() => navigation.navigate('DayDetail', { date: todayDate })}
+                >
+                  Ver registros do dia
+                </Button>
+                {/* F5: link "Como calculamos" (T12). */}
+                <Button
+                  mode="text"
+                  icon="calculator-variant-outline"
+                  onPress={() => navigation.navigate('HowWeCalculate')}
+                >
+                  Como calculamos
+                </Button>
+              </CardLinks>
             </ProfitCard>
             <IndicatorGrid>
               {todayIndicators(view.summary).map(item => (
@@ -144,7 +154,6 @@ const styles = StyleSheet.create({
   bigLabel: { fontSize: 17 },
   emptyButton: { marginTop: 24 },
   flexButton: { flex: 1 },
-  howLink: { alignSelf: 'flex-start', marginLeft: -12 },
 });
 
 export default TodayScreen;

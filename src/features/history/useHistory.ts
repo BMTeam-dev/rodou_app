@@ -9,6 +9,7 @@ import {
 import { crashReportingService } from '../../services/crashReporting/crashReporting.service';
 import { getRepositories } from '../../services/database/database.service';
 import { today, type DateRange } from '../../shared/calendar';
+import type { LocalDate } from '../../shared/localDateTime';
 import type { Cents } from '../../shared/money';
 import { canGoForward, currentPeriod, offsetPeriod, type PeriodKind } from './historyRules';
 
@@ -19,6 +20,7 @@ type HistoryState =
       summary: PeriodSummary;
       // Só na aba Mês e com meta definida (F6).
       goal: (GoalProgress & { goalCents: Cents }) | null;
+      refuelDates: LocalDate[];
     }
   | { status: 'failed' };
 
@@ -33,11 +35,12 @@ export function useHistory() {
   const load = useCallback(async (loadKind: PeriodKind, loadRange: DateRange) => {
     const loadId = ++latestLoad.current;
     try {
-      const { config, shifts, expenses } = await getRepositories();
-      const [appConfig, periodShifts, periodExpenses] = await Promise.all([
+      const { config, shifts, expenses, refuels } = await getRepositories();
+      const [appConfig, periodShifts, periodExpenses, periodRefuels] = await Promise.all([
         config.get(),
         shifts.listByDateRange(loadRange.from, loadRange.to),
         expenses.listByDateRange(loadRange.from, loadRange.to),
+        refuels.listByDateRange(loadRange.from, loadRange.to),
       ]);
       if (!appConfig) {
         throw new Error('Configuração ausente no Histórico');
@@ -50,7 +53,8 @@ export function useHistory() {
           ? { ...goalProgress(summary.totals.netProfitCents, goalCents), goalCents }
           : null;
       if (loadId === latestLoad.current) {
-        setState({ status: 'ready', summary, goal });
+        const refuelDates = periodRefuels.map(refuel => refuel.date);
+        setState({ status: 'ready', summary, goal, refuelDates });
       }
     } catch (loadError) {
       crashReportingService.recordError(loadError, 'history_load');

@@ -96,9 +96,22 @@ describe('dayRows', () => {
       [{ date: '2026-12-16', amountCents: 2000 }],
       settings,
     );
-    expect(dayRows(days)).toEqual([
-      { date: '2026-12-16', label: 'Qua, 16/12', netProfitCents: -2000, hours: null },
-      { date: '2026-12-14', label: 'Seg, 14/12', netProfitCents: 24000, hours: '8 h' },
+    expect(dayRows(days, [])).toEqual([
+      { date: '2026-12-16', label: 'Qua, 16/12', netProfitCents: -2000, detail: 'Sem turno' },
+      { date: '2026-12-14', label: 'Seg, 14/12', netProfitCents: 24000, detail: '8 h' },
+    ]);
+  });
+
+  it('dia só com abastecimento entra com lucro zero; com turno, vale o turno (C11)', () => {
+    const { days } = summarizePeriod(
+      { from: '2026-12-14', to: '2026-12-20' },
+      [shift('2026-12-14', 480, 30000)],
+      [],
+      settings,
+    );
+    expect(dayRows(days, ['2026-12-14', '2026-12-17', '2026-12-17'])).toEqual([
+      { date: '2026-12-17', label: 'Qui, 17/12', netProfitCents: 0, detail: 'Só abastecimento' },
+      { date: '2026-12-14', label: 'Seg, 14/12', netProfitCents: 24000, detail: '8 h' },
     ]);
   });
 });

@@ -26,10 +26,11 @@ import { useHistory } from './useHistory';
 
 // T9 / F6 (docs/03 e 05): abas Semana e Mês, seletor de período, resumo,
 // meta do mês e lista de dias.
-function HistoryScreen(_props: HistoryProps) {
+function HistoryScreen({ navigation }: HistoryProps) {
   const history = useHistory();
   const { state, kind, range } = history;
   const label = periodLabel(kind, range, today());
+  const rows = state.status === 'ready' ? dayRows(state.summary.days, state.refuelDates) : [];
 
   return (
     <Screen>
@@ -94,12 +95,18 @@ function HistoryScreen(_props: HistoryProps) {
           </IndicatorGrid>
 
           <SectionTitle variant="labelLarge">Dias</SectionTitle>
-          {state.summary.days.length === 0 ? (
+          {rows.length === 0 ? (
             <EmptyText variant="bodyMedium">{emptyPeriodMessage(kind)}</EmptyText>
           ) : (
             <DayList>
-              {dayRows(state.summary.days).map(row => (
-                <DayItem key={row.date} label={row.label} profitCents={row.netProfitCents} hours={row.hours} />
+              {rows.map(row => (
+                <DayItem
+                  key={row.date}
+                  label={row.label}
+                  profitCents={row.netProfitCents}
+                  detail={row.detail}
+                  onPress={() => navigation.navigate('DayDetail', { date: row.date })}
+                />
               ))}
             </DayList>
           )}
