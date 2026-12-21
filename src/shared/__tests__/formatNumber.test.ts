@@ -1,4 +1,4 @@
-import { formatDuration, formatInteger, formatKm } from '../formatNumber';
+import { formatDuration, formatInteger, formatKm, formatLiters } from '../formatNumber';
 
 describe('formatInteger e formatKm', () => {
   it('separador de milhar com ponto', () => {
@@ -17,5 +17,13 @@ describe('formatDuration', () => {
     expect(formatDuration(45)).toBe('45 min');
     expect(formatDuration(480)).toBe('8 h');
     expect(formatDuration(2240)).toBe('37 h 20 min');
+  });
+});
+
+describe('formatLiters', () => {
+  it('centésimos de litro com vírgula', () => {
+    expect(formatLiters(3180)).toBe('31,80 l');
+    expect(formatLiters(5)).toBe('0,05 l');
+    expect(formatLiters(123456)).toBe('1.234,56 l');
   });
 });

@@ -24,14 +24,14 @@ como **C14** (custo fixo do histórico pela configuração atual).
 | Ganho médio por hora = lucro total ÷ horas totais, não a média dos dias | Já era a regra do `summarizePeriod` (tarefa 13): um dia de 1 hora não pode pesar o mesmo que um de 10 |
 | `GoalBar` só na aba Mês e só com meta: meta à direita, barra, lucro do mês e "Faltam R$ X" ou "Meta batida!". Um mês no prejuízo mostra a barra vazia, mas o trilho continua visível | F6 e `docs/05`. A barra vai de 0 a 1 (`goalProgress`), então o "faltam" soma o prejuízo (−R$ 74 com meta de R$ 800 = faltam R$ 874) |
 | Lista de dias (`DayItem`) do mais recente para o mais antigo, só com os dias que têm turno ou despesa. Um dia só com despesa mostra "Sem turno" no lugar das horas | O que a pessoa procura primeiro é o dia mais recente. Dias sem nada não acrescentam informação |
-| Os dias da lista ainda não são tocáveis | O Detalhe do dia é a tarefa 29, que liga o toque. Decidido em 21/12/2026 |
+| Os dias da lista ainda não são tocáveis | O Detalhe do dia é a tarefa 29, que liga o toque. Decidido em 21/12/2026. A tarefa 29 ligou o toque e passou a incluir os dias só com abastecimento (C15) |
 | Abastecimentos não aparecem na lista nem no resumo | Não entram no lucro (C10). Vão aparecer no Detalhe do dia (C11) |
 | `GoalBar` e `DayItem` em `shared/components/` recebem só números e textos prontos | `shared/` não importa de `domain/` (`CLAUDE.md`). Eles também servem para o Detalhe do dia |
 | Recarrega ao ganhar foco e a cada troca de aba ou de período (o `useFocusEffect` depende do período). As abas e o seletor ficam visíveis enquanto o conteúdo carrega | Editar ou excluir atualiza os totais (`docs/09`). Uma resposta atrasada não sobrescreve outra mais nova (`latestLoad`) |
 
 ## Fora do escopo
 
-- Tocar num dia para abrir o Detalhe do dia (tarefa 29).
+- Tocar num dia para abrir o Detalhe do dia (feito na tarefa 29).
 - Guardar o custo fixo de cada mês (ver C14).
 
 ## Como foi verificado

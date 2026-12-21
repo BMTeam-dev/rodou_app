@@ -46,3 +46,12 @@ export const IndicatorGrid = styled.View`
 export const IndicatorCell = styled.View`
   width: 50%;
 `;
+
+// Links do card de lucro, alinhados ao texto do card (o botão de texto do
+// Paper tem 12px de respiro à esquerda).
+export const CardLinks = styled.View`
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin-left: -12px;
+`;

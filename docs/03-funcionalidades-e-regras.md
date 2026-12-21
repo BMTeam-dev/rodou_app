@@ -105,7 +105,7 @@ custo_por_km      = (combustivel_dia + despesas_dia + custo_fixo_dia) / km_dia
 
 - Abas **Semana** (segunda a domingo) e **Mês** (mês civil), com navegação para períodos anteriores.
 - Para o período: lucro líquido total, faturamento, custos, horas, km e ganho médio por hora.
-- Lista de dias com o lucro de cada um. Ao tocar num dia, abre o detalhe com os turnos, despesas e abastecimentos (C11), editáveis.
+- Lista de dias com o lucro de cada um, incluindo os dias só com abastecimento (C15). Ao tocar num dia, abre o detalhe com os turnos, despesas e abastecimentos (C11), editáveis.
 - Lucro do período = soma dos lucros diários (mesmas fórmulas de F5).
 - **Meta mensal** (se definida): barra de progresso `lucro_mes / meta_mensal` e quanto falta.
 - O histórico guarda **todos os dados**, sem limite no MVP.

@@ -1,4 +1,5 @@
 import { NavigatorScreenParams } from '@react-navigation/native';
+import type { LocalDate } from '../shared/localDateTime';
 
 // Uma entrada por tela, com os parâmetros de navegação dela (ou `undefined`
 // se não recebe nenhum). Toda vez que criar uma tela nova (ver CLAUDE.md,
@@ -17,6 +18,7 @@ export type ScreensTypes = {
   Refuel: { refuelId: string } | undefined; // T7
   Expense: { expenseId: string } | undefined; // T8
   HowWeCalculate: undefined; // T12 (Como calculamos)
+  DayDetail: { date: LocalDate }; // T10 (Detalhe do dia)
 };
 
 export type TabsTypes = {

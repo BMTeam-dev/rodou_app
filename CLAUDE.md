@@ -60,7 +60,8 @@ Restrições do MVP que moldam o código:
   recebem o id (`{ shiftId }`, `{ refuelId }`, `{ expenseId }`); o turno ao
   vivo se edita em `EditShift`. Para abrir a edição de um turno, use
   `shiftEditRoute` (`records/editRoutes.ts`). Exclusão: `DeleteRecordButton`
-  + `useRecordRemoval` (RG5).
+  + `useRecordRemoval` (RG5). `features/dayDetail/` (`DayDetail: { date }`)
+  lista os registros de um dia e é a porta de entrada dessas edições.
 - `shared/` - utilitário genérico usado por mais de um service/feature, sem
   depender de nenhum dos dois (ex: `money.ts`, `formatNumber.ts` para km). `shared/components/` tem os
   componentes visuais reaproveitados: `EmptyState`, `KeyboardAvoider` e os

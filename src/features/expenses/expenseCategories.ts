@@ -15,3 +15,7 @@ export const EXPENSE_CATEGORY_OPTIONS: ChipOption<ExpenseCategory>[] = EXPENSE_C
   value,
   ...OPTIONS[value],
 }));
+
+export function expenseCategoryLabel(category: ExpenseCategory): string {
+  return OPTIONS[category].label;
+}
