@@ -12,6 +12,7 @@ export type RefuelProps = StackScreenProps<'Refuel'>;
 export type ExpenseProps = StackScreenProps<'Expense'>;
 export type HowWeCalculateProps = StackScreenProps<'HowWeCalculate'>;
 export type DayDetailProps = StackScreenProps<'DayDetail'>;
+export type EditSettingsProps = StackScreenProps<'EditSettings'>;
 
 export type TodayProps = TabScreenProps<'Today'>;
 export type HistoryProps = TabScreenProps<'History'>;

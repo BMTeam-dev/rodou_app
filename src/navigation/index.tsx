@@ -15,6 +15,8 @@ import RefuelScreen from '../features/refuel/RefuelScreen';
 import ExpenseScreen from '../features/expenses/ExpenseScreen';
 import HowWeCalculateScreen from '../features/howWeCalculate/HowWeCalculateScreen';
 import DayDetailScreen from '../features/dayDetail/DayDetailScreen';
+import EditSettingsScreen from '../features/settings/EditSettingsScreen';
+import { SECTION_TITLES } from '../features/settings/settingsRules';
 import { formatDayLabel } from '../shared/clockTime';
 import { MainTabs } from './MainTabs';
 import { colors } from '../configs/colors';
@@ -74,6 +76,11 @@ export function Routes() {
               name="DayDetail"
               component={DayDetailScreen}
               options={({ route }) => ({ title: formatDayLabel(route.params.date) })}
+            />
+            <Stack.Screen
+              name="EditSettings"
+              component={EditSettingsScreen}
+              options={({ route }) => ({ title: SECTION_TITLES[route.params.section] })}
             />
           </Stack.Group>
         </>

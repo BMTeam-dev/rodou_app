@@ -77,6 +77,10 @@ def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 // Chave de upload da Play Store: fica fora do git (android/keystore.properties
 // + app/rodou-upload.keystore). Sem o arquivo, o release cai na chave de debug
 // para o build continuar funcionando em outra máquina.
+// Versão do app: o package.json é a fonte única (Ajustes mostra a mesma, F8).
+// O versionCode continua aqui e sobe a cada envio à Play Store.
+def appVersion = new groovy.json.JsonSlurper().parse(file("../../package.json")).version
+
 def keystorePropertiesFile = rootProject.file('keystore.properties')
 def keystoreProperties = new Properties()
 if (keystorePropertiesFile.exists()) {
@@ -94,7 +98,7 @@ android {
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
-        versionName "1.0"
+        versionName appVersion
     }
     signingConfigs {
         debug {
