@@ -8,6 +8,7 @@ import { APP_VERSION } from '../../shared/appVersion';
 import { EmptyState } from '../../shared/components/EmptyState';
 import { ComingSoonSection } from '../comingSoon/ComingSoonSection';
 import { useComingSoon } from '../comingSoon/useComingSoon';
+import { useFeedback } from '../feedback/useFeedback';
 import { SECTION_TITLES, SETTINGS_SECTIONS, sectionSummary } from './settingsRules';
 import {
   Body,
@@ -22,12 +23,13 @@ import {
 import { useSettings } from './useSettings';
 
 // T11 / F8 (docs/03 e 05): a configuração em seções, cada uma abrindo a
-// própria edição, e o card "Em breve" (F7). Feedback, backup e privacidade
-// entram aqui nas tarefas 32, 33 e 38.
+// própria edição, "Sugerir melhoria" e o card "Em breve" (F7). Backup e
+// privacidade entram aqui nas tarefas 33 e 38.
 function SettingsScreen({ navigation }: SettingsProps) {
   const dispatch = useAppDispatch();
   const { state, reload } = useSettings();
   const comingSoon = useComingSoon();
+  const feedback = useFeedback();
 
   if (state.status === 'failed') {
     return (
@@ -76,6 +78,19 @@ function SettingsScreen({ navigation }: SettingsProps) {
               </RowText>
               <Icon source="chevron-right" size={24} color={colors.auxiliary.neutral} />
             </Row>
+            {/* F7 (C16): abre o app de e-mail. */}
+            <Row
+              onPress={feedback.open}
+              accessibilityRole="button"
+              accessibilityLabel="Sugerir melhoria: conte o que falta ou o que pode melhorar"
+              accessibilityHint="Abre o seu app de e-mail"
+            >
+              <RowText>
+                <RowTitle variant="titleMedium">Sugerir melhoria</RowTitle>
+                <RowSummary variant="bodyMedium">Conte o que falta ou o que pode melhorar</RowSummary>
+              </RowText>
+              <Icon source="email-outline" size={24} color={colors.auxiliary.neutral} />
+            </Row>
           </SectionList>
         )}
 
@@ -92,6 +107,9 @@ function SettingsScreen({ navigation }: SettingsProps) {
       </Body>
       <Snackbar visible={comingSoon.thanksVisible} onDismiss={comingSoon.hideThanks} duration={4000}>
         Valeu! Isso nos ajuda a decidir o que vem primeiro.
+      </Snackbar>
+      <Snackbar visible={feedback.noMailApp} onDismiss={feedback.hideNoMailApp} duration={8000}>
+        {`Não achamos um app de e-mail. Mande sua sugestão para ${feedback.email}`}
       </Snackbar>
     </Screen>
   );

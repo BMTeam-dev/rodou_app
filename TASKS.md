@@ -30,7 +30,7 @@ uma decisão **P**, confirme a decisão em `docs/10-decisoes.md`.
 - [ ] **3.** 👤 Revisar `docs/` com o que saiu das entrevistas e aprovar (ou não) as sugestões S1–S8
 - [ ] **4.** 👤 Decidir as pendências que bloqueiam o MVP (`docs/10`):
   - [x] **P7:** entregadores de moto desde o início? Sim, carro e moto (C8, 20/12/2026)
-  - [ ] **P5:** canal do "Sugerir melhoria" (WhatsApp, formulário ou e-mail)
+  - [x] **P5:** canal do "Sugerir melhoria": e-mail, bmteamdev@gmail.com (C16, 21/12/2026; endereço em `src/configs/feedback.ts`)
   - [ ] **P8:** lembrete diário entra no MVP? (hoje `docs/02` deixa fora)
   - [ ] **P3:** nome definitivo (conferir Play Store e INPI). Se mudar, trocar `com.bmteam.rodou` **antes** do primeiro envio à loja
 - [ ] **5.** 👤 Mudar o repositório `BMTeam-dev/rodou_app` para privado
@@ -127,7 +127,7 @@ uma decisão **P**, confirme a decisão em `docs/10-decisoes.md`.
 - [x] **29.** 🤖 Detalhe do dia (T10): indicadores do dia e lista de turnos, despesas e abastecimentos (C11) que abrem as telas de edição da tarefa 24 (`shiftEditRoute`); totais atualizam após editar ou excluir. Aberto ao tocar num `DayItem` do Histórico (tarefa 28) (21/12/2026, decisões em `docs/tarefas/29-detalhe-do-dia.md`; C15)
 - [x] **30.** 🤖 Ajustes (T11 / F8): editar veículo, combustível, consumo, preço, plataformas, custo fixo, dias planejados e meta; mostrar a versão do app; manter o link "Como calculamos" (tarefa 27) (21/12/2026, decisões em `docs/tarefas/30-ajustes.md`)
 - [x] **31.** 🤖 Card "Em breve" (F7) com o botão "Quero!" por recurso: evento `clicou_quero_recurso_pro` e agradecimento, sem cobrança (21/12/2026, decisões em `docs/tarefas/31-em-breve.md`)
-- [ ] **32.** 🤖 "Sugerir melhoria" (F7), pelo canal decidido em **P5**; evento `feedback_aberto`
+- [x] **32.** 🤖 "Sugerir melhoria" (F7), pelo canal decidido em **P5**; evento `feedback_aberto` (21/12/2026, decisões em `docs/tarefas/32-sugerir-melhoria.md`; C16)
 - [ ] **33.** 🤖 Backup (F8)
   - [ ] Exportar JSON no formato de `docs/06` (com `versao_schema`) pelo seletor de compartilhamento do Android; evento `backup_exportado`
   - [ ] Importar: validar o arquivo, rejeitar inválido ou de versão incompatível sem apagar nada e substituir só após confirmação; evento `backup_importado`
