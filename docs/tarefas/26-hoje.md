@@ -28,7 +28,7 @@ aprovada como **C13** (turno em andamento já desconta o custo fixo).
 
 ## Fora do escopo
 
-- O link "Como calculamos" (tarefa 27).
+- O link "Como calculamos" (tarefa 27, já ligado ao card).
 - A meta do mês (`BarraMeta`), que fica no Histórico (tarefa 28).
 
 ## Observação

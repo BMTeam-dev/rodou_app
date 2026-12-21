@@ -10,3 +10,7 @@ export const Screen = styled.View`
 export const DebugButton = styled(Button)`
   margin-top: 24px;
 `;
+
+export const HowLinkButton = styled(Button)`
+  margin-top: 24px;
+`;
