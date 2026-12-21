@@ -10,6 +10,7 @@ import OnboardingScreen from '../features/onboarding/OnboardingScreen';
 import StartShiftScreen from '../features/shift/StartShiftScreen';
 import CloseShiftScreen from '../features/shift/CloseShiftScreen';
 import QuickShiftScreen from '../features/shift/QuickShiftScreen';
+import EditShiftScreen from '../features/shift/EditShiftScreen';
 import RefuelScreen from '../features/refuel/RefuelScreen';
 import ExpenseScreen from '../features/expenses/ExpenseScreen';
 import { MainTabs } from './MainTabs';
@@ -49,9 +50,22 @@ export function Routes() {
           <Stack.Group screenOptions={withHeader}>
             <Stack.Screen name="StartShift" component={StartShiftScreen} options={{ title: 'Iniciar turno' }} />
             <Stack.Screen name="CloseShift" component={CloseShiftScreen} options={{ title: 'Encerrar turno' }} />
-            <Stack.Screen name="QuickShift" component={QuickShiftScreen} options={{ title: 'Turno já encerrado' }} />
-            <Stack.Screen name="Refuel" component={RefuelScreen} options={{ title: 'Abastecimento' }} />
-            <Stack.Screen name="Expense" component={ExpenseScreen} options={{ title: 'Despesa' }} />
+            <Stack.Screen
+              name="QuickShift"
+              component={QuickShiftScreen}
+              options={({ route }) => ({ title: route.params ? 'Editar turno' : 'Turno já encerrado' })}
+            />
+            <Stack.Screen name="EditShift" component={EditShiftScreen} options={{ title: 'Editar turno' }} />
+            <Stack.Screen
+              name="Refuel"
+              component={RefuelScreen}
+              options={({ route }) => ({ title: route.params ? 'Editar abastecimento' : 'Abastecimento' })}
+            />
+            <Stack.Screen
+              name="Expense"
+              component={ExpenseScreen}
+              options={({ route }) => ({ title: route.params ? 'Editar despesa' : 'Despesa' })}
+            />
           </Stack.Group>
         </>
       )}

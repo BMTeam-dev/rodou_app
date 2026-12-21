@@ -1,4 +1,4 @@
-import { maskDateDigits, parseDateInput } from '../dateInput';
+import { formatDateInput, maskDateDigits, parseDateInput } from '../dateInput';
 
 describe('maskDateDigits', () => {
   it('põe as barras enquanto se digita', () => {
@@ -27,5 +27,12 @@ describe('parseDateInput', () => {
     expect(parseDateInput('31/02/2026')).toBeNull();
     expect(parseDateInput('29/02/2026')).toBeNull();
     expect(parseDateInput('00/01/2026')).toBeNull();
+  });
+});
+
+describe('formatDateInput', () => {
+  it('converte de AAAA-MM-DD e volta igual pelo parseDateInput', () => {
+    expect(formatDateInput('2026-03-05')).toBe('05/03/2026');
+    expect(parseDateInput(formatDateInput('2028-02-29'))).toBe('2028-02-29');
   });
 });

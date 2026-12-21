@@ -11,9 +11,11 @@ export type ScreensTypes = {
   MainTabs: NavigatorScreenParams<TabsTypes> | undefined;
   StartShift: undefined; // T4
   CloseShift: undefined; // T5
-  QuickShift: undefined; // T6 (Turno já encerrado)
-  Refuel: undefined; // T7
-  Expense: undefined; // T8
+  // Sem parâmetros: registro novo. Com o id: edição do registro (RG5).
+  QuickShift: { shiftId: string } | undefined; // T6 (Turno já encerrado)
+  EditShift: { shiftId: string }; // edição de turno ao vivo, em andamento ou encerrado (RG5)
+  Refuel: { refuelId: string } | undefined; // T7
+  Expense: { expenseId: string } | undefined; // T8
 };
 
 export type TabsTypes = {

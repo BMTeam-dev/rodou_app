@@ -27,6 +27,11 @@ export function formatClock(date: Date): string {
   return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
+// "HH:MM" de minutos desde a meia-noite: preenche o TimeField na edição.
+export function formatMinutesOfDay(minutesOfDay: number): string {
+  return `${pad(Math.floor(minutesOfDay / 60))}:${pad(minutesOfDay % 60)}`;
+}
+
 // O instante em que o relógio local marca `minutesOfDay` no dia `date`.
 export function atLocalTime(date: LocalDate, minutesOfDay: number): Date {
   const [year, month, day] = date.split('-').map(Number);

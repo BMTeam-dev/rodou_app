@@ -6,17 +6,28 @@ import { EmptyState } from '../../shared/components/EmptyState';
 import { KeyboardAvoider } from '../../shared/components/KeyboardAvoider';
 import { MoneyField } from '../../shared/components/MoneyField';
 import { NumberField } from '../../shared/components/NumberField';
+import { DeleteRecordButton } from '../records/DeleteRecordButton';
+import { RecordUnavailable } from '../records/RecordUnavailable';
 import { Body, Footer, Hint, Question, Screen, Section } from './styles';
 import { useRefuel } from './useRefuel';
 
 // T7 / F3 (docs/03, 04 e 05): valor, quantidade, km opcional e data. Atualiza
-// o preço do combustível; o valor pago não entra no lucro (C10).
-function RefuelScreen({ navigation }: RefuelProps) {
-  const refuel = useRefuel();
+// o preço do combustível; o valor pago não entra no lucro (C10). Com
+// `refuelId`, edita e exclui o abastecimento sem mexer no preço (RG5, C12).
+function RefuelScreen({ navigation, route }: RefuelProps) {
+  const refuel = useRefuel(route.params?.refuelId, () => navigation.goBack());
   const { state, errors } = refuel;
 
   if (state.status === 'loading') {
     return <Screen />;
+  }
+
+  if (state.status === 'notFound') {
+    return (
+      <Screen>
+        <RecordUnavailable reason="notFound" onBack={() => navigation.goBack()} />
+      </Screen>
+    );
   }
 
   if (state.status === 'failed' || state.status === 'saved') {
@@ -49,7 +60,7 @@ function RefuelScreen({ navigation }: RefuelProps) {
               value={refuel.amountCents}
               onChangeValue={refuel.changeAmount}
               error={errors.amountCents}
-              autoFocus
+              autoFocus={!refuel.editing}
             />
           </Section>
 
@@ -79,22 +90,40 @@ function RefuelScreen({ navigation }: RefuelProps) {
             <Question variant="titleLarge" accessibilityRole="header">
               Quando foi?
             </Question>
-            <DayPicker todayDate={refuel.todayDate} onChangeDate={refuel.changeDate} error={errors.date} />
+            <DayPicker
+              todayDate={refuel.todayDate}
+              initialDate={refuel.date ?? undefined}
+              onChangeDate={refuel.changeDate}
+              error={errors.date}
+            />
           </Section>
         </Body>
 
         <Footer>
+          {refuel.editing && (
+            <Hint variant="bodyMedium">Corrigir este abastecimento não muda o preço do combustível.</Hint>
+          )}
           {!!refuel.saveError && <HelperText type="error">{refuel.saveError}</HelperText>}
+          {!!refuel.removeError && <HelperText type="error">{refuel.removeError}</HelperText>}
           <Button
             mode="contained"
             contentStyle={styles.bigButton}
             labelStyle={styles.bigLabel}
             onPress={refuel.save}
             loading={refuel.saving}
-            disabled={refuel.saving}
+            disabled={refuel.saving || refuel.removing}
           >
             Salvar
           </Button>
+          {refuel.editing && (
+            <DeleteRecordButton
+              title="Excluir este abastecimento?"
+              message="O preço do combustível continua o mesmo. Não dá para desfazer."
+              onConfirm={refuel.confirmRemove}
+              deleting={refuel.removing}
+              disabled={refuel.saving}
+            />
+          )}
         </Footer>
       </KeyboardAvoider>
     </Screen>

@@ -1,5 +1,5 @@
 import { refuelUnitPriceCents } from '../../domain/calculations/fuelPrice';
-import type { RefuelInput } from '../../services/database/models';
+import type { Refuel, RefuelInput } from '../../services/database/models';
 import { validatePastDate } from '../../shared/dayChoice';
 import type { LocalDate } from '../../shared/localDateTime';
 import { formatCents, type Cents } from '../../shared/money';
@@ -62,4 +62,14 @@ export function buildRefuel(form: RefuelForm): { input: RefuelInput; fuelPriceCe
 // Fluxo 4 de docs/04.
 export function priceUpdatedMessage(fuelPriceCents: Cents): string {
   return `Preço do combustível atualizado para ${formatCents(fuelPriceCents)}.`;
+}
+
+// Formulário preenchido com o abastecimento gravado (edição, RG5).
+export function refuelFormFrom(refuel: Refuel): RefuelForm {
+  return {
+    date: refuel.date,
+    amountCents: refuel.amountCents,
+    quantityHundredths: refuel.quantityHundredths,
+    odometerKm: refuel.odometerKm,
+  };
 }

@@ -18,6 +18,13 @@ export function dayChipLabel(date: LocalDate, todayDate: LocalDate): string {
   return date === addDays(todayDate, -1) ? 'Ontem' : formatDayLabel(date);
 }
 
+// Botão marcado ao abrir o DayPicker com um dia já escolhido (edição): o
+// próprio dia, se estiver entre os botões, ou "Outro dia" com a data
+// preenchida.
+export function isRecentDay(date: LocalDate, todayDate: LocalDate): boolean {
+  return recentDays(todayDate).includes(date);
+}
+
 // Registro de algo que já aconteceu: dia obrigatório e não no futuro (um
 // dígito errado em "Outro dia" jogaria o registro num mês que não chegou).
 export function validatePastDate(date: LocalDate | null, todayDate: LocalDate): string | null {

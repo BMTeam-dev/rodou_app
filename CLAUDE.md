@@ -56,7 +56,11 @@ Restrições do MVP que moldam o código:
 - `features/<nome>/` - uma tela (ou grupo pequeno de telas relacionadas) +
   tudo que só ela usa. `features/records/AddRecordButton` é o "+" de Hoje e
   Histórico; as telas que ele abre (`QuickShift`, `Refuel`, `Expense`) já
-  estão registradas na navegação.
+  estão registradas na navegação. As mesmas telas editam um registro quando
+  recebem o id (`{ shiftId }`, `{ refuelId }`, `{ expenseId }`); o turno ao
+  vivo se edita em `EditShift`. Para abrir a edição de um turno, use
+  `shiftEditRoute` (`records/editRoutes.ts`). Exclusão: `DeleteRecordButton`
+  + `useRecordRemoval` (RG5).
 - `shared/` - utilitário genérico usado por mais de um service/feature, sem
   depender de nenhum dos dois (ex: `money.ts`). `shared/components/` tem os
   componentes visuais reaproveitados: `EmptyState`, `KeyboardAvoider` e os

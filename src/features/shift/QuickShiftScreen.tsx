@@ -2,32 +2,30 @@ import { StyleSheet } from 'react-native';
 import { Button, HelperText } from 'react-native-paper';
 import type { QuickShiftProps } from '../../navigation/props';
 import { DayPicker } from '../../shared/components/DayPicker';
-import { EmptyState } from '../../shared/components/EmptyState';
 import { KeyboardAvoider } from '../../shared/components/KeyboardAvoider';
 import { MoneyField } from '../../shared/components/MoneyField';
 import { NumberField } from '../../shared/components/NumberField';
 import { PLATFORM_LABELS } from '../onboarding/onboardingOptions';
+import { DeleteRecordButton } from '../records/DeleteRecordButton';
+import { RecordUnavailable } from '../records/RecordUnavailable';
 import { Body, Footer, Hint, Question, Row, RowItem, Screen, Section } from './styles';
 import { useQuickShift } from './useQuickShift';
 
 // T6 / F2.2 (docs/03, 04 e 05): turno que já terminou e não foi registrado
-// ao vivo (fluxo 3). Sem hora de início e fim (docs/09).
-function QuickShiftScreen({ navigation }: QuickShiftProps) {
-  const quick = useQuickShift(() => navigation.goBack());
+// ao vivo (fluxo 3). Sem hora de início e fim (docs/09). Com `shiftId`,
+// edita e exclui o registro rápido (RG5).
+function QuickShiftScreen({ navigation, route }: QuickShiftProps) {
+  const quick = useQuickShift(route.params?.shiftId, () => navigation.goBack());
   const { load, errors } = quick;
 
   if (load.status === 'loading') {
     return <Screen />;
   }
 
-  if (load.status === 'failed') {
+  if (load.status !== 'ready') {
     return (
       <Screen>
-        <EmptyState icon="alert-circle-outline" title="Não foi possível abrir" description="Volte e tente de novo.">
-          <Button mode="contained" style={styles.emptyButton} onPress={() => navigation.goBack()}>
-            Voltar
-          </Button>
-        </EmptyState>
+        <RecordUnavailable reason={load.status} onBack={() => navigation.goBack()} />
       </Screen>
     );
   }
@@ -40,7 +38,12 @@ function QuickShiftScreen({ navigation }: QuickShiftProps) {
             <Question variant="titleLarge" accessibilityRole="header">
               Que dia foi o turno?
             </Question>
-            <DayPicker todayDate={quick.todayDate} onChangeDate={quick.changeDate} error={errors.date} />
+            <DayPicker
+              todayDate={quick.todayDate}
+              initialDate={quick.date ?? undefined}
+              onChangeDate={quick.changeDate}
+              error={errors.date}
+            />
           </Section>
 
           <Section>
@@ -77,7 +80,7 @@ function QuickShiftScreen({ navigation }: QuickShiftProps) {
               Quanto você fez em cada app?
             </Question>
             <Hint variant="bodyMedium">Deixe em branco o app em que não trabalhou.</Hint>
-            {load.config.platforms.map(platform => (
+            {load.platforms.map(platform => (
               <MoneyField
                 key={platform}
                 label={PLATFORM_LABELS[platform]}
@@ -90,16 +93,26 @@ function QuickShiftScreen({ navigation }: QuickShiftProps) {
 
         <Footer>
           {!!quick.saveError && <HelperText type="error">{quick.saveError}</HelperText>}
+          {!!quick.removeError && <HelperText type="error">{quick.removeError}</HelperText>}
           <Button
             mode="contained"
             contentStyle={styles.bigButton}
             labelStyle={styles.bigLabel}
             onPress={quick.save}
             loading={quick.saving}
-            disabled={quick.saving}
+            disabled={quick.saving || quick.removing}
           >
             Salvar
           </Button>
+          {quick.editing && (
+            <DeleteRecordButton
+              title="Excluir este turno?"
+              message="O turno e os valores dos apps saem do lucro do dia. Não dá para desfazer."
+              onConfirm={quick.confirmRemove}
+              deleting={quick.removing}
+              disabled={quick.saving}
+            />
+          )}
         </Footer>
       </KeyboardAvoider>
     </Screen>
@@ -110,7 +123,6 @@ function QuickShiftScreen({ navigation }: QuickShiftProps) {
 const styles = StyleSheet.create({
   bigButton: { height: 56 },
   bigLabel: { fontSize: 17 },
-  emptyButton: { marginTop: 24 },
 });
 
 export default QuickShiftScreen;

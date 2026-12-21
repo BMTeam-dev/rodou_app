@@ -1,4 +1,4 @@
-import { dayChipLabel, recentDays, validatePastDate } from '../dayChoice';
+import { dayChipLabel, isRecentDay, recentDays, validatePastDate } from '../dayChoice';
 
 describe('recentDays e dayChipLabel', () => {
   it('os últimos 7 dias, de hoje para trás', () => {
@@ -30,5 +30,14 @@ describe('validatePastDate', () => {
     expect(validatePastDate('2026-12-21', '2026-12-20')).toBe('O dia não pode ser depois de hoje.');
     expect(validatePastDate('2026-12-20', '2026-12-20')).toBeNull();
     expect(validatePastDate('2025-01-01', '2026-12-20')).toBeNull();
+  });
+});
+
+describe('isRecentDay', () => {
+  it('só os dias que viram botão no DayPicker', () => {
+    expect(isRecentDay('2026-12-20', '2026-12-20')).toBe(true);
+    expect(isRecentDay('2026-12-14', '2026-12-20')).toBe(true);
+    expect(isRecentDay('2026-12-13', '2026-12-20')).toBe(false);
+    expect(isRecentDay('2026-12-21', '2026-12-20')).toBe(false);
   });
 });

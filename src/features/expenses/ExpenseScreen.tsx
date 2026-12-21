@@ -5,16 +5,31 @@ import { ChipSelector } from '../../shared/components/ChipSelector';
 import { DayPicker } from '../../shared/components/DayPicker';
 import { KeyboardAvoider } from '../../shared/components/KeyboardAvoider';
 import { MoneyField } from '../../shared/components/MoneyField';
+import { DeleteRecordButton } from '../records/DeleteRecordButton';
+import { RecordUnavailable } from '../records/RecordUnavailable';
 import { EXPENSE_CATEGORY_OPTIONS } from './expenseCategories';
 import { descriptionLength, MAX_DESCRIPTION_LENGTH } from './expenseRules';
 import { Body, Footer, Hint, Question, Screen, Section } from './styles';
 import { useExpense } from './useExpense';
 
 // T8 / F4 (docs/03, 04 e 05): valor, categoria, descrição opcional e data
-// (padrão hoje). A despesa entra no lucro do dia da sua data.
-function ExpenseScreen({ navigation }: ExpenseProps) {
-  const expense = useExpense(() => navigation.goBack());
-  const { errors } = expense;
+// (padrão hoje). A despesa entra no lucro do dia da sua data. Com
+// `expenseId`, edita e exclui a despesa (RG5).
+function ExpenseScreen({ navigation, route }: ExpenseProps) {
+  const expense = useExpense(route.params?.expenseId, () => navigation.goBack());
+  const { load, errors } = expense;
+
+  if (load.status === 'loading') {
+    return <Screen />;
+  }
+
+  if (load.status !== 'ready') {
+    return (
+      <Screen>
+        <RecordUnavailable reason={load.status} onBack={() => navigation.goBack()} />
+      </Screen>
+    );
+  }
 
   return (
     <Screen>
@@ -29,7 +44,7 @@ function ExpenseScreen({ navigation }: ExpenseProps) {
               value={expense.amountCents}
               onChangeValue={expense.changeAmount}
               error={errors.amountCents}
-              autoFocus
+              autoFocus={!expense.editing}
             />
           </Section>
 
@@ -68,22 +83,37 @@ function ExpenseScreen({ navigation }: ExpenseProps) {
             <Question variant="titleLarge" accessibilityRole="header">
               Quando foi?
             </Question>
-            <DayPicker todayDate={expense.todayDate} onChangeDate={expense.changeDate} error={errors.date} />
+            <DayPicker
+              todayDate={expense.todayDate}
+              initialDate={expense.date ?? undefined}
+              onChangeDate={expense.changeDate}
+              error={errors.date}
+            />
           </Section>
         </Body>
 
         <Footer>
           {!!expense.saveError && <HelperText type="error">{expense.saveError}</HelperText>}
+          {!!expense.removeError && <HelperText type="error">{expense.removeError}</HelperText>}
           <Button
             mode="contained"
             contentStyle={styles.bigButton}
             labelStyle={styles.bigLabel}
             onPress={expense.save}
             loading={expense.saving}
-            disabled={expense.saving}
+            disabled={expense.saving || expense.removing}
           >
             Salvar
           </Button>
+          {expense.editing && (
+            <DeleteRecordButton
+              title="Excluir esta despesa?"
+              message="Ela sai do lucro do dia. Não dá para desfazer."
+              onConfirm={expense.confirmRemove}
+              deleting={expense.removing}
+              disabled={expense.saving}
+            />
+          )}
         </Footer>
       </KeyboardAvoider>
     </Screen>

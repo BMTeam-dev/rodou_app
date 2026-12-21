@@ -28,3 +28,4 @@ fora ou pendente, e como foi verificado.
 | 21. Turno já encerrado | [21-turno-ja-encerrado.md](21-turno-ja-encerrado.md) |
 | 22. Abastecimento | [22-abastecimento.md](22-abastecimento.md) |
 | 23. Despesa | [23-despesa.md](23-despesa.md) |
+| 24. Editar e excluir registros | [24-editar-excluir.md](24-editar-excluir.md) |

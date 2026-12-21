@@ -6,6 +6,7 @@ import type { LocalDate } from '../localDateTime';
 
 type DateFieldProps = {
   label: string;
+  initialText?: string; // "DD/MM/AAAA"
   onChangeValue: (date: LocalDate | null) => void;
   error?: string;
   autoFocus?: boolean;
@@ -13,8 +14,8 @@ type DateFieldProps = {
 
 // Data "DD/MM/AAAA" pelo teclado numérico, sem calendário nativo (e sem
 // biblioteca nativa nova só para isso). Mesma ideia do TimeField.
-export function DateField({ label, onChangeValue, error, autoFocus }: DateFieldProps) {
-  const [text, setText] = useState('');
+export function DateField({ label, initialText = '', onChangeValue, error, autoFocus }: DateFieldProps) {
+  const [text, setText] = useState(initialText);
 
   const handleChange = (typed: string) => {
     const masked = maskDateDigits(typed);

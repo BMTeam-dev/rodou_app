@@ -101,7 +101,7 @@ uma decisão **P**, confirme a decisão em `docs/10-decisoes.md`.
   - [x] Valor, quantidade, km opcional e data; atualiza o preço do combustível (não entra no lucro: S6 aprovada como C10, 20/12/2026)
   - [x] Mensagem "Preço do combustível atualizado para R$ X,XX"; evento `abastecimento_registrado`
 - [x] **23.** 🤖 Despesa (T8 / F4): valor > 0, categoria, descrição até 100 caracteres, data padrão hoje; evento `despesa_registrada` (21/12/2026, decisões em `docs/tarefas/23-despesa.md`)
-- [ ] **24.** 🤖 Editar e excluir turnos, abastecimentos e despesas, com confirmação na exclusão (RG5). Editar o km recalcula o custo com o snapshot do próprio turno
+- [x] **24.** 🤖 Editar e excluir turnos, abastecimentos e despesas, com confirmação na exclusão (RG5). Editar o km recalcula o custo com o snapshot do próprio turno (21/12/2026, decisões em `docs/tarefas/24-editar-excluir.md`; editar abastecimento não muda o preço, C12)
 - [ ] **25.** 👤 Cronometrar no aparelho: registrar um turno leva menos de 30 s (pilar 1 e hipótese H2)
 
 ---
@@ -124,7 +124,7 @@ uma decisão **P**, confirme a decisão em `docs/10-decisoes.md`.
   - [ ] Abas Semana e Mês, com navegação para períodos anteriores
   - [ ] Resumo do período: lucro, faturamento, custos, horas, km e ganho médio por hora
   - [ ] Lista de dias (`ItemDia`) e `BarraMeta` no mês, se houver meta
-- [ ] **29.** 🤖 Detalhe do dia (T10): indicadores do dia e lista de turnos e despesas editáveis; totais atualizam após editar ou excluir
+- [ ] **29.** 🤖 Detalhe do dia (T10): indicadores do dia e lista de turnos, despesas e abastecimentos (C11) que abrem as telas de edição da tarefa 24 (`shiftEditRoute`); totais atualizam após editar ou excluir
 - [ ] **30.** 🤖 Ajustes (T11 / F8): editar veículo, combustível, consumo, preço, plataformas, custo fixo, dias planejados e meta; mostrar a versão do app
 - [ ] **31.** 🤖 Card "Em breve" (F7) com o botão "Quero!" por recurso: evento `clicou_quero_recurso_pro` e agradecimento, sem cobrança
 - [ ] **32.** 🤖 "Sugerir melhoria" (F7), pelo canal decidido em **P5**; evento `feedback_aberto`
