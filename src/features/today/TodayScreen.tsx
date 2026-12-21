@@ -1,62 +1,140 @@
-import { useCallback, useState } from 'react';
 import { StyleSheet } from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
 import { Button } from 'react-native-paper';
-import { TodayProps } from '../../navigation/props';
-import { crashReportingService } from '../../services/crashReporting/crashReporting.service';
-import { getRepositories } from '../../services/database/database.service';
-import type { Shift } from '../../services/database/models';
-import { formatClock } from '../../shared/clockTime';
+import type { TodayProps } from '../../navigation/props';
 import { EmptyState } from '../../shared/components/EmptyState';
+import { Indicator } from '../../shared/components/Indicator';
+import { ProfitCard } from '../../shared/components/ProfitCard';
+import { formatDayLabel } from '../../shared/clockTime';
 import { AddRecordButton } from '../records/AddRecordButton';
-import { Screen } from './styles';
+import {
+  Body,
+  Hint,
+  IndicatorCell,
+  IndicatorGrid,
+  Screen,
+  ShiftActions,
+  ShiftCard,
+  ShiftTitle,
+} from './styles';
+import { openShiftSince, todayIndicators } from './todayRules';
+import { useToday } from './useToday';
 
-// T3 (docs/05): card de lucro, indicadores e o botão iniciar/encerrar turno.
-// Por enquanto só o botão iniciar/encerrar, para as telas T4 e T5 serem
-// usáveis; a tela completa (lucro, indicadores, estado vazio) é a tarefa 26.
+// T3 / F5 (docs/03, 04 e 05): lucro do dia em destaque, os indicadores e o
+// estado do turno com o botão iniciar/encerrar.
 function TodayScreen({ navigation }: TodayProps) {
-  const [openShift, setOpenShift] = useState<Shift | null | undefined>(undefined);
+  const { state, reload } = useToday();
 
-  // Recarrega ao voltar de iniciar ou encerrar (F5: "atualiza ao voltar").
-  useFocusEffect(
-    useCallback(() => {
-      let active = true;
-      getRepositories()
-        .then(({ shifts }) => shifts.getOpen())
-        .then(shift => active && setOpenShift(shift))
-        .catch(error => crashReportingService.recordError(error, 'today_load'));
-      return () => {
-        active = false;
-      };
-    }, []),
-  );
+  if (state.status === 'loading') {
+    return <Screen />;
+  }
 
-  const since = openShift?.startedAt ? formatClock(new Date(openShift.startedAt)) : null;
+  if (state.status === 'failed') {
+    return (
+      <Screen>
+        <EmptyState icon="alert-circle-outline" title="Não foi possível carregar" description="Tente de novo.">
+          <Button mode="contained" style={styles.emptyButton} onPress={reload}>
+            Tentar de novo
+          </Button>
+        </EmptyState>
+      </Screen>
+    );
+  }
+
+  const { openShift, view, todayDate } = state;
+  const startShift = () => navigation.navigate('StartShift');
+
+  // F5: dia sem turno (e sem despesa) mostra o estado vazio com o botão.
+  if (!openShift && view.kind === 'empty') {
+    return (
+      <Screen>
+        <EmptyState
+          icon="speedometer"
+          title="Nenhum turno hoje"
+          description="Inicie um turno para ver quanto você lucrou no dia."
+        >
+          <Button
+            mode="contained"
+            style={styles.emptyButton}
+            contentStyle={styles.bigButton}
+            labelStyle={styles.bigLabel}
+            onPress={startShift}
+          >
+            Iniciar turno
+          </Button>
+        </EmptyState>
+        <AddRecordButton />
+      </Screen>
+    );
+  }
+
+  const openStartedAt = openShift?.startedAt ? new Date(openShift.startedAt) : null;
+  const openFromAnotherDay = !!openShift && openShift.date !== todayDate;
 
   return (
     <Screen>
-      <EmptyState
-        icon="speedometer"
-        title="Lucro de hoje"
-        description={since ? `Turno em andamento desde ${since}.` : 'Em construção.'}
-      >
-        {openShift !== undefined && (
-          <Button
-            mode="contained"
-            style={styles.shiftButton}
-            onPress={() => navigation.navigate(openShift ? 'CloseShift' : 'StartShift')}
-          >
-            {openShift ? 'Encerrar turno' : 'Iniciar turno'}
+      <Body>
+        {openShift && openStartedAt ? (
+          <ShiftCard>
+            <ShiftTitle variant="titleMedium">
+              Turno em andamento {openShiftSince(openStartedAt, todayDate)}
+            </ShiftTitle>
+            {openFromAnotherDay && (
+              // RG3: o turno é do dia em que começou.
+              <Hint variant="bodyMedium">Ele entra no lucro de {formatDayLabel(openShift.date)}.</Hint>
+            )}
+            <ShiftActions>
+              <Button
+                mode="contained"
+                style={styles.flexButton}
+                contentStyle={styles.bigButton}
+                labelStyle={styles.bigLabel}
+                onPress={() => navigation.navigate('CloseShift')}
+              >
+                Encerrar turno
+              </Button>
+              {/* Atalho para o erro mais comum, o km inicial digitado errado
+                  (RG5); a edição completa fica no Detalhe do dia. */}
+              <Button mode="text" onPress={() => navigation.navigate('EditShift', { shiftId: openShift.id })}>
+                Corrigir
+              </Button>
+            </ShiftActions>
+          </ShiftCard>
+        ) : (
+          <Button mode="contained" contentStyle={styles.bigButton} labelStyle={styles.bigLabel} onPress={startShift}>
+            Iniciar turno
           </Button>
         )}
-      </EmptyState>
+
+        {view.kind === 'day' && (
+          <>
+            <ProfitCard label="Lucro de hoje" cents={view.summary.netProfitCents}>
+              {openShift && !openFromAnotherDay && (
+                // C13: o custo fixo já sai no início do turno; o resto entra
+                // ao encerrar.
+                <Hint variant="bodyMedium">Os ganhos e o combustível entram quando você encerrar o turno.</Hint>
+              )}
+            </ProfitCard>
+            <IndicatorGrid>
+              {todayIndicators(view.summary).map(item => (
+                <IndicatorCell key={item.label}>
+                  <Indicator label={item.label} value={item.value} />
+                </IndicatorCell>
+              ))}
+            </IndicatorGrid>
+          </>
+        )}
+      </Body>
       <AddRecordButton />
     </Screen>
   );
 }
 
+// Botões grandes: uso rápido, às vezes com o carro parado (docs/05).
 const styles = StyleSheet.create({
-  shiftButton: { marginTop: 24 },
+  bigButton: { height: 56 },
+  bigLabel: { fontSize: 17 },
+  emptyButton: { marginTop: 24 },
+  flexButton: { flex: 1 },
 });
 
 export default TodayScreen;

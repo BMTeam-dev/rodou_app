@@ -62,7 +62,7 @@ Restrições do MVP que moldam o código:
   `shiftEditRoute` (`records/editRoutes.ts`). Exclusão: `DeleteRecordButton`
   + `useRecordRemoval` (RG5).
 - `shared/` - utilitário genérico usado por mais de um service/feature, sem
-  depender de nenhum dos dois (ex: `money.ts`). `shared/components/` tem os
+  depender de nenhum dos dois (ex: `money.ts`, `formatNumber.ts` para km). `shared/components/` tem os
   componentes visuais reaproveitados: `EmptyState`, `KeyboardAvoider` e os
   de docs/05 com nome em inglês (`MoneyField` = CampoDinheiro, `NumberField`
   = CampoNumero, `Indicator`, `ProfitCard` = CardLucro, `ChipSelector` =
