@@ -12,7 +12,9 @@
     "test": "jest"
   },
   "dependencies": {
+    "@dr.pogodin/react-native-fs": "2.40.4",
     "@op-engineering/op-sqlite": "19.0.8",
+    "@react-native-documents/picker": "12.1.0",
     "@react-native-firebase/analytics": "26.4.0",
     "@react-native-firebase/app": "26.4.0",
     "@react-native-firebase/crashlytics": "26.4.0",
@@ -30,6 +32,7 @@
     "react-native-paper": "^5.15.3",
     "react-native-safe-area-context": "^5.9.1",
     "react-native-screens": "^4.28.0",
+    "react-native-share": "12.3.1",
     "react-redux": "^9.3.0",
     "redux-persist": "^6.0.0",
     "redux-persist-transform-filter": "^0.0.22",

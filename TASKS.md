@@ -128,11 +128,11 @@ uma decisão **P**, confirme a decisão em `docs/10-decisoes.md`.
 - [x] **30.** 🤖 Ajustes (T11 / F8): editar veículo, combustível, consumo, preço, plataformas, custo fixo, dias planejados e meta; mostrar a versão do app; manter o link "Como calculamos" (tarefa 27) (21/12/2026, decisões em `docs/tarefas/30-ajustes.md`)
 - [x] **31.** 🤖 Card "Em breve" (F7) com o botão "Quero!" por recurso: evento `clicou_quero_recurso_pro` e agradecimento, sem cobrança (21/12/2026, decisões em `docs/tarefas/31-em-breve.md`)
 - [x] **32.** 🤖 "Sugerir melhoria" (F7), pelo canal decidido em **P5**; evento `feedback_aberto` (21/12/2026, decisões em `docs/tarefas/32-sugerir-melhoria.md`; C16)
-- [ ] **33.** 🤖 Backup (F8)
-  - [ ] Exportar JSON no formato de `docs/06` (com `versao_schema`) pelo seletor de compartilhamento do Android; evento `backup_exportado`
-  - [ ] Importar: validar o arquivo, rejeitar inválido ou de versão incompatível sem apagar nada e substituir só após confirmação; evento `backup_importado`
-  - [ ] Ativar "Restaurar backup" na tela de Boas-vindas (fluxo 7)
-  - [ ] Teste: exportar e importar restaura os dados de forma idêntica
+- [x] **33.** 🤖 Backup (F8) (21/12/2026, decisões em `docs/tarefas/33-backup.md`)
+  - [x] Exportar JSON no formato de `docs/06` (com `versao_schema`) pelo seletor de compartilhamento do Android; evento `backup_exportado`
+  - [x] Importar: validar o arquivo, rejeitar inválido ou de versão incompatível sem apagar nada e substituir só após confirmação; evento `backup_importado`
+  - [x] Ativar "Restaurar backup" na tela de Boas-vindas (fluxo 7)
+  - [x] Teste: exportar e importar restaura os dados de forma idêntica
 
 ---
 

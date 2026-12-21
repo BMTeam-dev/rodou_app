@@ -1,0 +1,211 @@
+import type { SqlValue } from './types';
+
+// Backup em arquivo JSON (F8, formato de docs/06). As chaves são os nomes
+// das colunas do banco (migração 001), para exportar e importar sem tradução.
+//
+// `versao_schema` é a versão do FORMATO do backup, não o número da última
+// migração: muda só quando uma migração muda o que vai no arquivo. Ao mudar,
+// suba aqui e trate a versão anterior em `parseBackup`, convertendo-a.
+export const BACKUP_SCHEMA_VERSION = 1;
+export const BACKUP_APP = 'rodou';
+
+type ColumnKind = 'text' | 'integer' | 'text?' | 'integer?';
+type Columns = Readonly<Record<string, ColumnKind>>;
+
+// O que vai no arquivo por tabela. A validação aqui só confere a forma
+// (campo presente e do tipo certo); as regras de valor (enum, faixa, km
+// final >= inicial) ficam com os CHECK do próprio banco, na importação.
+export const CONFIG_COLUMNS: Columns = {
+  tipo_veiculo: 'text',
+  combustivel: 'text',
+  consumo_medio_decimos: 'integer',
+  preco_combustivel_centavos: 'integer',
+  custo_fixo_mensal_centavos: 'integer',
+  dias_planejados_mes: 'integer?',
+  meta_mensal_centavos: 'integer?',
+  onboarding_concluido: 'integer',
+  criado_em: 'text',
+  atualizado_em: 'text',
+};
+
+export const SHIFT_COLUMNS: Columns = {
+  id: 'text',
+  data: 'text',
+  tipo_registro: 'text',
+  inicio: 'text?',
+  fim: 'text?',
+  duracao_minutos: 'integer?',
+  km_inicial: 'integer?',
+  km_final: 'integer?',
+  km_rodados: 'integer?',
+  preco_combustivel_snapshot_centavos: 'integer?',
+  consumo_snapshot_decimos: 'integer?',
+  custo_combustivel_centavos: 'integer?',
+  criado_em: 'text',
+  atualizado_em: 'text',
+};
+
+export const EARNING_COLUMNS: Columns = {
+  id: 'text',
+  plataforma: 'text',
+  valor_centavos: 'integer',
+};
+
+export const REFUEL_COLUMNS: Columns = {
+  id: 'text',
+  data: 'text',
+  valor_centavos: 'integer',
+  quantidade_centesimos: 'integer',
+  km_odometro: 'integer?',
+  criado_em: 'text',
+};
+
+export const EXPENSE_COLUMNS: Columns = {
+  id: 'text',
+  data: 'text',
+  categoria: 'text',
+  valor_centavos: 'integer',
+  descricao: 'text?',
+  criado_em: 'text',
+};
+
+export type BackupRow = Record<string, SqlValue>;
+
+// As duas listas aninhadas: as plataformas da configuração (no banco, um
+// texto JSON) e os ganhos de cada turno (no banco, outra tabela).
+export type BackupConfig = { [column: string]: SqlValue | string[]; plataformas: string[] };
+export type BackupShift = { [column: string]: SqlValue | BackupRow[]; ganhos: BackupRow[] };
+
+// O conteúdo do banco, sem o cabeçalho do arquivo.
+export type BackupData = {
+  configuracao: BackupConfig | null; // null antes do onboarding
+  turnos: BackupShift[];
+  abastecimentos: BackupRow[];
+  despesas: BackupRow[];
+};
+
+export type BackupFile = BackupData & {
+  app: typeof BACKUP_APP;
+  versao_schema: number;
+  exportado_em: string;
+};
+
+export function buildBackup(data: BackupData, exportedAt: string): BackupFile {
+  return { app: BACKUP_APP, versao_schema: BACKUP_SCHEMA_VERSION, exportado_em: exportedAt, ...data };
+}
+
+// Mensagens curtas, na linguagem do motorista (docs/05): o arquivo ruim é
+// recusado sem apagar nada (docs/09).
+export type BackupErrorCode = 'NOT_JSON' | 'NOT_RODOU' | 'NEWER_VERSION' | 'UNSUPPORTED_VERSION' | 'INVALID';
+
+const MESSAGES: Record<BackupErrorCode, string> = {
+  NOT_JSON: 'Este arquivo não é um backup do Rodou.',
+  NOT_RODOU: 'Este arquivo não é um backup do Rodou.',
+  NEWER_VERSION: 'Este backup veio de uma versão mais nova do app. Atualize o Rodou e tente de novo.',
+  UNSUPPORTED_VERSION: 'Este backup é de uma versão do app que não dá mais para importar.',
+  INVALID: 'O arquivo de backup está corrompido ou incompleto. Nada foi alterado.',
+};
+
+export class BackupError extends Error {
+  readonly code: BackupErrorCode;
+
+  constructor(code: BackupErrorCode) {
+    super(MESSAGES[code]);
+    this.name = 'BackupError';
+    this.code = code;
+  }
+}
+
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+function matches(kind: ColumnKind, value: unknown): boolean {
+  const optional = kind.endsWith('?');
+  if (value === null) {
+    return optional;
+  }
+  // STRICT recusaria 10.5 numa coluna INTEGER; aqui a mensagem fica clara.
+  return kind.startsWith('integer') ? Number.isInteger(value) : typeof value === 'string';
+}
+
+function row(value: unknown, columns: Columns): BackupRow {
+  if (!isObject(value)) {
+    throw new BackupError('INVALID');
+  }
+  const result: BackupRow = {};
+  for (const [column, kind] of Object.entries(columns)) {
+    const cell = value[column] === undefined ? null : value[column];
+    if (!matches(kind, cell)) {
+      throw new BackupError('INVALID');
+    }
+    result[column] = cell as SqlValue;
+  }
+  return result;
+}
+
+function rows(value: unknown, columns: Columns): BackupRow[] {
+  if (!Array.isArray(value)) {
+    throw new BackupError('INVALID');
+  }
+  return value.map(item => row(item, columns));
+}
+
+// Lê e confere o arquivo inteiro antes de qualquer gravação: um arquivo
+// ruim é recusado com o banco intacto (docs/09).
+export function parseBackup(text: string): BackupFile {
+  let json: unknown;
+  try {
+    json = JSON.parse(text);
+  } catch {
+    throw new BackupError('NOT_JSON');
+  }
+  if (!isObject(json) || json.app !== BACKUP_APP) {
+    throw new BackupError('NOT_RODOU');
+  }
+  const version = json.versao_schema;
+  if (!Number.isInteger(version)) {
+    throw new BackupError('INVALID');
+  }
+  if ((version as number) > BACKUP_SCHEMA_VERSION) {
+    throw new BackupError('NEWER_VERSION');
+  }
+  if (version !== BACKUP_SCHEMA_VERSION) {
+    throw new BackupError('UNSUPPORTED_VERSION');
+  }
+  if (typeof json.exportado_em !== 'string') {
+    throw new BackupError('INVALID');
+  }
+
+  let configuracao: BackupConfig | null = null;
+  if (json.configuracao !== null) {
+    const config = json.configuracao;
+    if (!isObject(config)) {
+      throw new BackupError('INVALID');
+    }
+    const platforms = config.plataformas;
+    if (!Array.isArray(platforms) || !platforms.every(platform => typeof platform === 'string')) {
+      throw new BackupError('INVALID');
+    }
+    configuracao = { ...row(config, CONFIG_COLUMNS), plataformas: platforms as string[] };
+  }
+
+  if (!Array.isArray(json.turnos)) {
+    throw new BackupError('INVALID');
+  }
+  const turnos = json.turnos.map(shift => {
+    if (!isObject(shift)) {
+      throw new BackupError('INVALID');
+    }
+    return { ...row(shift, SHIFT_COLUMNS), ganhos: rows(shift.ganhos, EARNING_COLUMNS) };
+  });
+
+  return {
+    app: BACKUP_APP,
+    versao_schema: BACKUP_SCHEMA_VERSION,
+    exportado_em: json.exportado_em,
+    configuracao,
+    turnos,
+    abastecimentos: rows(json.abastecimentos, REFUEL_COLUMNS),
+    despesas: rows(json.despesas, EXPENSE_COLUMNS),
+  };
+}

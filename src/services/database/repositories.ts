@@ -1,3 +1,4 @@
+import { createBackupRepository } from './backupRepository';
 import { createConfigRepository } from './configRepository';
 import { createExpenseRepository } from './expenseRepository';
 import { createRefuelRepository } from './refuelRepository';
@@ -11,6 +12,7 @@ export function createRepositories(db: DatabaseConnection, now: () => Date = () 
     shifts: createShiftRepository(db, now),
     refuels: createRefuelRepository(db, now),
     expenses: createExpenseRepository(db, now),
+    backup: createBackupRepository(db),
   };
 }
 
