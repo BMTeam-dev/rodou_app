@@ -100,7 +100,7 @@ uma decisão **P**, confirme a decisão em `docs/10-decisoes.md`.
 - [x] **22.** 🤖 Abastecimento (T7 / F3) (20/12/2026, decisões em `docs/tarefas/22-abastecimento.md`)
   - [x] Valor, quantidade, km opcional e data; atualiza o preço do combustível (não entra no lucro: S6 aprovada como C10, 20/12/2026)
   - [x] Mensagem "Preço do combustível atualizado para R$ X,XX"; evento `abastecimento_registrado`
-- [ ] **23.** 🤖 Despesa (T8 / F4): valor > 0, categoria, descrição até 100 caracteres, data padrão hoje; evento `despesa_registrada`
+- [x] **23.** 🤖 Despesa (T8 / F4): valor > 0, categoria, descrição até 100 caracteres, data padrão hoje; evento `despesa_registrada` (21/12/2026, decisões em `docs/tarefas/23-despesa.md`)
 - [ ] **24.** 🤖 Editar e excluir turnos, abastecimentos e despesas, com confirmação na exclusão (RG5). Editar o km recalcula o custo com o snapshot do próprio turno
 - [ ] **25.** 👤 Cronometrar no aparelho: registrar um turno leva menos de 30 s (pilar 1 e hipótese H2)
 
