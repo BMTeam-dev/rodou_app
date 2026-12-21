@@ -16,6 +16,7 @@ export type ScreensTypes = {
   EditShift: { shiftId: string }; // edição de turno ao vivo, em andamento ou encerrado (RG5)
   Refuel: { refuelId: string } | undefined; // T7
   Expense: { expenseId: string } | undefined; // T8
+  HowWeCalculate: undefined; // T12 (Como calculamos)
 };
 
 export type TabsTypes = {

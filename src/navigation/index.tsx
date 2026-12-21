@@ -13,6 +13,7 @@ import QuickShiftScreen from '../features/shift/QuickShiftScreen';
 import EditShiftScreen from '../features/shift/EditShiftScreen';
 import RefuelScreen from '../features/refuel/RefuelScreen';
 import ExpenseScreen from '../features/expenses/ExpenseScreen';
+import HowWeCalculateScreen from '../features/howWeCalculate/HowWeCalculateScreen';
 import { MainTabs } from './MainTabs';
 import { colors } from '../configs/colors';
 
@@ -66,6 +67,7 @@ export function Routes() {
               component={ExpenseScreen}
               options={({ route }) => ({ title: route.params ? 'Editar despesa' : 'Despesa' })}
             />
+            <Stack.Screen name="HowWeCalculate" component={HowWeCalculateScreen} options={{ title: 'Como calculamos' }} />
           </Stack.Group>
         </>
       )}

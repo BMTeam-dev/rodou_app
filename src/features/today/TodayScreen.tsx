@@ -113,6 +113,15 @@ function TodayScreen({ navigation }: TodayProps) {
                 // ao encerrar.
                 <Hint variant="bodyMedium">Os ganhos e o combustível entram quando você encerrar o turno.</Hint>
               )}
+              {/* F5: link "Como calculamos" (T12). */}
+              <Button
+                mode="text"
+                icon="calculator-variant-outline"
+                style={styles.howLink}
+                onPress={() => navigation.navigate('HowWeCalculate')}
+              >
+                Como calculamos
+              </Button>
             </ProfitCard>
             <IndicatorGrid>
               {todayIndicators(view.summary).map(item => (
@@ -135,6 +144,7 @@ const styles = StyleSheet.create({
   bigLabel: { fontSize: 17 },
   emptyButton: { marginTop: 24 },
   flexButton: { flex: 1 },
+  howLink: { alignSelf: 'flex-start', marginLeft: -12 },
 });
 
 export default TodayScreen;
