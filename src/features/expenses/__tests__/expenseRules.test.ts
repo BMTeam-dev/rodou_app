@@ -1,4 +1,4 @@
-import { buildExpense, descriptionLength, validateExpense } from '../expenseRules';
+import { buildExpense, descriptionLength, expenseFormFrom, validateExpense } from '../expenseRules';
 
 const valid = {
   date: '2026-12-20',
@@ -65,5 +65,21 @@ describe('buildExpense', () => {
 
   it('recusa formulário incompleto', () => {
     expect(() => buildExpense({ ...valid, category: null })).toThrow();
+  });
+});
+
+describe('expenseFormFrom', () => {
+  it('preenche o formulário e volta igual pelo buildExpense', () => {
+    const expense = {
+      id: 'x',
+      date: '2026-12-18',
+      category: 'pedagio' as const,
+      amountCents: 1290,
+      description: null,
+      createdAt: '2026-12-18T10:00:00-03:00',
+    };
+    const form = expenseFormFrom(expense);
+    expect(form).toEqual({ date: '2026-12-18', amountCents: 1290, category: 'pedagio', description: '' });
+    expect(buildExpense(form)).toEqual({ date: '2026-12-18', amountCents: 1290, category: 'pedagio', description: null });
   });
 });

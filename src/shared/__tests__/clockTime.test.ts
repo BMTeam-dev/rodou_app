@@ -2,6 +2,7 @@ import {
   atLocalTime,
   formatClock,
   formatDayLabel,
+  formatMinutesOfDay,
   maskClockDigits,
   parseClockTime,
 } from '../clockTime';
@@ -57,5 +58,13 @@ describe('formatDayLabel', () => {
     expect(formatDayLabel('2026-12-19')).toBe('Sáb, 19/12');
     expect(formatDayLabel('2026-12-21')).toBe('Seg, 21/12');
     expect(formatDayLabel('2027-01-03')).toBe('Dom, 03/01');
+  });
+});
+
+describe('formatMinutesOfDay', () => {
+  it('"HH:MM" que o parseClockTime lê de volta', () => {
+    expect(formatMinutesOfDay(0)).toBe('00:00');
+    expect(formatMinutesOfDay(22 * 60 + 5)).toBe('22:05');
+    expect(parseClockTime(formatMinutesOfDay(8 * 60 + 30))).toBe(8 * 60 + 30);
   });
 });

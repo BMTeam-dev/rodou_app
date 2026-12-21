@@ -28,8 +28,8 @@ quantidade. O valor pago **não entra no lucro** (C10, que aprovou a S6).
 
 ## Fora do escopo
 
-- Editar e excluir abastecimentos (tarefa 24). Editar não deve mexer no preço
-  da configuração: isso ainda vai ser decidido lá.
+- Editar e excluir abastecimentos (tarefa 24). Decidido lá: não mexe no
+  preço da configuração (C12).
 - Listar os abastecimentos no Histórico.
 
 ## Como foi verificado

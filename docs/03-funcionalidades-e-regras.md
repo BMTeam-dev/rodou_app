@@ -64,6 +64,7 @@ Regras gerais (valem para todo o app):
 - Campos: data, valor pago (R$), quantidade (litros ou m³), km do odômetro (opcional).
 - Ao salvar: `preco_combustivel = valor_pago / quantidade`, que atualiza a configuração do veículo.
 - **O valor do abastecimento NÃO entra como despesa no lucro** (C10). O combustível já é contado pelo km rodado (F2.3). Isso evita contar duas vezes e evita que "dia de abastecer" pareça dia de prejuízo.
+- Editar ou excluir um abastecimento **não muda** o preço do combustível (C12).
 
 ## F4. Despesas avulsas
 
@@ -103,7 +104,7 @@ custo_por_km      = (combustivel_dia + despesas_dia + custo_fixo_dia) / km_dia
 
 - Abas **Semana** (segunda a domingo) e **Mês** (mês civil), com navegação para períodos anteriores.
 - Para o período: lucro líquido total, faturamento, custos, horas, km e ganho médio por hora.
-- Lista de dias com o lucro de cada um. Ao tocar num dia, abre o detalhe com os turnos e despesas, editáveis.
+- Lista de dias com o lucro de cada um. Ao tocar num dia, abre o detalhe com os turnos, despesas e abastecimentos (C11), editáveis.
 - Lucro do período = soma dos lucros diários (mesmas fórmulas de F5).
 - **Meta mensal** (se definida): barra de progresso `lucro_mes / meta_mensal` e quanto falta.
 - O histórico guarda **todos os dados**, sem limite no MVP.

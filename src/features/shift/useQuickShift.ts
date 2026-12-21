@@ -3,7 +3,7 @@ import { analyticsService } from '../../services/analytics/analytics.service';
 import { crashReportingService } from '../../services/crashReporting/crashReporting.service';
 import { getRepositories } from '../../services/database/database.service';
 import { RecordError } from '../../services/database/errors';
-import type { AppConfig, Platform } from '../../services/database/models';
+import type { AppConfig, Platform, Shift } from '../../services/database/models';
 import { today } from '../../shared/calendar';
 import type { LocalDate } from '../../shared/localDateTime';
 import type { Cents } from '../../shared/money';
@@ -13,12 +13,20 @@ import {
   validateQuickShift,
   type QuickShiftErrors,
 } from './shiftRules';
+import { amountsFromEarnings, buildQuickUpdate, editablePlatforms, splitDuration } from './shiftEditRules';
+import { useRecordRemoval } from '../records/useRecordRemoval';
 
-type LoadState = { status: 'loading' } | { status: 'ready'; config: AppConfig } | { status: 'failed' };
+type LoadState =
+  | { status: 'loading' }
+  | { status: 'ready'; config: AppConfig; shift: Shift | null; platforms: Platform[] }
+  | { status: 'notFound' }
+  | { status: 'failed' };
 
 const GENERIC_ERROR = 'Não foi possível salvar. Tente de novo.';
 
-export function useQuickShift(onSaved: () => void) {
+// Sem `shiftId`: registro novo. Com ele: edição e exclusão de um registro
+// rápido (RG5), com o custo recalculado pelo snapshot do turno (F2.3).
+export function useQuickShift(shiftId: string | undefined, onSaved: () => void) {
   // "Hoje" fixado ao abrir a tela, para os botões não mudarem se a meia-noite
   // passar com a tela aberta.
   const todayDate = useMemo(() => today(), []);
@@ -34,32 +42,69 @@ export function useQuickShift(onSaved: () => void) {
 
   useEffect(() => {
     let active = true;
-    getRepositories()
-      .then(({ config }) => config.get())
-      .then(appConfig => {
+    (async () => {
+      try {
+        const { config, shifts } = await getRepositories();
+        const [appConfig, shift] = await Promise.all([
+          config.get(),
+          shiftId ? shifts.getById(shiftId) : Promise.resolve(null),
+        ]);
         if (!appConfig) {
           throw new Error('Configuração ausente no registro rápido');
         }
-        if (active) {
-          setLoad({ status: 'ready', config: appConfig });
+        if (shift && (shift.entryType !== 'rapido' || shift.durationMinutes === null)) {
+          throw new Error('Turno ao vivo aberto na tela de registro rápido');
         }
-      })
-      .catch(loadError => {
+        if (!active) {
+          return;
+        }
+        if (shift?.durationMinutes != null) {
+          const duration = splitDuration(shift.durationMinutes);
+          setDate(shift.date);
+          setHours(duration.hours);
+          setMinutes(duration.minutes);
+          setKmDriven(shift.kmDriven);
+          setAmounts(amountsFromEarnings(shift.earnings));
+        }
+        setLoad({
+          status: 'ready',
+          config: appConfig,
+          shift,
+          platforms: shift ? editablePlatforms(appConfig.platforms, shift.earnings) : appConfig.platforms,
+        });
+      } catch (loadError) {
+        if (!active) {
+          return;
+        }
+        if (loadError instanceof RecordError && loadError.code === 'NOT_FOUND') {
+          setLoad({ status: 'notFound' });
+          return;
+        }
         crashReportingService.recordError(loadError, 'quick_shift_load');
-        if (active) {
-          setLoad({ status: 'failed' });
-        }
-      });
+        setLoad({ status: 'failed' });
+      }
+    })();
     return () => {
       active = false;
     };
-  }, []);
+  }, [shiftId]);
+
+  const removal = useRecordRemoval(
+    async () => {
+      if (shiftId) {
+        const { shifts } = await getRepositories();
+        await shifts.remove(shiftId);
+      }
+    },
+    onSaved,
+    'quick_shift_remove',
+  );
 
   const clearError = (field: keyof QuickShiftErrors) =>
     setErrors(current => ({ ...current, [field]: undefined }));
 
   const save = async () => {
-    if (load.status !== 'ready') {
+    if (load.status !== 'ready' || saving) {
       return;
     }
     const form = {
@@ -76,16 +121,31 @@ export function useQuickShift(onSaved: () => void) {
     setSaving(true);
     setSaveError(null);
     try {
-      const input = buildQuickInput({
-        date: form.date,
-        durationMinutes: quickDurationMinutes(form),
-        kmDriven: form.kmDriven,
-        config: load.config,
-        amounts,
-      });
       const { shifts } = await getRepositories();
-      await shifts.createQuick(input);
-      analyticsService.logQuickShift({ platforms_count: input.earnings.length });
+      if (load.shift) {
+        // Sem evento: docs/07 só conta registros novos.
+        await shifts.updateQuick(
+          load.shift.id,
+          buildQuickUpdate({
+            shift: load.shift,
+            date: form.date,
+            durationMinutes: quickDurationMinutes(form),
+            kmDriven: form.kmDriven,
+            platforms: load.platforms,
+            amounts,
+          }),
+        );
+      } else {
+        const input = buildQuickInput({
+          date: form.date,
+          durationMinutes: quickDurationMinutes(form),
+          kmDriven: form.kmDriven,
+          config: load.config,
+          amounts,
+        });
+        await shifts.createQuick(input);
+        analyticsService.logQuickShift({ platforms_count: input.earnings.length });
+      }
       onSaved();
     } catch (saveFailure) {
       setSaving(false);
@@ -100,7 +160,9 @@ export function useQuickShift(onSaved: () => void) {
 
   return {
     load,
+    editing: !!shiftId,
     todayDate,
+    date,
     changeDate: (value: LocalDate | null) => {
       setDate(value);
       clearError('date');
@@ -127,5 +189,6 @@ export function useQuickShift(onSaved: () => void) {
     save,
     saving,
     saveError,
+    ...removal,
   };
 }

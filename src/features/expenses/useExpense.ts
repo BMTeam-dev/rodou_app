@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { analyticsService } from '../../services/analytics/analytics.service';
 import { crashReportingService } from '../../services/crashReporting/crashReporting.service';
 import { getRepositories } from '../../services/database/database.service';
@@ -7,13 +7,18 @@ import type { ExpenseCategory } from '../../services/database/models';
 import { today } from '../../shared/calendar';
 import type { LocalDate } from '../../shared/localDateTime';
 import type { Cents } from '../../shared/money';
-import { buildExpense, validateExpense, type ExpenseErrors } from './expenseRules';
+import { useRecordRemoval } from '../records/useRecordRemoval';
+import { buildExpense, expenseFormFrom, validateExpense, type ExpenseErrors } from './expenseRules';
+
+type LoadState = { status: 'loading' } | { status: 'ready' } | { status: 'notFound' } | { status: 'failed' };
 
 const GENERIC_ERROR = 'Não foi possível salvar. Tente de novo.';
 
-export function useExpense(onSaved: () => void) {
+// Sem `expenseId`: despesa nova. Com ele: edição e exclusão (RG5).
+export function useExpense(expenseId: string | undefined, onDone: () => void) {
   // "Hoje" fixado ao abrir a tela (ver DayPicker).
   const todayDate = useMemo(() => today(), []);
+  const [load, setLoad] = useState<LoadState>({ status: expenseId ? 'loading' : 'ready' });
   const [date, setDate] = useState<LocalDate | null>(todayDate);
   const [amountCents, setAmountCents] = useState<Cents | null>(null);
   const [category, setCategory] = useState<ExpenseCategory | null>(null);
@@ -22,11 +27,56 @@ export function useExpense(onSaved: () => void) {
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (!expenseId) {
+      return undefined;
+    }
+    let active = true;
+    (async () => {
+      try {
+        const { expenses } = await getRepositories();
+        const form = expenseFormFrom(await expenses.getById(expenseId));
+        if (!active) {
+          return;
+        }
+        setDate(form.date);
+        setAmountCents(form.amountCents);
+        setCategory(form.category);
+        setDescription(form.description);
+        setLoad({ status: 'ready' });
+      } catch (loadError) {
+        if (!active) {
+          return;
+        }
+        if (loadError instanceof RecordError && loadError.code === 'NOT_FOUND') {
+          setLoad({ status: 'notFound' });
+          return;
+        }
+        crashReportingService.recordError(loadError, 'expense_load');
+        setLoad({ status: 'failed' });
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [expenseId]);
+
+  const removal = useRecordRemoval(
+    async () => {
+      if (expenseId) {
+        const { expenses } = await getRepositories();
+        await expenses.remove(expenseId);
+      }
+    },
+    onDone,
+    'expense_remove',
+  );
+
   const clearError = (field: keyof ExpenseErrors) =>
     setErrors(current => ({ ...current, [field]: undefined }));
 
   const save = async () => {
-    if (saving) {
+    if (saving || load.status !== 'ready') {
       return;
     }
     const form = { date, amountCents, category, description };
@@ -40,10 +90,15 @@ export function useExpense(onSaved: () => void) {
     try {
       const input = buildExpense(form);
       const { expenses } = await getRepositories();
-      await expenses.create(input);
-      // Só a categoria: nunca o valor nem a descrição (docs/07).
-      analyticsService.logExpenseRegistered({ category: input.category });
-      onSaved();
+      if (expenseId) {
+        // Editar não é um registro novo: sem evento (docs/07 só conta criação).
+        await expenses.update(expenseId, input);
+      } else {
+        await expenses.create(input);
+        // Só a categoria: nunca o valor nem a descrição (docs/07).
+        analyticsService.logExpenseRegistered({ category: input.category });
+      }
+      onDone();
     } catch (saveFailure) {
       setSaving(false);
       if (saveFailure instanceof RecordError) {
@@ -56,7 +111,10 @@ export function useExpense(onSaved: () => void) {
   };
 
   return {
+    load,
+    editing: !!expenseId,
     todayDate,
+    date,
     amountCents,
     changeAmount: (value: Cents | null) => {
       setAmountCents(value);
@@ -80,5 +138,6 @@ export function useExpense(onSaved: () => void) {
     save,
     saving,
     saveError,
+    ...removal,
   };
 }

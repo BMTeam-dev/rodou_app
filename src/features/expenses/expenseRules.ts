@@ -1,4 +1,4 @@
-import type { ExpenseCategory, ExpenseInput } from '../../services/database/models';
+import type { Expense, ExpenseCategory, ExpenseInput } from '../../services/database/models';
 import { characterCount } from '../../services/database/validation';
 import { validatePastDate } from '../../shared/dayChoice';
 import type { LocalDate } from '../../shared/localDateTime';
@@ -50,5 +50,15 @@ export function buildExpense(form: ExpenseForm): ExpenseInput {
     amountCents: form.amountCents,
     category: form.category,
     description: description === '' ? null : description,
+  };
+}
+
+// Formulário preenchido com a despesa gravada (edição, RG5).
+export function expenseFormFrom(expense: Expense): ExpenseForm {
+  return {
+    date: expense.date,
+    amountCents: expense.amountCents,
+    category: expense.category,
+    description: expense.description ?? '',
   };
 }

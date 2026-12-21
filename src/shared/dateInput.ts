@@ -13,6 +13,13 @@ export function maskDateDigits(text: string): string {
   return digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
 }
 
+// O inverso de parseDateInput: '2026-12-20' → '20/12/2026'. Preenche o
+// campo ao editar um registro antigo.
+export function formatDateInput(date: LocalDate): string {
+  const [year, month, day] = date.split('-');
+  return `${day}/${month}/${year}`;
+}
+
 // 'AAAA-MM-DD', ou null se a data estiver incompleta ou não existir (31/02).
 export function parseDateInput(text: string): LocalDate | null {
   const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(text.trim());

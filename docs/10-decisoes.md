@@ -16,6 +16,8 @@ Atualize este arquivo sempre que uma decisão for tomada. Quando uma sugestão f
 | C8 | Público (resolve P7): motoristas de carro e entregadores de moto desde o MVP. O onboarding pergunta o tipo de veículo | 2026-12-20 |
 | C9 | Consumo médio sem valor pré-preenchido no onboarding (rejeita S7): o motorista informa o próprio consumo | 2026-12-20 |
 | C10 | Abastecimento fora do lucro (aprova S6): o valor pago no abastecimento não entra no lucro nem como despesa; o combustível entra só pelo custo por km rodado de cada turno (F2.3). O abastecimento serve para atualizar o preço do combustível | 2026-12-20 |
+| C11 | O Detalhe do dia (T10) lista também os abastecimentos do dia, marcados como fora do lucro (C10), para que eles possam ser editados e excluídos (RG5) | 2026-12-21 |
+| C12 | Editar ou excluir um abastecimento não muda o preço do combustível da configuração. O preço só muda ao registrar um abastecimento novo (F3) ou em Ajustes | 2026-12-21 |
 
 ## Sugestões (aguardando aprovação)
 
@@ -41,4 +43,4 @@ Atualize este arquivo sempre que uma decisão for tomada. Quando uma sugestão f
 
 ## Observação
 
-P1 e P4 foram resolvidos em 2026-12-19 (C4 e C5), e P7 em 2026-12-20 (C8). A S7 foi rejeitada em 2026-12-20 (C9), e a S6 aprovada no mesmo dia (C10).
+P1 e P4 foram resolvidos em 2026-12-19 (C4 e C5), e P7 em 2026-12-20 (C8). A S7 foi rejeitada em 2026-12-20 (C9), e a S6 aprovada no mesmo dia (C10). C11 e C12 (2026-12-21) fecham os pontos de edição de abastecimento deixados em aberto na tarefa 22.

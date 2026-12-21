@@ -1,4 +1,4 @@
-import { buildRefuel, priceUpdatedMessage, validateRefuel } from '../refuelRules';
+import { buildRefuel, priceUpdatedMessage, refuelFormFrom, validateRefuel } from '../refuelRules';
 
 const valid = { date: '2026-12-20', amountCents: 20000, quantityHundredths: 3180, odometerKm: null };
 
@@ -57,5 +57,30 @@ describe('buildRefuel', () => {
 describe('priceUpdatedMessage', () => {
   it('mensagem do fluxo 4', () => {
     expect(priceUpdatedMessage(629)).toBe('Preço do combustível atualizado para R$ 6,29.');
+  });
+});
+
+describe('refuelFormFrom', () => {
+  it('preenche o formulário com o abastecimento gravado', () => {
+    const refuel = {
+      id: 'r',
+      date: '2026-12-15',
+      amountCents: 15000,
+      quantityHundredths: 2500,
+      odometerKm: null,
+      createdAt: '2026-12-15T07:00:00-03:00',
+    };
+    expect(refuelFormFrom(refuel)).toEqual({
+      date: '2026-12-15',
+      amountCents: 15000,
+      quantityHundredths: 2500,
+      odometerKm: null,
+    });
+    expect(buildRefuel(refuelFormFrom(refuel)).input).toEqual({
+      date: '2026-12-15',
+      amountCents: 15000,
+      quantityHundredths: 2500,
+      odometerKm: null,
+    });
   });
 });
