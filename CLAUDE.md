@@ -191,6 +191,10 @@ biblioteca, uma armadilha de API. Nunca o "o quê".
 - **Safe area**: o `SafeAreaView` em `App.tsx` já afasta todas as telas das
   barras do sistema. Não envolva telas com outro `SafeAreaView` nem use
   `useSafeAreaInsets` por conta própria: abaixo dele as insets são 0.
+- **Versão do app**: o `version` do `package.json` é a fonte única. O
+  `build.gradle` lê o mesmo campo para o `versionName`, e Ajustes mostra
+  `shared/appVersion.ts`. O `versionCode` continua no `build.gradle` e sobe
+  a cada envio à Play Store.
 - **Dependências com versão exata** (`@react-native-firebase/*` 26.4.0,
   `@react-navigation/bottom-tabs` 7.20.0): cada módulo do RN Firebase exige
   a MESMA versão do `app`, e o bottom-tabs mais novo exige um

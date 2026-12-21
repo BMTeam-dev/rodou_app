@@ -1,17 +1,21 @@
 import { usePreventRemove } from '@react-navigation/native';
 import { StyleSheet } from 'react-native';
-import { Button, Checkbox, HelperText, ProgressBar, RadioButton } from 'react-native-paper';
+import { Button, ProgressBar } from 'react-native-paper';
 import { colors } from '../../configs/colors';
-import { PLATFORMS } from '../../services/database/models';
 import type { OnboardingProps } from '../../navigation/props';
 import { KeyboardAvoider } from '../../shared/components/KeyboardAvoider';
-import { MoneyField } from '../../shared/components/MoneyField';
-import { NumberField } from '../../shared/components/NumberField';
-import { FUEL_OPTIONS, PLATFORM_LABELS, VEHICLE_OPTIONS } from './onboardingOptions';
-import { fuelUnit, togglePlatform, type OnboardingStep } from './onboardingRules';
+import {
+  FieldError,
+  FixedCostFields,
+  FuelFields,
+  GoalFields,
+  PlatformFields,
+  PriceFields,
+  VehicleFields,
+} from './ConfigFields';
+import type { OnboardingStep } from './onboardingRules';
 import {
   Body,
-  Fields,
   Footer,
   Hint,
   Progress,
@@ -39,8 +43,8 @@ const QUESTIONS: Record<OnboardingStep, { title: string; hint?: string }> = {
 function OnboardingScreen(_props: OnboardingProps) {
   const onboarding = useOnboarding();
   const { step, stepIndex, stepCount, draft, errors, update } = onboarding;
-  const unit = fuelUnit(draft.fuelType);
   const question = QUESTIONS[step];
+  const fieldProps = { draft, errors, update };
 
   usePreventRemove(stepIndex > 0 && !onboarding.saving, onboarding.back);
 
@@ -59,120 +63,12 @@ function OnboardingScreen(_props: OnboardingProps) {
           </Question>
           {!!question.hint && <Hint variant="bodyMedium">{question.hint}</Hint>}
 
-          {step === 'vehicle' && (
-            <Fields>
-            <RadioButton.Group
-              value={draft.vehicleType ?? ''}
-              onValueChange={value => update('vehicleType', value as typeof draft.vehicleType)}
-            >
-              {VEHICLE_OPTIONS.map(option => (
-                <RadioButton.Item
-                  key={option.value}
-                  label={option.label}
-                  value={option.value}
-                  color={colors.brand.accent}
-                  labelStyle={styles.optionLabel}
-                  style={styles.option}
-                />
-              ))}
-              <FieldError message={errors.vehicleType} />
-            </RadioButton.Group>
-            </Fields>
-          )}
-
-          {step === 'fuel' && (
-            <Fields>
-              <RadioButton.Group
-                value={draft.fuelType ?? ''}
-                onValueChange={value => update('fuelType', value as typeof draft.fuelType)}
-              >
-                {FUEL_OPTIONS.map(option => (
-                  <RadioButton.Item
-                    key={option.value}
-                    label={option.label}
-                    value={option.value}
-                    color={colors.brand.accent}
-                    labelStyle={styles.optionLabel}
-                    style={styles.option}
-                  />
-                ))}
-                <FieldError message={errors.fuelType} />
-              </RadioButton.Group>
-              <Fields>
-                <NumberField
-                  label="Consumo médio"
-                  value={draft.consumptionTenths}
-                  onChangeValue={value => update('consumptionTenths', value)}
-                  decimals={1}
-                  suffix={`km/${unit}`}
-                  error={errors.consumptionTenths}
-                />
-                {!errors.consumptionTenths && (
-                  <Hint variant="bodyMedium">Quantos km o veículo faz com 1 {unit === 'm³' ? 'm³' : 'litro'}.</Hint>
-                )}
-              </Fields>
-            </Fields>
-          )}
-
-          {step === 'price' && (
-            <Fields>
-              <MoneyField
-                label={unit === 'm³' ? 'Preço do m³' : 'Preço do litro'}
-                value={draft.fuelPriceCents}
-                onChangeValue={value => update('fuelPriceCents', value)}
-                error={errors.fuelPriceCents}
-                autoFocus
-              />
-            </Fields>
-          )}
-
-          {step === 'platforms' && (
-            <Fields>
-              {PLATFORMS.map(platform => (
-                <Checkbox.Item
-                  key={platform}
-                  label={PLATFORM_LABELS[platform]}
-                  status={draft.platforms.includes(platform) ? 'checked' : 'unchecked'}
-                  onPress={() => update('platforms', togglePlatform(draft.platforms, platform))}
-                  color={colors.brand.accent}
-                  labelStyle={styles.optionLabel}
-                  style={styles.option}
-                />
-              ))}
-              <FieldError message={errors.platforms} />
-            </Fields>
-          )}
-
-          {step === 'fixedCost' && (
-            <Fields>
-              <MoneyField
-                label="Custo fixo por mês"
-                value={draft.fixedMonthlyCostCents}
-                onChangeValue={value => update('fixedMonthlyCostCents', value)}
-              />
-              <NumberField
-                label="Dias de trabalho por mês"
-                value={draft.plannedDaysPerMonth}
-                onChangeValue={value => update('plannedDaysPerMonth', value)}
-                suffix="dias"
-                error={errors.plannedDaysPerMonth}
-              />
-              {!errors.plannedDaysPerMonth && (
-                <Hint variant="bodyMedium">Se deixar em branco, contamos 26 dias.</Hint>
-              )}
-            </Fields>
-          )}
-
-          {step === 'goal' && (
-            <Fields>
-              <MoneyField
-                label="Meta de lucro por mês"
-                value={draft.monthlyGoalCents}
-                onChangeValue={value => update('monthlyGoalCents', value)}
-                error={errors.monthlyGoalCents}
-              />
-            </Fields>
-          )}
+          {step === 'vehicle' && <VehicleFields {...fieldProps} />}
+          {step === 'fuel' && <FuelFields {...fieldProps} />}
+          {step === 'price' && <PriceFields {...fieldProps} autoFocus />}
+          {step === 'platforms' && <PlatformFields {...fieldProps} />}
+          {step === 'fixedCost' && <FixedCostFields {...fieldProps} />}
+          {step === 'goal' && <GoalFields {...fieldProps} />}
         </Body>
 
         <Footer>
@@ -203,14 +99,8 @@ function OnboardingScreen(_props: OnboardingProps) {
   );
 }
 
-function FieldError({ message }: { message?: string }) {
-  return message ? <HelperText type="error">{message}</HelperText> : null;
-}
-
 // Opções e botões grandes: uso rápido, às vezes com o carro parado (docs/05).
 const styles = StyleSheet.create({
-  option: { minHeight: 56, paddingHorizontal: 0 },
-  optionLabel: { fontSize: 18, color: colors.auxiliary.white },
   bigButton: { height: 56 },
   bigLabel: { fontSize: 17 },
 });

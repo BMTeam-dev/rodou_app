@@ -1,4 +1,5 @@
 import { NavigatorScreenParams } from '@react-navigation/native';
+import type { SettingsSection } from '../features/settings/settingsRules';
 import type { LocalDate } from '../shared/localDateTime';
 
 // Uma entrada por tela, com os parâmetros de navegação dela (ou `undefined`
@@ -19,6 +20,7 @@ export type ScreensTypes = {
   Expense: { expenseId: string } | undefined; // T8
   HowWeCalculate: undefined; // T12 (Como calculamos)
   DayDetail: { date: LocalDate }; // T10 (Detalhe do dia)
+  EditSettings: { section: SettingsSection }; // T11 (uma seção de Ajustes)
 };
 
 export type TabsTypes = {
