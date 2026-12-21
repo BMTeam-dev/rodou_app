@@ -109,6 +109,7 @@ custo_por_km      = (combustivel_dia + despesas_dia + custo_fixo_dia) / km_dia
 - Lucro do período = soma dos lucros diários (mesmas fórmulas de F5).
 - **Meta mensal** (se definida): barra de progresso `lucro_mes / meta_mensal` e quanto falta.
 - O histórico guarda **todos os dados**, sem limite no MVP.
+- O custo fixo de todos os dias, inclusive dos meses passados, vem da configuração atual: mudar o custo fixo em Ajustes recalcula o histórico (C14).
 
 ## F7. Interesse em recursos Pro e feedback
 

@@ -1,16 +1,117 @@
-import { HistoryProps } from '../../navigation/props';
+import { StyleSheet } from 'react-native';
+import { Button, IconButton, SegmentedButtons } from 'react-native-paper';
+import { colors } from '../../configs/colors';
+import type { HistoryProps } from '../../navigation/props';
+import { DayItem } from '../../shared/components/DayItem';
 import { EmptyState } from '../../shared/components/EmptyState';
+import { GoalBar } from '../../shared/components/GoalBar';
+import { Indicator } from '../../shared/components/Indicator';
+import { ProfitCard } from '../../shared/components/ProfitCard';
+import { today } from '../../shared/calendar';
 import { AddRecordButton } from '../records/AddRecordButton';
-import { Screen } from './styles';
+import { dayRows, emptyPeriodMessage, periodIndicators, periodLabel, type PeriodKind } from './historyRules';
+import {
+  Body,
+  DayList,
+  EmptyText,
+  Header,
+  IndicatorCell,
+  IndicatorGrid,
+  PeriodLabel,
+  PeriodRow,
+  Screen,
+  SectionTitle,
+} from './styles';
+import { useHistory } from './useHistory';
 
-// T9 (docs/05): semana/mês, lista de dias e progresso da meta.
+// T9 / F6 (docs/03 e 05): abas Semana e Mês, seletor de período, resumo,
+// meta do mês e lista de dias.
 function HistoryScreen(_props: HistoryProps) {
+  const history = useHistory();
+  const { state, kind, range } = history;
+  const label = periodLabel(kind, range, today());
+
   return (
     <Screen>
-      <EmptyState icon="calendar-month-outline" title="Histórico" description="Em construção." />
+      <Header>
+        <SegmentedButtons
+          value={kind}
+          onValueChange={value => history.changeKind(value as PeriodKind)}
+          buttons={[
+            { value: 'week', label: 'Semana' },
+            { value: 'month', label: 'Mês' },
+          ]}
+        />
+        <PeriodRow>
+          <IconButton
+            icon="chevron-left"
+            iconColor={colors.auxiliary.white}
+            onPress={history.previous}
+            accessibilityLabel={kind === 'week' ? 'Semana anterior' : 'Mês anterior'}
+          />
+          <PeriodLabel variant="titleMedium" accessibilityRole="header">
+            {label}
+          </PeriodLabel>
+          <IconButton
+            icon="chevron-right"
+            iconColor={colors.auxiliary.white}
+            onPress={history.next}
+            disabled={!history.canGoForward}
+            accessibilityLabel={kind === 'week' ? 'Próxima semana' : 'Próximo mês'}
+          />
+        </PeriodRow>
+      </Header>
+
+      {state.status === 'failed' && (
+        <EmptyState icon="alert-circle-outline" title="Não foi possível carregar" description="Tente de novo.">
+          <Button mode="contained" style={styles.retry} onPress={history.reload}>
+            Tentar de novo
+          </Button>
+        </EmptyState>
+      )}
+
+      {state.status === 'ready' && (
+        <Body>
+          <ProfitCard
+            label={kind === 'week' ? 'Lucro da semana' : 'Lucro do mês'}
+            cents={state.summary.totals.netProfitCents}
+          />
+          {state.goal && (
+            <GoalBar
+              profitCents={state.summary.totals.netProfitCents}
+              goalCents={state.goal.goalCents}
+              ratio={state.goal.ratio}
+              remainingCents={state.goal.remainingCents}
+              reached={state.goal.reached}
+            />
+          )}
+          <IndicatorGrid>
+            {periodIndicators(state.summary.totals).map(item => (
+              <IndicatorCell key={item.label}>
+                <Indicator label={item.label} value={item.value} />
+              </IndicatorCell>
+            ))}
+          </IndicatorGrid>
+
+          <SectionTitle variant="labelLarge">Dias</SectionTitle>
+          {state.summary.days.length === 0 ? (
+            <EmptyText variant="bodyMedium">{emptyPeriodMessage(kind)}</EmptyText>
+          ) : (
+            <DayList>
+              {dayRows(state.summary.days).map(row => (
+                <DayItem key={row.date} label={row.label} profitCents={row.netProfitCents} hours={row.hours} />
+              ))}
+            </DayList>
+          )}
+        </Body>
+      )}
       <AddRecordButton />
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  retry: { marginTop: 24 },
+});
 
 export default HistoryScreen;
