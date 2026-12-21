@@ -126,7 +126,7 @@ uma decisão **P**, confirme a decisão em `docs/10-decisoes.md`.
   - [x] Lista de dias (`ItemDia`) e `BarraMeta` no mês, se houver meta
 - [x] **29.** 🤖 Detalhe do dia (T10): indicadores do dia e lista de turnos, despesas e abastecimentos (C11) que abrem as telas de edição da tarefa 24 (`shiftEditRoute`); totais atualizam após editar ou excluir. Aberto ao tocar num `DayItem` do Histórico (tarefa 28) (21/12/2026, decisões em `docs/tarefas/29-detalhe-do-dia.md`; C15)
 - [x] **30.** 🤖 Ajustes (T11 / F8): editar veículo, combustível, consumo, preço, plataformas, custo fixo, dias planejados e meta; mostrar a versão do app; manter o link "Como calculamos" (tarefa 27) (21/12/2026, decisões em `docs/tarefas/30-ajustes.md`)
-- [ ] **31.** 🤖 Card "Em breve" (F7) com o botão "Quero!" por recurso: evento `clicou_quero_recurso_pro` e agradecimento, sem cobrança
+- [x] **31.** 🤖 Card "Em breve" (F7) com o botão "Quero!" por recurso: evento `clicou_quero_recurso_pro` e agradecimento, sem cobrança (21/12/2026, decisões em `docs/tarefas/31-em-breve.md`)
 - [ ] **32.** 🤖 "Sugerir melhoria" (F7), pelo canal decidido em **P5**; evento `feedback_aberto`
 - [ ] **33.** 🤖 Backup (F8)
   - [ ] Exportar JSON no formato de `docs/06` (com `versao_schema`) pelo seletor de compartilhamento do Android; evento `backup_exportado`

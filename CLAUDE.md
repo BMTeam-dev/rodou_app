@@ -73,8 +73,8 @@ Restrições do MVP que moldam o código:
   e "Outro dia", com `shared/dayChoice.ts`). Sem seletor nativo de data/hora. Campo de dinheiro ou número em tela
   usa esses, nunca um `TextInput` com conversão própria. `GoalBar` =
   BarraMeta e `DayItem` = ItemDia recebem os números prontos de
-  `domain/calculations` (`shared/` não importa de `domain/`). O que falta
-  (CardEmBreve) entra aqui também.
+  `domain/calculations` (`shared/` não importa de `domain/`).
+  `ComingSoonCard` = CardEmBreve.
 - `configs/` - paleta (`colors.ts`) e tema do Paper (`paperTheme.ts`), num
   lugar só.
 - `domain/calculations/` - as fórmulas de docs/03 como funções puras
@@ -154,10 +154,15 @@ docs/05 fica no comentário da tela em `screensTypes.ts` (T1-T12).
 
 1. `whitelist: ['persisted']` - só o slice `persisted` sobrevive a fechar o
    app.
-2. `createWhitelistFilter('persisted', ['onboardingCompleted'])` - mesmo
-   dentro do slice `persisted`, só os campos listados são salvos. Adicionar
-   um campo em `PersistedSlice` (`redux/types.ts`) SEM incluir o nome dele
-   nessa lista não tem efeito nenhum: ele nunca sai da memória.
+2. `createWhitelistFilter('persisted', ['onboardingCompleted', 'proFeaturesWanted'])`
+   - mesmo dentro do slice `persisted`, só os campos listados são salvos.
+   Adicionar um campo em `PersistedSlice` (`redux/types.ts`) SEM incluir o
+   nome dele nessa lista não tem efeito nenhum: ele nunca sai da memória.
+   Campo novo não precisa de migração: o `autoMergeLevel2` mantém o valor
+   inicial quando o estado guardado não tem o campo.
+
+Testes de slice rodam no Jest (`redux/__tests__/`) porque o `jest.config.js`
+transforma o `immer`, que só é publicado como ESM.
 
 ## Convenção de comentários
 
