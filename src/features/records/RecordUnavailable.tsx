@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
-import { Button } from 'react-native-paper';
 import { EmptyState } from '../../shared/components/EmptyState';
+import { PrimaryButton } from '../../shared/components/Buttons';
 
 type RecordUnavailableProps = {
   reason: 'notFound' | 'failed';
@@ -17,9 +17,9 @@ export function RecordUnavailable({ reason, onBack }: RecordUnavailableProps) {
       title={notFound ? 'Registro não encontrado' : 'Não foi possível abrir'}
       description={notFound ? 'Ele pode ter sido excluído.' : 'Volte e tente de novo.'}
     >
-      <Button mode="contained" style={styles.button} onPress={onBack}>
+      <PrimaryButton style={styles.button} onPress={onBack}>
         Voltar
-      </Button>
+      </PrimaryButton>
     </EmptyState>
   );
 }

@@ -1,11 +1,12 @@
 import { StyleSheet } from 'react-native';
-import { Button, Icon } from 'react-native-paper';
+import { Icon } from 'react-native-paper';
 import { colors } from '../../configs/colors';
 import type { DayDetailProps } from '../../navigation/props';
 import { EmptyState } from '../../shared/components/EmptyState';
 import { Indicator } from '../../shared/components/Indicator';
 import { ProfitCard } from '../../shared/components/ProfitCard';
 import { todayIndicators } from '../today/todayRules';
+import { PrimaryButton } from '../../shared/components/Buttons';
 import type { RecordRow } from './dayDetailRules';
 import {
   Body,
@@ -40,9 +41,9 @@ function DayDetailScreen({ navigation, route }: DayDetailProps) {
     return (
       <Screen>
         <EmptyState icon="alert-circle-outline" title="Não foi possível carregar" description="Tente de novo.">
-          <Button mode="contained" style={styles.retry} onPress={reload}>
+          <PrimaryButton style={styles.retry} onPress={reload}>
             Tentar de novo
-          </Button>
+          </PrimaryButton>
         </EmptyState>
       </Screen>
     );
@@ -111,8 +112,7 @@ function DayDetailScreen({ navigation, route }: DayDetailProps) {
             {refuels.length > 0 && (
               // C10: o combustível já entra no lucro pelo km de cada turno.
               <Hint variant="bodySmall">
-                O abastecimento atualiza o preço do combustível, mas não sai do lucro: o combustível é descontado pelos
-                km de cada turno.
+                Abastecimento não sai do lucro: o combustível já é descontado pelos km de cada turno.
               </Hint>
             )}
           </>

@@ -1,5 +1,6 @@
-import { Button, Dialog, Portal, Text } from 'react-native-paper';
+import { Dialog, Portal, Text } from 'react-native-paper';
 import { colors } from '../../configs/colors';
+import { SecondaryButton } from './Buttons';
 
 type ConfirmDialogProps = {
   visible: boolean;
@@ -31,10 +32,10 @@ export function ConfirmDialog({
           <Text variant="bodyMedium">{message}</Text>
         </Dialog.Content>
         <Dialog.Actions>
-          <Button onPress={onDismiss}>{cancelLabel}</Button>
-          <Button onPress={onConfirm} textColor={destructive ? colors.auxiliary.negative : undefined}>
+          <SecondaryButton onPress={onDismiss}>{cancelLabel}</SecondaryButton>
+          <SecondaryButton onPress={onConfirm} textColor={destructive ? colors.auxiliary.negative : undefined}>
             {confirmLabel}
-          </Button>
+          </SecondaryButton>
         </Dialog.Actions>
       </Dialog>
     </Portal>

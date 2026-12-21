@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native';
-import { Button } from 'react-native-paper';
 import { StartShiftProps } from '../../navigation/props';
 import { EmptyState } from '../../shared/components/EmptyState';
 import { KeyboardAvoider } from '../../shared/components/KeyboardAvoider';
 import { NumberField } from '../../shared/components/NumberField';
+import { PrimaryButton } from '../../shared/components/Buttons';
 import { Body, Footer, Hint, Question, Screen } from './styles';
 import { useStartShift } from './useStartShift';
 
@@ -29,9 +29,9 @@ function StartShiftScreen({ navigation }: StartShiftProps) {
           title="Já tem um turno em andamento"
           description="Encerre o turno atual antes de iniciar outro."
         >
-          <Button mode="contained" style={styles.emptyButton} onPress={() => navigation.goBack()}>
+          <PrimaryButton style={styles.emptyButton} onPress={() => navigation.goBack()}>
             Voltar
-          </Button>
+          </PrimaryButton>
         </EmptyState>
       </Screen>
     );
@@ -45,9 +45,9 @@ function StartShiftScreen({ navigation }: StartShiftProps) {
           title="Não foi possível abrir"
           description="Volte e tente de novo."
         >
-          <Button mode="contained" style={styles.emptyButton} onPress={() => navigation.goBack()}>
+          <PrimaryButton style={styles.emptyButton} onPress={() => navigation.goBack()}>
             Voltar
-          </Button>
+          </PrimaryButton>
         </EmptyState>
       </Screen>
     );
@@ -63,7 +63,7 @@ function StartShiftScreen({ navigation }: StartShiftProps) {
           <Hint variant="bodyMedium">
             {startKm === null
               ? 'O km que aparece no painel do veículo.'
-              : 'Já preenchemos com o km em que você encerrou o último turno. Confira no painel.'}
+              : 'É o km em que você encerrou o último turno. Confira no painel.'}
           </Hint>
           <NumberField
             label="km inicial"
@@ -76,26 +76,16 @@ function StartShiftScreen({ navigation }: StartShiftProps) {
         </Body>
         <Footer>
           <Hint variant="bodyMedium">A hora de início é marcada quando você tocar em Começar.</Hint>
-          <Button
-            mode="contained"
-            contentStyle={styles.bigButton}
-            labelStyle={styles.bigLabel}
-            onPress={start}
-            loading={saving}
-            disabled={saving}
-          >
+          <PrimaryButton onPress={start} loading={saving} disabled={saving}>
             Começar
-          </Button>
+          </PrimaryButton>
         </Footer>
       </KeyboardAvoider>
     </Screen>
   );
 }
 
-// Botões grandes: uso rápido, às vezes com o carro parado (docs/05).
 const styles = StyleSheet.create({
-  bigButton: { height: 56 },
-  bigLabel: { fontSize: 17 },
   emptyButton: { marginTop: 24 },
 });
 

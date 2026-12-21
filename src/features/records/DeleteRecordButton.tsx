@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Button } from 'react-native-paper';
 import { colors } from '../../configs/colors';
 import { ConfirmDialog } from '../../shared/components/ConfirmDialog';
+import { SecondaryButton } from '../../shared/components/Buttons';
 
 type DeleteRecordButtonProps = {
   title: string; // "Excluir este turno?"
@@ -19,8 +19,7 @@ export function DeleteRecordButton({ title, message, onConfirm, deleting, disabl
 
   return (
     <>
-      <Button
-        mode="text"
+      <SecondaryButton
         icon="trash-can-outline"
         textColor={colors.auxiliary.negative}
         onPress={() => setConfirming(true)}
@@ -28,7 +27,7 @@ export function DeleteRecordButton({ title, message, onConfirm, deleting, disabl
         disabled={disabled || deleting}
       >
         Excluir
-      </Button>
+      </SecondaryButton>
       <ConfirmDialog
         visible={confirming}
         title={title}

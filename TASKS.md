@@ -139,7 +139,7 @@ uma decisão **P**, confirme a decisão em `docs/10-decisoes.md`.
 ## Bloco 6: Polimento e preparação da loja (semana 5)
 
 - [ ] **34.** 👤 Identidade visual: nome final, logo, ícone do app e paleta. 🤖 Aplicar em `configs/colors.ts`, `colors.xml`, ícones e `yarn splash:generate`
-- [ ] **35.** 🤖 Revisão de interface: botões e campos grandes, uma ação principal por tela, textos curtos na linguagem do motorista (`docs/05`)
+- [x] **35.** 🤖 Revisão de interface: botões e campos grandes, uma ação principal por tela, textos curtos na linguagem do motorista (`docs/05`) (21/12/2026, decisões em `docs/tarefas/35-revisao-interface.md`; C17)
 - [ ] **36.** 🤖 Conferir todos os critérios de aceitação de `docs/09` (F1–F8) e corrigir o que faltar
 - [ ] **37.** 🤖 Conferir que nenhum evento de analytics leva valor financeiro ou dado pessoal; testar no DebugView
 - [ ] **38.** 🤖 Escrever a política de privacidade (dados no aparelho, analytics anônimo e relatórios de erro). 👤 Publicar (GitHub Pages ou Notion) e linkar em Ajustes

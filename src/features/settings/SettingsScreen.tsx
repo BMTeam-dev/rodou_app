@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { Button, Icon, Snackbar } from 'react-native-paper';
+import { Icon, Snackbar } from 'react-native-paper';
 import { colors } from '../../configs/colors';
 import type { SettingsProps } from '../../navigation/props';
 import { persistedSliceActions } from '../../redux/persistedSlice';
@@ -11,6 +11,7 @@ import { useBackup } from '../backup/useBackup';
 import { ComingSoonSection } from '../comingSoon/ComingSoonSection';
 import { useComingSoon } from '../comingSoon/useComingSoon';
 import { useFeedback } from '../feedback/useFeedback';
+import { PrimaryButton, SecondaryButton } from '../../shared/components/Buttons';
 import { SECTION_TITLES, SETTINGS_SECTIONS, sectionSummary } from './settingsRules';
 import {
   Body,
@@ -40,9 +41,9 @@ function SettingsScreen({ navigation }: SettingsProps) {
     return (
       <Screen>
         <EmptyState icon="alert-circle-outline" title="Não foi possível carregar" description="Tente de novo.">
-          <Button mode="contained" style={styles.retry} onPress={reload}>
+          <PrimaryButton style={styles.retry} onPress={reload}>
             Tentar de novo
-          </Button>
+          </PrimaryButton>
         </EmptyState>
       </Screen>
     );
@@ -137,9 +138,9 @@ function SettingsScreen({ navigation }: SettingsProps) {
 
         {/* Só em debug: volta para Boas-vindas sem limpar os dados do app. */}
         {__DEV__ && (
-          <Button mode="text" onPress={() => dispatch(persistedSliceActions.setOnboardingCompleted(false))}>
+          <SecondaryButton onPress={() => dispatch(persistedSliceActions.setOnboardingCompleted(false))}>
             Refazer onboarding (debug)
-          </Button>
+          </SecondaryButton>
         )}
       </Body>
       <Snackbar visible={comingSoon.thanksVisible} onDismiss={comingSoon.hideThanks} duration={4000}>

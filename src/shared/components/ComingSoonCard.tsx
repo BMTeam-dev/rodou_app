@@ -1,6 +1,7 @@
 import styled from 'styled-components/native';
-import { Button, Icon, Text } from 'react-native-paper';
+import { Icon, Text } from 'react-native-paper';
 import { colors } from '../../configs/colors';
+import { SecondaryButton } from './Buttons';
 
 type ComingSoonCardProps = {
   title: string;
@@ -20,15 +21,15 @@ export function ComingSoonCard({ title, description, icon, wanted, onWant }: Com
         <Title variant="titleSmall">{title}</Title>
         <Description variant="bodySmall">{description}</Description>
       </Texts>
-      <Button
-        mode={wanted ? 'text' : 'contained'}
+      <SecondaryButton
+        mode={wanted ? 'text' : 'outlined'}
         icon={wanted ? 'check' : undefined}
         onPress={onWant}
         disabled={wanted}
         accessibilityLabel={wanted ? `${title}: pedido registrado` : `Quero ${title}`}
       >
         {wanted ? 'Pedido' : 'Quero!'}
-      </Button>
+      </SecondaryButton>
     </Card>
   );
 }

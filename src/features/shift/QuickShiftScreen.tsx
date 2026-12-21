@@ -1,5 +1,4 @@
-import { StyleSheet } from 'react-native';
-import { Button, HelperText } from 'react-native-paper';
+import { HelperText } from 'react-native-paper';
 import type { QuickShiftProps } from '../../navigation/props';
 import { DayPicker } from '../../shared/components/DayPicker';
 import { KeyboardAvoider } from '../../shared/components/KeyboardAvoider';
@@ -8,6 +7,7 @@ import { NumberField } from '../../shared/components/NumberField';
 import { PLATFORM_LABELS } from '../onboarding/onboardingOptions';
 import { DeleteRecordButton } from '../records/DeleteRecordButton';
 import { RecordUnavailable } from '../records/RecordUnavailable';
+import { PrimaryButton } from '../../shared/components/Buttons';
 import { Body, Footer, Hint, Question, Row, RowItem, Screen, Section } from './styles';
 import { useQuickShift } from './useQuickShift';
 
@@ -94,16 +94,9 @@ function QuickShiftScreen({ navigation, route }: QuickShiftProps) {
         <Footer>
           {!!quick.saveError && <HelperText type="error">{quick.saveError}</HelperText>}
           {!!quick.removeError && <HelperText type="error">{quick.removeError}</HelperText>}
-          <Button
-            mode="contained"
-            contentStyle={styles.bigButton}
-            labelStyle={styles.bigLabel}
-            onPress={quick.save}
-            loading={quick.saving}
-            disabled={quick.saving || quick.removing}
-          >
+          <PrimaryButton onPress={quick.save} loading={quick.saving} disabled={quick.saving || quick.removing}>
             Salvar
-          </Button>
+          </PrimaryButton>
           {quick.editing && (
             <DeleteRecordButton
               title="Excluir este turno?"
@@ -118,11 +111,5 @@ function QuickShiftScreen({ navigation, route }: QuickShiftProps) {
     </Screen>
   );
 }
-
-// Botões grandes: uso rápido, às vezes com o carro parado (docs/05).
-const styles = StyleSheet.create({
-  bigButton: { height: 56 },
-  bigLabel: { fontSize: 17 },
-});
 
 export default QuickShiftScreen;

@@ -1,8 +1,8 @@
-import { StyleSheet } from 'react-native';
-import { Button, Snackbar } from 'react-native-paper';
+import { Snackbar } from 'react-native-paper';
 import { WelcomeProps } from '../../navigation/props';
 import { ConfirmDialog } from '../../shared/components/ConfirmDialog';
 import { useBackup } from '../backup/useBackup';
+import { PrimaryButton, SecondaryButton } from '../../shared/components/Buttons';
 import { Actions, Hero, Logo, Screen, Subtitle, Title } from './styles';
 
 // O mesmo PNG da splash, no mesmo tamanho: a splash se desfaz e o logo
@@ -25,24 +25,12 @@ function WelcomeScreen({ navigation }: WelcomeProps) {
         </Subtitle>
       </Hero>
       <Actions>
-        <Button
-          mode="contained"
-          contentStyle={styles.bigButton}
-          labelStyle={styles.bigLabel}
-          onPress={() => navigation.navigate('Onboarding')}
-        >
+        <PrimaryButton onPress={() => navigation.navigate('Onboarding')}>
           Começar
-        </Button>
-        <Button
-          mode="outlined"
-          contentStyle={styles.bigButton}
-          labelStyle={styles.bigLabel}
-          onPress={backup.choose}
-          loading={backup.busy}
-          disabled={backup.busy}
-        >
+        </PrimaryButton>
+        <SecondaryButton large mode="outlined" onPress={backup.choose} loading={backup.busy} disabled={backup.busy}>
           Restaurar backup
-        </Button>
+        </SecondaryButton>
       </Actions>
       <ConfirmDialog
         visible={backup.pendingSummary !== null}
@@ -58,11 +46,5 @@ function WelcomeScreen({ navigation }: WelcomeProps) {
     </Screen>
   );
 }
-
-// Botões grandes: uso rápido, às vezes com o carro parado no trânsito (docs/05).
-const styles = StyleSheet.create({
-  bigButton: { height: 56 },
-  bigLabel: { fontSize: 17 },
-});
 
 export default WelcomeScreen;

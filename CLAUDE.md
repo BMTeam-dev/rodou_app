@@ -76,7 +76,11 @@ Restrições do MVP que moldam o código:
   usa esses, nunca um `TextInput` com conversão própria. `GoalBar` =
   BarraMeta e `DayItem` = ItemDia recebem os números prontos de
   `domain/calculations` (`shared/` não importa de `domain/`).
-  `ComingSoonCard` = CardEmBreve.
+  `ComingSoonCard` = CardEmBreve. Botão sempre por `Buttons.tsx`, nunca o
+  `Button` do Paper direto: `PrimaryButton` (56dp, a única ação principal da
+  tela) e `SecondaryButton` (texto ou contorno, mínimo de 48dp; `large` para
+  56dp). Qualquer outra coisa tocável também tem no mínimo `MIN_TOUCH_SIZE`
+  (48dp, C17).
 - `configs/` - paleta (`colors.ts`) e tema do Paper (`paperTheme.ts`), num
   lugar só.
 - `domain/calculations/` - as fórmulas de docs/03 como funções puras
