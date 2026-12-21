@@ -35,3 +35,4 @@ fora ou pendente, e como foi verificado.
 | 29. Detalhe do dia | [29-detalhe-do-dia.md](29-detalhe-do-dia.md) |
 | 30. Ajustes | [30-ajustes.md](30-ajustes.md) |
 | 31. Card "Em breve" | [31-em-breve.md](31-em-breve.md) |
+| 32. Sugerir melhoria | [32-sugerir-melhoria.md](32-sugerir-melhoria.md) |

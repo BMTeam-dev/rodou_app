@@ -21,6 +21,7 @@ Atualize este arquivo sempre que uma decisão for tomada. Quando uma sugestão f
 | C13 | Turno em andamento conta como dia trabalhado (aprova S9): o custo fixo do dia é descontado desde o início do turno, e a tela Hoje mostra o lucro a partir de −custo fixo | 2026-12-21 |
 | C14 | Custo fixo do histórico pela configuração atual (aprova S10): mudar o custo fixo ou os dias planejados recalcula também os meses passados. "Como calculamos" avisa. Guardar o custo fixo por mês (snapshot) fica para depois, com migração que usa a configuração atual como valor dos meses anteriores | 2026-12-21 |
 | C15 | A lista de dias do Histórico inclui os dias só com abastecimento, com lucro zero e a nota "Só abastecimento": sem a linha, não haveria como abrir o Detalhe do dia para editar ou excluir esse abastecimento (C11). Os totais do período não mudam (C10) | 2026-12-21 |
+| C16 | Canal do "Sugerir melhoria" (resolve P5): e-mail, por ser mais profissional e impessoal. O botão abre o app de e-mail, para bmteamdev@gmail.com, com assunto e versão do app preenchidos | 2026-12-21 |
 
 ## Sugestões (aguardando aprovação)
 
@@ -38,10 +39,9 @@ Atualize este arquivo sempre que uma decisão for tomada. Quando uma sugestão f
 |---|---|---|---|
 | P2 | Preço do Pro | R$ 9,90/mês (ideia inicial) ou R$ 7,90/mês + R$ 49,90/ano (sugestão) | Versão Pro |
 | P3 | Nome definitivo do app | "Rodou" é provisório; verificar disponibilidade na Play Store e no INPI | Publicação |
-| P5 | Canal do "Sugerir melhoria" | WhatsApp, formulário ou e-mail | F7 |
 | P6 | O que acontece com o histórico dos usuários do MVP quando o limite de 30 dias do Pro entrar? | Manter ilimitado para quem já usava, ou aplicar o limite com aviso | Versão Pro |
 | P8 | Lembrete diário (notificação) no MVP? | Fora do MVP (atual) ou incluir | 02 |
 
 ## Observação
 
-P1 e P4 foram resolvidos em 2026-12-19 (C4 e C5), e P7 em 2026-12-20 (C8). A S7 foi rejeitada em 2026-12-20 (C9), e a S6 aprovada no mesmo dia (C10). C11 e C12 (2026-12-21) fecham os pontos de edição de abastecimento deixados em aberto na tarefa 22. A S9 foi aprovada no mesmo dia (C13), e a S10 também (C14). C15 veio com o Detalhe do dia (tarefa 29).
+P1 e P4 foram resolvidos em 2026-12-19 (C4 e C5), e P7 em 2026-12-20 (C8). A S7 foi rejeitada em 2026-12-20 (C9), e a S6 aprovada no mesmo dia (C10). C11 e C12 (2026-12-21) fecham os pontos de edição de abastecimento deixados em aberto na tarefa 22. A S9 foi aprovada no mesmo dia (C13), e a S10 também (C14). C15 veio com o Detalhe do dia (tarefa 29), e o P5 foi resolvido no mesmo dia (C16).

@@ -117,7 +117,7 @@ custo_por_km      = (combustivel_dia + despesas_dia + custo_fixo_dia) / km_dia
 
 - Card "Em breve" listando recursos Pro (relatórios, comparação entre plataformas, exportar PDF, backup na nuvem), com o botão **"Quero!"**.
 - O clique registra um evento de analytics e mostra um agradecimento. Não existe compra.
-- Botão **"Sugerir melhoria"** em Configurações. O canal de destino está pendente (ver `10-decisoes.md`, P5).
+- Botão **"Sugerir melhoria"** em Configurações: abre o app de e-mail com o assunto e a versão do app preenchidos (C16).
 
 ## F8. Configurações e backup
 
