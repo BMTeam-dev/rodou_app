@@ -31,3 +31,4 @@ fora ou pendente, e como foi verificado.
 | 24. Editar e excluir registros | [24-editar-excluir.md](24-editar-excluir.md) |
 | 26. Tela Hoje | [26-hoje.md](26-hoje.md) |
 | 27. Como calculamos | [27-como-calculamos.md](27-como-calculamos.md) |
+| 28. Histórico | [28-historico.md](28-historico.md) |

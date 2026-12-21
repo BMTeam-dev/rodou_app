@@ -70,8 +70,10 @@ Restrições do MVP que moldam o código:
   teclado, com `shared/clockTime.ts`), `DateField` (data "DD/MM/AAAA", com
   `shared/dateInput.ts`) e `DayPicker` (dia de um registro: Hoje, Ontem...
   e "Outro dia", com `shared/dayChoice.ts`). Sem seletor nativo de data/hora. Campo de dinheiro ou número em tela
-  usa esses, nunca um `TextInput` com conversão própria. Os que faltam
-  (BarraMeta, ItemDia, CardEmBreve) entram aqui também.
+  usa esses, nunca um `TextInput` com conversão própria. `GoalBar` =
+  BarraMeta e `DayItem` = ItemDia recebem os números prontos de
+  `domain/calculations` (`shared/` não importa de `domain/`). O que falta
+  (CardEmBreve) entra aqui também.
 - `configs/` - paleta (`colors.ts`) e tema do Paper (`paperTheme.ts`), num
   lugar só.
 - `domain/calculations/` - as fórmulas de docs/03 como funções puras

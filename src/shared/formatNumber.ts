@@ -10,3 +10,14 @@ export function formatInteger(value: number): string {
 export function formatKm(km: number): string {
   return `${formatInteger(km)} km`;
 }
+
+// Duração em horas e minutos ("8 h", "8 h 20 min", "45 min"), para o
+// Histórico (F6: horas do período e de cada dia).
+export function formatDuration(totalMinutes: number): string {
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  if (hours === 0) {
+    return `${minutes} min`;
+  }
+  return minutes === 0 ? `${hours} h` : `${hours} h ${minutes} min`;
+}

@@ -45,7 +45,7 @@ para todo cálculo.
 - **Custo fixo no histórico usa a configuração atual.** Se a pessoa mudar o
   custo fixo ou os dias planejados, os meses passados são recalculados com o
   valor novo (o turno guarda snapshot de combustível, mas não de custo
-  fixo). Registrado como **S10** em `docs/10`, para aprovar ou mudar.
+  fixo). Registrado como S10 e aprovado como **C14** em 21/12/2026 (tarefa 28).
 - Formatação de horas ("8h30") e dos indicadores: entra com a tela Hoje.
 
 ## Como foi verificado

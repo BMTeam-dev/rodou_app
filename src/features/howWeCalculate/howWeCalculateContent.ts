@@ -100,6 +100,8 @@ export function calcSections(config: PersonalFigures | null): CalcSection[] {
       paragraphs: [
         'Aluguel do carro, parcela e seguro são divididos pelos dias que você trabalha no mês.',
         'Ele só é descontado nos dias em que você trabalhou, já a partir do momento em que inicia o turno. Num dia de folga, não sai nada.',
+        // C14.
+        'Se você mudar o custo fixo em Ajustes, o valor novo vale também para os dias que já passaram, e o histórico é recalculado.',
       ],
       formula: 'Custo fixo do dia = custo fixo do mês ÷ dias de trabalho',
       personal: config ? personalFixedCostLine(config) : undefined,
