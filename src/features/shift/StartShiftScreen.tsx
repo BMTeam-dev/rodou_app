@@ -10,7 +10,7 @@ import { useStartShift } from './useStartShift';
 // T4 / F2.1 (docs/03, 04 e 05): confirma ou ajusta o km inicial e toca em
 // "Começar" (fluxo 2).
 function StartShiftScreen({ navigation }: StartShiftProps) {
-  const { load, startKm, changeStartKm, error, saving, start } = useStartShift(() =>
+  const { load, startKm, kmFromLastShift, changeStartKm, error, saving, start } = useStartShift(() =>
     navigation.goBack(),
   );
 
@@ -61,9 +61,9 @@ function StartShiftScreen({ navigation }: StartShiftProps) {
             Qual o km do painel agora?
           </Question>
           <Hint variant="bodyMedium">
-            {startKm === null
-              ? 'O km que aparece no painel do veículo.'
-              : 'É o km em que você encerrou o último turno. Confira no painel.'}
+            {kmFromLastShift
+              ? 'É o km em que você encerrou o último turno. Confira no painel.'
+              : 'O km que aparece no painel do veículo.'}
           </Hint>
           <NumberField
             label="km inicial"

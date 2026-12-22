@@ -1,4 +1,6 @@
+import { isValidLocalDate } from '../../shared/calendar';
 import type { SqlValue } from './types';
+import { assertConfigPlatforms } from './validation';
 
 // Backup em arquivo JSON (F8, formato de docs/06). As chaves são os nomes
 // das colunas do banco (migração 001), para exportar e importar sem tradução.
@@ -9,12 +11,14 @@ import type { SqlValue } from './types';
 export const BACKUP_SCHEMA_VERSION = 1;
 export const BACKUP_APP = 'rodou';
 
-type ColumnKind = 'text' | 'integer' | 'text?' | 'integer?';
+type BaseKind = 'text' | 'integer' | 'date' | 'datetime';
+type ColumnKind = BaseKind | `${BaseKind}?`;
 type Columns = Readonly<Record<string, ColumnKind>>;
 
-// O que vai no arquivo por tabela. A validação aqui só confere a forma
-// (campo presente e do tipo certo); as regras de valor (enum, faixa, km
-// final >= inicial) ficam com os CHECK do próprio banco, na importação.
+// O que vai no arquivo por tabela. A validação aqui confere a forma (campo
+// presente e do tipo certo) e o que o banco não tem como conferir: datas que
+// existem e as plataformas da configuração. As outras regras de valor (enum,
+// faixa, km final >= inicial) ficam com os CHECK do banco, na importação.
 export const CONFIG_COLUMNS: Columns = {
   tipo_veiculo: 'text',
   combustivel: 'text',
@@ -24,16 +28,16 @@ export const CONFIG_COLUMNS: Columns = {
   dias_planejados_mes: 'integer?',
   meta_mensal_centavos: 'integer?',
   onboarding_concluido: 'integer',
-  criado_em: 'text',
-  atualizado_em: 'text',
+  criado_em: 'datetime',
+  atualizado_em: 'datetime',
 };
 
 export const SHIFT_COLUMNS: Columns = {
   id: 'text',
-  data: 'text',
+  data: 'date',
   tipo_registro: 'text',
-  inicio: 'text?',
-  fim: 'text?',
+  inicio: 'datetime?',
+  fim: 'datetime?',
   duracao_minutos: 'integer?',
   km_inicial: 'integer?',
   km_final: 'integer?',
@@ -41,8 +45,8 @@ export const SHIFT_COLUMNS: Columns = {
   preco_combustivel_snapshot_centavos: 'integer?',
   consumo_snapshot_decimos: 'integer?',
   custo_combustivel_centavos: 'integer?',
-  criado_em: 'text',
-  atualizado_em: 'text',
+  criado_em: 'datetime',
+  atualizado_em: 'datetime',
 };
 
 export const EARNING_COLUMNS: Columns = {
@@ -53,20 +57,20 @@ export const EARNING_COLUMNS: Columns = {
 
 export const REFUEL_COLUMNS: Columns = {
   id: 'text',
-  data: 'text',
+  data: 'date',
   valor_centavos: 'integer',
   quantidade_centesimos: 'integer',
   km_odometro: 'integer?',
-  criado_em: 'text',
+  criado_em: 'datetime',
 };
 
 export const EXPENSE_COLUMNS: Columns = {
   id: 'text',
-  data: 'text',
+  data: 'date',
   categoria: 'text',
   valor_centavos: 'integer',
   descricao: 'text?',
-  criado_em: 'text',
+  criado_em: 'datetime',
 };
 
 export type BackupRow = Record<string, SqlValue>;
@@ -124,8 +128,38 @@ function matches(kind: ColumnKind, value: unknown): boolean {
   if (value === null) {
     return optional;
   }
-  // STRICT recusaria 10.5 numa coluna INTEGER; aqui a mensagem fica clara.
-  return kind.startsWith('integer') ? Number.isInteger(value) : typeof value === 'string';
+  switch (kind.replace('?', '') as BaseKind) {
+    case 'integer':
+      // STRICT recusaria 10.5 numa coluna INTEGER; aqui a mensagem fica clara.
+      return Number.isInteger(value);
+    case 'date':
+      return typeof value === 'string' && isValidLocalDate(value);
+    case 'datetime':
+      return typeof value === 'string' && isLocalDateTime(value);
+    case 'text':
+      return typeof value === 'string';
+  }
+}
+
+// O formato de toLocalIsoDateTime. A data é conferida à parte porque o
+// `Date` aceita 30 de fevereiro e empurra para março.
+function isLocalDateTime(value: string): boolean {
+  return (
+    /^\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):[0-5]\d:[0-5]\d[+-]\d{2}:\d{2}$/.test(value) &&
+    isValidLocalDate(value.slice(0, 10))
+  );
+}
+
+function configPlatforms(value: unknown): string[] {
+  if (!Array.isArray(value) || !value.every(platform => typeof platform === 'string')) {
+    throw new BackupError('INVALID');
+  }
+  try {
+    assertConfigPlatforms(value);
+  } catch {
+    throw new BackupError('INVALID');
+  }
+  return value;
 }
 
 function row(value: unknown, columns: Columns): BackupRow {
@@ -172,7 +206,8 @@ export function parseBackup(text: string): BackupFile {
   if (version !== BACKUP_SCHEMA_VERSION) {
     throw new BackupError('UNSUPPORTED_VERSION');
   }
-  if (typeof json.exportado_em !== 'string') {
+  const exportedAt = json.exportado_em;
+  if (typeof exportedAt !== 'string' || !isLocalDateTime(exportedAt)) {
     throw new BackupError('INVALID');
   }
 
@@ -182,11 +217,7 @@ export function parseBackup(text: string): BackupFile {
     if (!isObject(config)) {
       throw new BackupError('INVALID');
     }
-    const platforms = config.plataformas;
-    if (!Array.isArray(platforms) || !platforms.every(platform => typeof platform === 'string')) {
-      throw new BackupError('INVALID');
-    }
-    configuracao = { ...row(config, CONFIG_COLUMNS), plataformas: platforms as string[] };
+    configuracao = { ...row(config, CONFIG_COLUMNS), plataformas: configPlatforms(config.plataformas) };
   }
 
   if (!Array.isArray(json.turnos)) {
@@ -202,7 +233,7 @@ export function parseBackup(text: string): BackupFile {
   return {
     app: BACKUP_APP,
     versao_schema: BACKUP_SCHEMA_VERSION,
-    exportado_em: json.exportado_em,
+    exportado_em: exportedAt,
     configuracao,
     turnos,
     abastecimentos: rows(json.abastecimentos, REFUEL_COLUMNS),
