@@ -144,9 +144,10 @@ uma decisão **P**, confirme a decisão em `docs/10-decisoes.md`.
 - [x] **37.** 🤖 Conferir que nenhum evento de analytics leva valor financeiro ou dado pessoal (22/12/2026, decisões em `docs/tarefas/37-privacidade-do-analytics.md`; C18; eventos em `docs/11-eventos-analytics.md`)
   - [ ] 👤 Ver os eventos no DebugView e cadastrar os parâmetros como dimensões personalizadas (`docs/11`)
 - [ ] **38.** Política de privacidade (decisões em `docs/tarefas/38-politica-de-privacidade.md`; C19)
-  - [x] 🤖 Escrever o texto, no projeto separado `app-motoristas-privacidade` (22/12/2026)
+  - [x] 🤖 Escrever o texto, no projeto separado `rodou_app_privacy_page` (22/12/2026)
   - [x] 🤖 Link e chave "Estatísticas de uso" em Ajustes (22/12/2026)
-  - [ ] 👤 Revisar o texto, publicar no GitHub Pages e abrir o link pelo app
+  - [x] 👤 Publicar no GitHub Pages: https://bmteam-dev.github.io/rodou_app_privacy_page/ (22/12/2026)
+  - [ ] 👤 Revisar o texto, conferir a retenção no Google Analytics e abrir o link pelo app
 - [x] **39.** 👤 Gerar a keystore de release, guardá-la fora do repositório e configurar a assinatura. 🤖 Ajustar `android/app/build.gradle` (lê `android/keystore.properties`; sem ele, cai na chave de debug) (20/12/2026)
 - [ ] **40.** 🤖 Build de release (`yarn release:android`). 👤 Testar o AAB num aparelho intermediário: abre em menos de 2 s e o Crashlytics recebe um erro de teste
 

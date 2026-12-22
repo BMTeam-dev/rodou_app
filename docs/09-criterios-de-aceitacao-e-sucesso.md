@@ -94,7 +94,7 @@
 ### Checklist da Play Store
 - [ ] Conta de desenvolvedor (US$ 25, taxa única)
 - [ ] 12+ testadores para o teste fechado
-- [ ] Política de privacidade publicada
+- [x] Política de privacidade publicada
 - [ ] Formulário de Segurança de Dados preenchido de acordo com a decisão C5 (analytics anônimo e relatórios de erro)
 - [ ] Classificação de conteúdo
 - [ ] Ícone, feature graphic e 4–6 screenshots
