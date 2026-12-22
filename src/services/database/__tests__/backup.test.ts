@@ -168,13 +168,30 @@ describe('backup: arquivo ruim é recusado sem apagar nada (docs/09)', () => {
     expect(code(() => parseBackup(variant(file => delete file.turnos[0].ganhos)))).toBe('INVALID');
   });
 
+  it('plataforma desconhecida, repetida ou nenhuma na configuração', () => {
+    expect(code(() => parseBackup(variant(file => (file.configuracao.plataformas = ['uber', 'taxi']))))).toBe('INVALID');
+    expect(code(() => parseBackup(variant(file => (file.configuracao.plataformas = ['uber', 'uber']))))).toBe('INVALID');
+    expect(code(() => parseBackup(variant(file => (file.configuracao.plataformas = []))))).toBe('INVALID');
+  });
+
+  // O CHECK do banco só confere o formato: 30 de fevereiro passaria, e o
+  // registro nunca apareceria no Histórico.
+  it('data ou hora que não existe', () => {
+    expect(code(() => parseBackup(variant(file => (file.turnos[0].data = '2026-02-30'))))).toBe('INVALID');
+    expect(code(() => parseBackup(variant(file => (file.despesas[0].data = '2026-13-01'))))).toBe('INVALID');
+    expect(code(() => parseBackup(variant(file => (file.abastecimentos[0].data = 'ontem'))))).toBe('INVALID');
+    expect(code(() => parseBackup(variant(file => (file.turnos[1].inicio = 'cedo'))))).toBe('INVALID');
+    expect(code(() => parseBackup(variant(file => (file.turnos[1].fim = '2026-12-19T25:00:00-03:00'))))).toBe('INVALID');
+    expect(code(() => parseBackup(variant(file => (file.turnos[1].fim = '2026-02-30T10:00:00-03:00'))))).toBe('INVALID');
+    expect(code(() => parseBackup(variant(file => (file.exportado_em = 'hoje'))))).toBe('INVALID');
+  });
+
   it('valor que o banco recusa: nada muda', async () => {
     const before = await exportText(repos);
     const bad = [
       variant(file => (file.despesas[0].categoria = 'cerveja')),
       // turnos[1] é o ao vivo (o [0], registro rápido, não tem km inicial).
       variant(file => (file.turnos[1].km_final = 10)),
-      variant(file => (file.configuracao.plataformas = [])),
       variant(file => file.abastecimentos.push(file.abastecimentos[0])),
     ];
     for (const text of bad) {

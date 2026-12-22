@@ -16,6 +16,7 @@ const GENERIC_ERROR = 'Não foi possível salvar. Tente de novo.';
 export function useStartShift(onStarted: () => void) {
   const [load, setLoad] = useState<LoadState>({ status: 'loading' });
   const [startKm, setStartKm] = useState<number | null>(null);
+  const [lastEndKm, setLastEndKm] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -24,12 +25,13 @@ export function useStartShift(onStarted: () => void) {
     (async () => {
       try {
         const { shifts } = await getRepositories();
-        const [open, lastEndKm] = await Promise.all([shifts.getOpen(), shifts.getLastEndKm()]);
+        const [open, lastKm] = await Promise.all([shifts.getOpen(), shifts.getLastEndKm()]);
         if (!active) {
           return;
         }
         // F2.1: o km inicial vem do último km final, e a pessoa só confirma.
-        setStartKm(lastEndKm);
+        setStartKm(lastKm);
+        setLastEndKm(lastKm);
         setLoad({ status: open ? 'alreadyOpen' : 'ready' });
       } catch (loadError) {
         crashReportingService.recordError(loadError, 'start_shift_load');
@@ -73,5 +75,9 @@ export function useStartShift(onStarted: () => void) {
     }
   };
 
-  return { load, startKm, changeStartKm, error, saving, start };
+  // Só enquanto o campo mostra o km do último turno: no primeiro turno, ou
+  // com o km corrigido, a tela não pode dizer que ele veio de lá.
+  const kmFromLastShift = lastEndKm !== null && startKm === lastEndKm;
+
+  return { load, startKm, kmFromLastShift, changeStartKm, error, saving, start };
 }

@@ -38,3 +38,4 @@ fora ou pendente, e como foi verificado.
 | 32. Sugerir melhoria | [32-sugerir-melhoria.md](32-sugerir-melhoria.md) |
 | 33. Backup | [33-backup.md](33-backup.md) |
 | 35. Revisão de interface | [35-revisao-interface.md](35-revisao-interface.md) |
+| 36. Critérios de aceitação | [36-criterios-de-aceitacao.md](36-criterios-de-aceitacao.md) |

@@ -3,44 +3,44 @@
 ## Critérios de aceitação por funcionalidade
 
 ### F1. Onboarding
-- [ ] Não é possível avançar sem preencher os campos obrigatórios com valores válidos.
-- [ ] Os campos opcionais podem ser pulados.
-- [ ] Após concluir, o onboarding não aparece de novo.
+- [x] Não é possível avançar sem preencher os campos obrigatórios com valores válidos.
+- [x] Os campos opcionais podem ser pulados.
+- [x] Após concluir, o onboarding não aparece de novo.
 
 ### F2. Turno
-- [ ] Não é possível iniciar um segundo turno com um já em andamento.
-- [ ] O km inicial vem pré-preenchido com o último km final.
-- [ ] Um km final menor que o inicial é bloqueado com mensagem.
-- [ ] O custo de combustível usa o preço e o consumo vigentes no encerramento, e não muda se a configuração mudar depois.
-- [ ] Um turno de mais de 16 h pede confirmação ao encerrar.
-- [ ] Um turno que cruza a meia-noite conta no dia do início.
-- [ ] O registro rápido salva sem horário de início e fim.
+- [x] Não é possível iniciar um segundo turno com um já em andamento.
+- [x] O km inicial vem pré-preenchido com o último km final.
+- [x] Um km final menor que o inicial é bloqueado com mensagem.
+- [x] O custo de combustível usa o preço e o consumo vigentes no encerramento, e não muda se a configuração mudar depois.
+- [x] Um turno de mais de 16 h pede confirmação ao encerrar.
+- [x] Um turno que cruza a meia-noite conta no dia do início.
+- [x] O registro rápido salva sem horário de início e fim.
 
 ### F3. Abastecimento
-- [ ] Salvar atualiza o preço do combustível na configuração.
-- [ ] O valor do abastecimento não altera o lucro do dia.
+- [x] Salvar atualiza o preço do combustível na configuração.
+- [x] O valor do abastecimento não altera o lucro do dia.
 
 ### F4. Despesa
-- [ ] A despesa reduz o lucro do dia da sua data.
+- [x] A despesa reduz o lucro do dia da sua data.
 
 ### F5. Hoje
-- [ ] Os valores batem com as fórmulas de F5 (validado por testes unitários).
-- [ ] Lucro negativo aparece em vermelho.
-- [ ] Divisões por zero aparecem como `—`.
-- [ ] O custo fixo diário só é descontado em dias com turno.
+- [x] Os valores batem com as fórmulas de F5 (validado por testes unitários).
+- [x] Lucro negativo aparece em vermelho.
+- [x] Divisões por zero aparecem como `—`.
+- [x] O custo fixo diário só é descontado em dias com turno.
 
 ### F6. Histórico
-- [ ] O lucro da semana e do mês é igual à soma dos lucros diários.
-- [ ] Editar ou excluir um registro atualiza todos os totais afetados.
-- [ ] A barra da meta mostra o progresso e quanto falta.
+- [x] O lucro da semana e do mês é igual à soma dos lucros diários.
+- [x] Editar ou excluir um registro atualiza todos os totais afetados.
+- [x] A barra da meta mostra o progresso e quanto falta.
 
 ### F7. Pro e feedback
-- [ ] "Quero!" registra o evento e mostra um agradecimento, sem tentar cobrar.
+- [x] "Quero!" registra o evento e mostra um agradecimento, sem tentar cobrar.
 
 ### F8. Backup
-- [ ] Exportar e importar no mesmo aparelho restaura os dados de forma idêntica.
-- [ ] Um arquivo inválido é rejeitado sem apagar os dados atuais.
-- [ ] A importação só substitui os dados após confirmação.
+- [x] Exportar e importar no mesmo aparelho restaura os dados de forma idêntica.
+- [x] Um arquivo inválido é rejeitado sem apagar os dados atuais.
+- [x] A importação só substitui os dados após confirmação.
 
 ## Casos de teste obrigatórios dos cálculos
 
