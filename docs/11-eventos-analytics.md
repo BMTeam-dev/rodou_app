@@ -139,6 +139,10 @@ O identificador é da instalação, não da pessoa: desinstalar e instalar de no
 - uso dos dados para anúncios e personalização;
 - `screen_view` automático, que contaria a tela nativa além das nossas.
 
+## Desligar as estatísticas
+
+Em Ajustes, "Estatísticas de uso" desliga todos os eventos deste documento, inclusive os automáticos (C19). A escolha continua valendo depois de fechar o app. Quem desliga some das métricas, e desligar não gera evento.
+
 ## Relatórios de erro (Crashlytics)
 
 Não são eventos de analytics, mas também saem do aparelho. Cada um leva a mensagem do erro, onde ele aconteceu no código, dados técnicos do aparelho e um rótulo da ação, como `refuel_save` ou `today_load`.
@@ -147,13 +151,14 @@ Não são eventos de analytics, mas também saem do aparelho. Cada um leva a men
 - As do banco citam a tabela, a coluna ou a regra recusada, não o valor.
 - Erros de regra mostrados à pessoa ("O km final não pode ser menor...") não são enviados.
 - Em debug, nada é enviado.
+- A chave "Estatísticas de uso" não desliga estes relatórios.
 
 ## Ao criar ou mudar um evento
 
 1. Crie a função em `analytics.service.ts`, montando os parâmetros campo a campo.
 2. Atualize a tabela de `__tests__/analytics.service.test.ts`.
 3. Atualize este documento e a lista de `07-arquitetura-tecnica.md`.
-4. Se for um dado novo, revise a política de privacidade e o formulário da Play Store.
+4. Se for um dado novo, revise a política de privacidade (projeto `app-motoristas-privacidade`) e o formulário da Play Store.
 
 ## Como conferir os eventos
 

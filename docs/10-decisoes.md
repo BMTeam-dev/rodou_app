@@ -24,6 +24,7 @@ Atualize este arquivo sempre que uma decisão for tomada. Quando uma sugestão f
 | C16 | Canal do "Sugerir melhoria" (resolve P5): e-mail, por ser mais profissional e impessoal. O botão abre o app de e-mail, para bmteamdev@gmail.com, com assunto e versão do app preenchidos | 2026-12-21 |
 | C17 | Tamanhos da interface (docs/05, "botões e campos grandes"): tudo que recebe toque tem no mínimo 48dp de altura (mínimo do Android), e o botão principal de cada tela tem 56dp. O "Quero!" de "Em breve" fica com contorno, para Ajustes não ter vários botões cheios competindo | 2026-12-21 |
 | C18 | Sem dados de publicidade: a coleta do ID de publicidade e as permissões de anúncio que o Firebase Analytics traz ficam desligadas. O app não tem anúncios, e o analytics é anônimo (C5). O `ANDROID_ID` e o uso dos dados para anúncios também ficam desligados | 2026-12-22 |
+| C19 | Ajustes tem a chave "Estatísticas de uso", ligada por padrão, que desliga o Firebase Analytics. Os relatórios de erro continuam. A política de privacidade fica num projeto separado, publicada no GitHub Pages, com a BMTeam como responsável | 2026-12-22 |
 
 ## Sugestões (aguardando aprovação)
 

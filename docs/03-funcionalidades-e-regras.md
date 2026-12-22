@@ -126,3 +126,4 @@ custo_por_km      = (combustivel_dia + despesas_dia + custo_fixo_dia) / km_dia
 - **Importar backup:** lê um JSON exportado pelo app e **substitui** os dados atuais, após confirmação explícita.
 - O backup tem o campo `versao_schema`. Rejeitar arquivos inválidos ou de versão incompatível com uma mensagem clara.
 - Links: "Como calculamos", política de privacidade e versão do app.
+- **Estatísticas de uso:** chave para desligar o analytics, ligada por padrão. Os relatórios de erro continuam (C19).

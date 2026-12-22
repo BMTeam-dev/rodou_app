@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { Icon, Snackbar } from 'react-native-paper';
+import { Icon, Snackbar, Switch } from 'react-native-paper';
 import { colors } from '../../configs/colors';
 import type { SettingsProps } from '../../navigation/props';
 import { persistedSliceActions } from '../../redux/persistedSlice';
@@ -11,6 +11,7 @@ import { useBackup } from '../backup/useBackup';
 import { ComingSoonSection } from '../comingSoon/ComingSoonSection';
 import { useComingSoon } from '../comingSoon/useComingSoon';
 import { useFeedback } from '../feedback/useFeedback';
+import { usePrivacy } from '../privacy/usePrivacy';
 import { PrimaryButton, SecondaryButton } from '../../shared/components/Buttons';
 import { SECTION_TITLES, SETTINGS_SECTIONS, sectionSummary } from './settingsRules';
 import {
@@ -28,14 +29,15 @@ import {
 import { useSettings } from './useSettings';
 
 // T11 / F8 (docs/03 e 05): a configuração em seções, cada uma abrindo a
-// própria edição, "Sugerir melhoria", backup (F8) e o card "Em breve" (F7).
-// A política de privacidade entra aqui na tarefa 38.
+// própria edição, "Sugerir melhoria", backup e privacidade (F8) e o card "Em
+// breve" (F7).
 function SettingsScreen({ navigation }: SettingsProps) {
   const dispatch = useAppDispatch();
   const { state, reload } = useSettings();
   const comingSoon = useComingSoon();
   const feedback = useFeedback();
   const backup = useBackup(reload);
+  const privacy = usePrivacy();
 
   if (state.status === 'failed') {
     return (
@@ -132,6 +134,37 @@ function SettingsScreen({ navigation }: SettingsProps) {
           <GroupHint variant="bodySmall">O arquivo tem seus ganhos e gastos. Guarde em lugar seguro.</GroupHint>
         </SectionList>
 
+        {/* F8 (C19): estatísticas de uso e política de privacidade. */}
+        <SectionList>
+          <GroupLabel variant="titleMedium" accessibilityRole="header">
+            Privacidade
+          </GroupLabel>
+          <Row
+            onPress={privacy.toggleAnalytics}
+            accessibilityRole="switch"
+            accessibilityState={{ checked: privacy.analyticsEnabled }}
+            accessibilityLabel="Estatísticas de uso: ajudam a melhorar o app, sem seus valores"
+          >
+            <RowText>
+              <RowTitle variant="titleMedium">Estatísticas de uso</RowTitle>
+              <RowSummary variant="bodyMedium">Ajudam a melhorar o app. Seus valores nunca são enviados</RowSummary>
+            </RowText>
+            <Switch value={privacy.analyticsEnabled} onValueChange={privacy.toggleAnalytics} />
+          </Row>
+          <Row
+            onPress={privacy.openPolicy}
+            accessibilityRole="link"
+            accessibilityLabel="Política de privacidade: o que fica no celular e o que sai dele"
+            accessibilityHint="Abre no navegador"
+          >
+            <RowText>
+              <RowTitle variant="titleMedium">Política de privacidade</RowTitle>
+              <RowSummary variant="bodyMedium">O que fica no celular e o que sai dele</RowSummary>
+            </RowText>
+            <Icon source="open-in-new" size={24} color={colors.auxiliary.neutral} />
+          </Row>
+        </SectionList>
+
         <ComingSoonSection isWanted={comingSoon.isWanted} onWant={comingSoon.want} />
 
         <Version variant="bodyMedium">Versão {APP_VERSION}</Version>
@@ -148,6 +181,9 @@ function SettingsScreen({ navigation }: SettingsProps) {
       </Snackbar>
       <Snackbar visible={backup.message !== null} onDismiss={backup.hideMessage} duration={5000}>
         {backup.message ?? ''}
+      </Snackbar>
+      <Snackbar visible={privacy.message !== null} onDismiss={privacy.hideMessage} duration={8000}>
+        {privacy.message ?? ''}
       </Snackbar>
       <ConfirmDialog
         visible={backup.pendingSummary !== null}

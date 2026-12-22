@@ -9,4 +9,11 @@ describe('persistedSlice', () => {
     state = persistedReducer(state, persistedSliceActions.markProFeatureWanted('relatorios'));
     expect(state.proFeaturesWanted).toEqual(['relatorios', 'backup_nuvem']);
   });
+
+  it('estatísticas de uso começam ligadas e guardam a escolha (C19)', () => {
+    let state = persistedReducer(undefined, { type: 'init' });
+    expect(state.analyticsEnabled).toBe(true);
+    state = persistedReducer(state, persistedSliceActions.setAnalyticsEnabled(false));
+    expect(state.analyticsEnabled).toBe(false);
+  });
 });

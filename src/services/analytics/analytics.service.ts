@@ -25,7 +25,7 @@ const analyticsInstance = getAnalytics();
 export type ProFeature = 'relatorios' | 'comparacao_plataformas' | 'exportar_pdf' | 'backup_nuvem';
 
 export const analyticsService = {
-  // Liga/desliga a coleta (ex: opção de privacidade em Ajustes). Fica salvo
+  // Liga/desliga a coleta ("Estatísticas de uso" em Ajustes, C19). Fica salvo
   // pelo próprio Firebase entre aberturas do app.
   setEnabled: (enabled: boolean) => setAnalyticsCollectionEnabled(analyticsInstance, enabled),
 

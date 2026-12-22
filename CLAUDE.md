@@ -163,7 +163,7 @@ docs/05 fica no comentário da tela em `screensTypes.ts` (T1-T12).
 
 1. `whitelist: ['persisted']` - só o slice `persisted` sobrevive a fechar o
    app.
-2. `createWhitelistFilter('persisted', ['onboardingCompleted', 'proFeaturesWanted'])`
+2. `createWhitelistFilter('persisted', ['onboardingCompleted', 'proFeaturesWanted', 'analyticsEnabled'])`
    - mesmo dentro do slice `persisted`, só os campos listados são salvos.
    Adicionar um campo em `PersistedSlice` (`redux/types.ts`) SEM incluir o
    nome dele nessa lista não tem efeito nenhum: ele nunca sai da memória.
