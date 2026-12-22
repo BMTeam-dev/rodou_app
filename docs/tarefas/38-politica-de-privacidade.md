@@ -5,7 +5,7 @@
 - `src/configs/privacy.ts`: o endereço da página;
 - `analyticsEnabled` no slice `persisted`.
 
-O texto da política fica **fora deste repositório**, no projeto `app-motoristas-privacidade`.
+O texto da política fica **fora deste repositório**, no projeto `rodou_app_privacy_page`.
 
 ## Contexto
 
@@ -16,7 +16,7 @@ F8 pede o link da política em Ajustes, e a Play Store exige a página publicada
 | Decisão | Motivo |
 |---|---|
 | Página num projeto separado | Decidido em 22/12/2026: aqui fica só o código do app. A página também precisa ser pública, e este repositório deve virar privado (tarefa 5) |
-| GitHub Pages, em `bmteam-dev.github.io/app-motoristas-privacidade/` | É gratuito e estável. O endereço não leva "Rodou", que é provisório (P3): mudar o endereço quebraria o link dos apps já instalados |
+| GitHub Pages, em `bmteam-dev.github.io/rodou_app_privacy_page/` | É gratuito e estável. Se o nome do app mudar (P3) depois do lançamento, o repositório **não** pode ser renomeado: quebraria o link dos apps já instalados |
 | BMTeam como responsável e bmteamdev@gmail.com como contato | O mesmo e-mail do "Sugerir melhoria" (C16) |
 | Chave "Estatísticas de uso" em Ajustes, ligada por padrão (C19) | Dá à pessoa um jeito real de recusar |
 | A chave não desliga os relatórios de erro, e a política diz isso | Eles servem para corrigir falhas |
@@ -26,7 +26,7 @@ F8 pede o link da política em Ajustes, e a Play Store exige a página publicada
 
 ## Pendente
 
-- 👤 Criar o repositório público, ativar o GitHub Pages e abrir o link pelo app. Até lá, ele dá erro 404.
+- 👤 Ativar o GitHub Pages e abrir o link pelo app. Até lá, ele dá erro 404.
 - 👤 Revisão jurídica do texto e conferência da retenção no Google Analytics (o texto diz "até 14 meses").
 
 ## Como foi verificado

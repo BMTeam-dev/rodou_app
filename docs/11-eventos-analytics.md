@@ -158,7 +158,7 @@ Não são eventos de analytics, mas também saem do aparelho. Cada um leva a men
 1. Crie a função em `analytics.service.ts`, montando os parâmetros campo a campo.
 2. Atualize a tabela de `__tests__/analytics.service.test.ts`.
 3. Atualize este documento e a lista de `07-arquitetura-tecnica.md`.
-4. Se for um dado novo, revise a política de privacidade (projeto `app-motoristas-privacidade`) e o formulário da Play Store.
+4. Se for um dado novo, revise a política de privacidade (projeto `rodou_app_privacy_page`) e o formulário da Play Store.
 
 ## Como conferir os eventos
 
