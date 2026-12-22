@@ -24,6 +24,14 @@ export async function exportBackup(): Promise<void> {
   await Share.open({ url: `file://${path}`, type: 'application/json', filename: name, failOnCancel: false });
 }
 
+// Erro de arquivo só com o código (ENOENT...): a mensagem original traz o
+// caminho com o nome do arquivo, que a pessoa pode ter trocado pelo próprio
+// nome, e ela iria para o Crashlytics (RG6, docs/11).
+function fileError(step: string, error?: unknown): Error {
+  const code = (error as { code?: unknown } | null | undefined)?.code;
+  return new Error(typeof code === 'string' ? `${step} (${code})` : step);
+}
+
 // null = a pessoa fechou o seletor de arquivos.
 export async function pickBackup(): Promise<BackupFile | null> {
   let picked;
@@ -36,18 +44,23 @@ export async function pickBackup(): Promise<BackupFile | null> {
     if (isErrorWithCode(error) && error.code === errorCodes.OPERATION_CANCELED) {
       return null;
     }
-    throw error;
+    throw fileError('Seletor de backup falhou', error);
   }
   // O seletor devolve um content://; a cópia local é um arquivo comum que o
   // fs lê.
-  const [copy] = await keepLocalCopy({
-    files: [{ uri: picked.uri, fileName: picked.name ?? 'backup.json' }],
-    destination: 'cachesDirectory',
-  });
-  if (copy.status !== 'success') {
-    throw new Error(`Cópia do backup falhou: ${copy.copyError}`);
+  let text: string;
+  try {
+    const [copy] = await keepLocalCopy({
+      files: [{ uri: picked.uri, fileName: picked.name ?? 'backup.json' }],
+      destination: 'cachesDirectory',
+    });
+    if (copy.status !== 'success') {
+      throw fileError('Cópia do backup falhou');
+    }
+    text = await readFile(decodeURIComponent(copy.localUri.replace(/^file:\/\//, '')), 'utf8');
+  } catch (error) {
+    throw fileError('Leitura do backup falhou', error);
   }
-  const text = await readFile(decodeURIComponent(copy.localUri.replace(/^file:\/\//, '')), 'utf8');
   return parseBackup(text);
 }
 

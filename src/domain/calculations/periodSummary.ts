@@ -118,7 +118,7 @@ export type GoalProgress = {
 // F6: barra lucro_mes / meta_mensal e quanto falta.
 export function goalProgress(netProfitCents: Cents, goalCents: Cents): GoalProgress {
   if (goalCents <= 0) {
-    throw new RangeError(`meta precisa ser maior que zero: ${goalCents}`);
+    throw new RangeError('meta precisa ser maior que zero');
   }
   const reached = netProfitCents >= goalCents;
   return {

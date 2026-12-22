@@ -21,7 +21,7 @@ const pad = (value: number, length = 2) => String(value).padStart(length, '0');
 function toUtcMs(date: LocalDate): number {
   const match = FORMAT.exec(date);
   if (!match || !isValidLocalDate(date)) {
-    throw new Error(`Data inválida: "${date}" (esperado AAAA-MM-DD)`);
+    throw new Error('Data inválida (esperado AAAA-MM-DD)');
   }
   return Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
 }

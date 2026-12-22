@@ -5,12 +5,15 @@
 //
 // Os cálculos montam o numerador inteiro (ex: km × preço × 10) e dividem só
 // aqui, uma vez. Assim o único arredondamento é o do resultado final.
+//
+// Nenhum erro de domain/ leva o número na mensagem: ela pode ir para o
+// Crashlytics, e dinheiro não sai do aparelho (RG6, docs/11).
 export function divideRounded(numerator: number, denominator: number): number {
   if (!Number.isSafeInteger(numerator) || !Number.isSafeInteger(denominator)) {
-    throw new RangeError(`divideRounded exige inteiros: ${numerator} / ${denominator}`);
+    throw new RangeError('divideRounded exige inteiros');
   }
   if (denominator <= 0) {
-    throw new RangeError(`divideRounded exige divisor positivo: ${denominator}`);
+    throw new RangeError('divideRounded exige divisor positivo');
   }
   const remainder = numerator % denominator;
   const quotient = (numerator - remainder) / denominator;

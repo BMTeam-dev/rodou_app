@@ -29,6 +29,9 @@ Restrições do MVP que moldam o código:
 - **Cálculos de lucro são funções puras com teste unitário obrigatório**
   (docs/07). Nada de cálculo dentro de componente.
 - **Analytics sem valores financeiros nem dados pessoais** nos parâmetros.
+  Evento novo ou alterado: atualize `docs/11-eventos-analytics.md` e o teste
+  do service. Mensagem de `Error` também não leva valor, km, data nem nome de
+  arquivo: ela pode ir para o Crashlytics.
 
 ## Estrutura de pastas (`src/`)
 
