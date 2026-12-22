@@ -38,7 +38,7 @@ const persistSettings: PersistConfig<AppRootState> = {
   storage: reduxStorage,
   stateReconciler: autoMergeLevel2,
   whitelist: ['persisted'],
-  transforms: [createWhitelistFilter('persisted', ['onboardingCompleted', 'proFeaturesWanted'])],
+  transforms: [createWhitelistFilter('persisted', ['onboardingCompleted', 'proFeaturesWanted', 'analyticsEnabled'])],
 };
 
 const persistedReducers = persistReducer(persistSettings, reducers);

@@ -5,6 +5,7 @@ import { PersistedSlice } from './types';
 const initialState: PersistedSlice = {
   onboardingCompleted: false,
   proFeaturesWanted: [],
+  analyticsEnabled: true,
 };
 
 export const persistedSlice = createSlice({
@@ -18,6 +19,9 @@ export const persistedSlice = createSlice({
       if (!state.proFeaturesWanted.includes(action.payload)) {
         state.proFeaturesWanted.push(action.payload);
       }
+    },
+    setAnalyticsEnabled: (state: PersistedSlice, action: PayloadAction<boolean>) => {
+      state.analyticsEnabled = action.payload;
     },
     // Adicione um reducer aqui pra cada novo campo persistido - e lembre de
     // incluir o nome do campo na whitelist em store.ts, senão ele nunca sai

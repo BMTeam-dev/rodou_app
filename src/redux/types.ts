@@ -13,4 +13,7 @@ export type PersistedSlice = {
   // Recursos Pro em que a pessoa já tocou "Quero!" (F7). Guardado para o
   // botão continuar como "Pedido" e o evento sair uma vez por recurso.
   proFeaturesWanted: ProFeature[];
+  // Estatísticas de uso ligadas (C19). Quem obedece à escolha é o Firebase;
+  // aqui fica só o que a chave de Ajustes mostra.
+  analyticsEnabled: boolean;
 };
