@@ -10,10 +10,10 @@ export function shiftFuelCostCents(
   consumptionTenths: number,
 ): Cents {
   if (kmDriven < 0) {
-    throw new RangeError(`km rodados negativo: ${kmDriven}`);
+    throw new RangeError('km rodados negativo');
   }
   if (consumptionTenths <= 0) {
-    throw new RangeError(`consumo precisa ser maior que zero: ${consumptionTenths}`);
+    throw new RangeError('consumo precisa ser maior que zero');
   }
   return divideRounded(kmDriven * fuelPriceCents * 10, consumptionTenths);
 }

@@ -37,8 +37,13 @@ export default function App() {
                 <NavigationContainer
                   ref={navigationRef}
                   onReady={() => {
+                    // A primeira tela não passa pelo onStateChange: sem isto,
+                    // quem só abre em Hoje e sai não contaria visualização.
                     routeNameRef.current =
                       navigationRef.getCurrentRoute()?.name;
+                    if (routeNameRef.current) {
+                      analyticsService.logScreenView(routeNameRef.current);
+                    }
                     // Splash nativa (react-native-bootsplash, ver MainActivity.kt)
                     // fica visível até chamarmos hide() explicitamente - aqui é o
                     // primeiro momento em que a primeira tela já está montada.

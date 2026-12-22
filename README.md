@@ -34,6 +34,7 @@ Cada decisão relevante é marcada com um destes status:
 | [08-futuro.md](docs/08-futuro.md) | Versão Pro e itens fora do MVP |
 | [09-criterios-de-aceitacao-e-sucesso.md](docs/09-criterios-de-aceitacao-e-sucesso.md) | Critérios de aceitação, métricas e lançamento |
 | [10-decisoes.md](docs/10-decisoes.md) | Registro de decisões confirmadas, sugestões e pendências |
+| [11-eventos-analytics.md](docs/11-eventos-analytics.md) | Eventos de analytics: valores, fluxos e o que sai do aparelho |
 
 ## Ordem de leitura recomendada
 

@@ -52,4 +52,6 @@ src/
 
 `onboarding_concluido`, `turno_iniciado`, `turno_encerrado`, `registro_rapido`, `abastecimento_registrado`, `despesa_registrada`, `meta_definida`, `clicou_quero_recurso_pro` (com o nome do recurso em `feature`: `relatorios`, `comparacao_plataformas`, `exportar_pdf` ou `backup_nuvem`; uma vez por recurso em cada aparelho), `feedback_aberto`, `backup_exportado`, `backup_importado`.
 
-Os eventos **não** carregam valores financeiros nem dados pessoais.
+`app_opened` e `screen_view` medem abertura e telas vistas.
+
+Os eventos **não** carregam valores financeiros nem dados pessoais. Parâmetros, valores e o momento de cada um: [`11-eventos-analytics.md`](11-eventos-analytics.md).

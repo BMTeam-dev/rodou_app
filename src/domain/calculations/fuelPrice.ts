@@ -6,10 +6,10 @@ import { divideRounded } from './rounding';
 // valor / (centésimos / 100) = valor × 100 / centésimos.
 export function refuelUnitPriceCents(amountCents: Cents, quantityHundredths: number): Cents {
   if (amountCents <= 0) {
-    throw new RangeError(`valor pago precisa ser maior que zero: ${amountCents}`);
+    throw new RangeError('valor pago precisa ser maior que zero');
   }
   if (quantityHundredths <= 0) {
-    throw new RangeError(`quantidade precisa ser maior que zero: ${quantityHundredths}`);
+    throw new RangeError('quantidade precisa ser maior que zero');
   }
   return divideRounded(amountCents * 100, quantityHundredths);
 }
