@@ -22,6 +22,7 @@ Atualize este arquivo sempre que uma decisão for tomada. Quando uma sugestão f
 | C14 | Custo fixo do histórico pela configuração atual (aprova S10): mudar o custo fixo ou os dias planejados recalcula também os meses passados. "Como calculamos" avisa. Guardar o custo fixo por mês (snapshot) fica para depois, com migração que usa a configuração atual como valor dos meses anteriores | 2026-12-21 |
 | C15 | A lista de dias do Histórico inclui os dias só com abastecimento, com lucro zero e a nota "Só abastecimento": sem a linha, não haveria como abrir o Detalhe do dia para editar ou excluir esse abastecimento (C11). Os totais do período não mudam (C10) | 2026-12-21 |
 | C16 | Canal do "Sugerir melhoria" (resolve P5): e-mail, por ser mais profissional e impessoal. O botão abre o app de e-mail, para bmteamdev@gmail.com, com assunto e versão do app preenchidos | 2026-12-21 |
+| C17 | Tamanhos da interface (docs/05, "botões e campos grandes"): tudo que recebe toque tem no mínimo 48dp de altura (mínimo do Android), e o botão principal de cada tela tem 56dp. O "Quero!" de "Em breve" fica com contorno, para Ajustes não ter vários botões cheios competindo | 2026-12-21 |
 
 ## Sugestões (aguardando aprovação)
 
@@ -44,4 +45,4 @@ Atualize este arquivo sempre que uma decisão for tomada. Quando uma sugestão f
 
 ## Observação
 
-P1 e P4 foram resolvidos em 2026-12-19 (C4 e C5), e P7 em 2026-12-20 (C8). A S7 foi rejeitada em 2026-12-20 (C9), e a S6 aprovada no mesmo dia (C10). C11 e C12 (2026-12-21) fecham os pontos de edição de abastecimento deixados em aberto na tarefa 22. A S9 foi aprovada no mesmo dia (C13), e a S10 também (C14). C15 veio com o Detalhe do dia (tarefa 29), e o P5 foi resolvido no mesmo dia (C16).
+P1 e P4 foram resolvidos em 2026-12-19 (C4 e C5), e P7 em 2026-12-20 (C8). A S7 foi rejeitada em 2026-12-20 (C9), e a S6 aprovada no mesmo dia (C10). C11 e C12 (2026-12-21) fecham os pontos de edição de abastecimento deixados em aberto na tarefa 22. A S9 foi aprovada no mesmo dia (C13), e a S10 também (C14). C15 veio com o Detalhe do dia (tarefa 29), e o P5 foi resolvido no mesmo dia (C16). C17 veio com a revisão de interface (tarefa 35).

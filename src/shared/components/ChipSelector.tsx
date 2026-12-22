@@ -1,6 +1,8 @@
+import { StyleSheet } from 'react-native';
 import styled from 'styled-components/native';
 import { Chip, Icon } from 'react-native-paper';
 import { colors } from '../../configs/colors';
+import { MIN_TOUCH_SIZE } from './Buttons';
 
 export type ChipOption<T extends string> = {
   value: T;
@@ -35,7 +37,7 @@ export function ChipSelector<T extends string>({ options, value, onChange }: Chi
             selected={selected}
             onPress={() => onChange(option.value)}
             style={{ backgroundColor: selected ? colors.brand.accent : colors.base.primary }}
-            textStyle={{ color: foreground }}
+            textStyle={[styles.label, { color: foreground }]}
             selectedColor={foreground}
             accessibilityRole="radio"
             accessibilityState={{ selected }}
@@ -53,3 +55,11 @@ const Row = styled.View`
   flex-wrap: wrap;
   gap: 8px;
 `;
+
+// O chip do Paper tem 32 de altura, abaixo do mínimo de toque. A margem
+// vai no texto (e não no chip) porque é o conteúdo que dá a altura da área
+// que recebe o toque; o fundo do chip só acompanha (tarefa 35).
+const LABEL_LINE_HEIGHT = 24;
+const styles = StyleSheet.create({
+  label: { lineHeight: LABEL_LINE_HEIGHT, marginVertical: (MIN_TOUCH_SIZE - LABEL_LINE_HEIGHT) / 2 },
+});

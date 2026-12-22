@@ -1,9 +1,9 @@
 import { usePreventRemove } from '@react-navigation/native';
-import { StyleSheet } from 'react-native';
-import { Button, ProgressBar } from 'react-native-paper';
+import { ProgressBar } from 'react-native-paper';
 import { colors } from '../../configs/colors';
 import type { OnboardingProps } from '../../navigation/props';
 import { KeyboardAvoider } from '../../shared/components/KeyboardAvoider';
+import { PrimaryButton, SecondaryButton } from '../../shared/components/Buttons';
 import {
   FieldError,
   FixedCostFields,
@@ -73,36 +73,18 @@ function OnboardingScreen(_props: OnboardingProps) {
 
         <Footer>
           <FieldError message={onboarding.saveError ?? undefined} />
-          <Button
-            mode="contained"
-            contentStyle={styles.bigButton}
-            labelStyle={styles.bigLabel}
-            onPress={onboarding.next}
-            loading={onboarding.saving}
-            disabled={onboarding.saving}
-          >
+          <PrimaryButton onPress={onboarding.next} loading={onboarding.saving} disabled={onboarding.saving}>
             {onboarding.isLastStep ? 'Concluir' : 'Continuar'}
-          </Button>
+          </PrimaryButton>
           {onboarding.canSkip && (
-            <Button
-              mode="text"
-              contentStyle={styles.bigButton}
-              onPress={onboarding.skip}
-              disabled={onboarding.saving}
-            >
+            <SecondaryButton large onPress={onboarding.skip} disabled={onboarding.saving}>
               Pular
-            </Button>
+            </SecondaryButton>
           )}
         </Footer>
       </KeyboardAvoider>
     </Screen>
   );
 }
-
-// Opções e botões grandes: uso rápido, às vezes com o carro parado (docs/05).
-const styles = StyleSheet.create({
-  bigButton: { height: 56 },
-  bigLabel: { fontSize: 17 },
-});
 
 export default OnboardingScreen;

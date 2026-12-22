@@ -1,5 +1,4 @@
-import { StyleSheet } from 'react-native';
-import { Button, HelperText, TextInput } from 'react-native-paper';
+import { HelperText, TextInput } from 'react-native-paper';
 import type { ExpenseProps } from '../../navigation/props';
 import { ChipSelector } from '../../shared/components/ChipSelector';
 import { DayPicker } from '../../shared/components/DayPicker';
@@ -7,6 +6,7 @@ import { KeyboardAvoider } from '../../shared/components/KeyboardAvoider';
 import { MoneyField } from '../../shared/components/MoneyField';
 import { DeleteRecordButton } from '../records/DeleteRecordButton';
 import { RecordUnavailable } from '../records/RecordUnavailable';
+import { PrimaryButton } from '../../shared/components/Buttons';
 import { EXPENSE_CATEGORY_OPTIONS } from './expenseCategories';
 import { descriptionLength, MAX_DESCRIPTION_LENGTH } from './expenseRules';
 import { Body, Footer, Hint, Question, Screen, Section } from './styles';
@@ -95,16 +95,9 @@ function ExpenseScreen({ navigation, route }: ExpenseProps) {
         <Footer>
           {!!expense.saveError && <HelperText type="error">{expense.saveError}</HelperText>}
           {!!expense.removeError && <HelperText type="error">{expense.removeError}</HelperText>}
-          <Button
-            mode="contained"
-            contentStyle={styles.bigButton}
-            labelStyle={styles.bigLabel}
-            onPress={expense.save}
-            loading={expense.saving}
-            disabled={expense.saving || expense.removing}
-          >
+          <PrimaryButton onPress={expense.save} loading={expense.saving} disabled={expense.saving || expense.removing}>
             Salvar
-          </Button>
+          </PrimaryButton>
           {expense.editing && (
             <DeleteRecordButton
               title="Excluir esta despesa?"
@@ -119,11 +112,5 @@ function ExpenseScreen({ navigation, route }: ExpenseProps) {
     </Screen>
   );
 }
-
-// Botões grandes: uso rápido, com o carro parado (docs/05).
-const styles = StyleSheet.create({
-  bigButton: { height: 56 },
-  bigLabel: { fontSize: 17 },
-});
 
 export default ExpenseScreen;

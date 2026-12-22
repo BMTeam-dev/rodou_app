@@ -17,16 +17,16 @@ export type RecordErrorCode =
 
 const MESSAGES: Record<RecordErrorCode, string> = {
   NOT_FOUND: 'Registro não encontrado.',
-  SHIFT_ALREADY_OPEN: 'Já existe um turno em andamento. Encerre-o antes de iniciar outro.',
+  SHIFT_ALREADY_OPEN: 'Já tem um turno em andamento. Encerre esse turno antes de iniciar outro.',
   SHIFT_NOT_OPEN: 'Este turno já foi encerrado.',
-  SHIFT_STILL_OPEN: 'Este turno ainda está em andamento. Encerre-o antes de editar o fim.',
+  SHIFT_STILL_OPEN: 'Este turno ainda está em andamento. Encerre o turno antes de mudar o fim.',
   SHIFT_WRONG_TYPE: 'Esta ação não vale para este tipo de turno.',
   END_KM_BELOW_START: 'O km final não pode ser menor que o km inicial.',
   END_BEFORE_START: 'O fim do turno não pode ser antes do início.',
   INVALID_DURATION: 'A duração precisa ser maior que zero.',
   INVALID_PLATFORM: 'Plataforma desconhecida.',
   DUPLICATE_PLATFORM: 'A mesma plataforma foi informada mais de uma vez.',
-  NO_PLATFORMS: 'Selecione pelo menos uma plataforma.',
+  NO_PLATFORMS: 'Escolha pelo menos uma plataforma.',
   DESCRIPTION_TOO_LONG: 'A descrição pode ter no máximo 100 caracteres.',
 };
 

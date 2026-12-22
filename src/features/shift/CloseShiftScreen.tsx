@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
-import { Button, Dialog, HelperText, Portal, Text } from 'react-native-paper';
+import { Dialog, HelperText, Portal, Text } from 'react-native-paper';
 import type { CloseShiftProps } from '../../navigation/props';
 import { ChipSelector } from '../../shared/components/ChipSelector';
 import { EmptyState } from '../../shared/components/EmptyState';
@@ -11,6 +11,7 @@ import { TimeField } from '../../shared/components/TimeField';
 import { formatClock, formatDayLabel } from '../../shared/clockTime';
 import { toLocalIsoDate } from '../../shared/localDateTime';
 import { PLATFORM_LABELS } from '../onboarding/onboardingOptions';
+import { PrimaryButton, SecondaryButton } from '../../shared/components/Buttons';
 import { Body, Footer, Hint, Question, Screen, Section, Summary } from './styles';
 import { useCloseShift } from './useCloseShift';
 
@@ -42,9 +43,9 @@ function CloseShiftScreen({ navigation }: CloseShiftProps) {
           title={noShift ? 'Nenhum turno em andamento' : 'Não foi possível abrir'}
           description={noShift ? 'Inicie um turno pela tela Hoje.' : 'Volte e tente de novo.'}
         >
-          <Button mode="contained" style={styles.emptyButton} onPress={() => navigation.goBack()}>
+          <PrimaryButton style={styles.emptyButton} onPress={() => navigation.goBack()}>
             Voltar
-          </Button>
+          </PrimaryButton>
         </EmptyState>
       </Screen>
     );
@@ -115,16 +116,9 @@ function CloseShiftScreen({ navigation }: CloseShiftProps) {
 
         <Footer>
           {!!closing.saveError && <HelperText type="error">{closing.saveError}</HelperText>}
-          <Button
-            mode="contained"
-            contentStyle={styles.bigButton}
-            labelStyle={styles.bigLabel}
-            onPress={closing.save}
-            loading={closing.saving}
-            disabled={closing.saving}
-          >
+          <PrimaryButton onPress={closing.save} loading={closing.saving} disabled={closing.saving}>
             Salvar
-          </Button>
+          </PrimaryButton>
         </Footer>
       </KeyboardAvoider>
 
@@ -140,8 +134,8 @@ function CloseShiftScreen({ navigation }: CloseShiftProps) {
             </Text>
           </Dialog.Content>
           <Dialog.Actions>
-            <Button onPress={closing.closeNow}>Encerrar agora</Button>
-            <Button onPress={closing.adjustEnd}>Ajustar hora</Button>
+            <SecondaryButton onPress={closing.closeNow}>Encerrar agora</SecondaryButton>
+            <SecondaryButton onPress={closing.adjustEnd}>Ajustar hora</SecondaryButton>
           </Dialog.Actions>
         </Dialog>
       </Portal>
@@ -149,10 +143,7 @@ function CloseShiftScreen({ navigation }: CloseShiftProps) {
   );
 }
 
-// Botões grandes: uso rápido, às vezes com o carro parado (docs/05).
 const styles = StyleSheet.create({
-  bigButton: { height: 56 },
-  bigLabel: { fontSize: 17 },
   emptyButton: { marginTop: 24 },
 });
 

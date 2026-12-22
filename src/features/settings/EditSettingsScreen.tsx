@@ -1,5 +1,3 @@
-import { StyleSheet } from 'react-native';
-import { Button } from 'react-native-paper';
 import type { EditSettingsProps } from '../../navigation/props';
 import { EmptyState } from '../../shared/components/EmptyState';
 import { KeyboardAvoider } from '../../shared/components/KeyboardAvoider';
@@ -12,6 +10,7 @@ import {
   PriceFields,
   VehicleFields,
 } from '../onboarding/ConfigFields';
+import { PrimaryButton } from '../../shared/components/Buttons';
 import { EditBody, EditFooter, Group, GroupTitle, Notice, Screen } from './styles';
 import { useEditSettings } from './useEditSettings';
 
@@ -88,26 +87,13 @@ function EditSettingsScreen({ navigation, route }: EditSettingsProps) {
 
         <EditFooter>
           <FieldError message={settings.saveError ?? undefined} />
-          <Button
-            mode="contained"
-            contentStyle={styles.bigButton}
-            labelStyle={styles.bigLabel}
-            onPress={settings.save}
-            loading={settings.saving}
-            disabled={settings.saving}
-          >
+          <PrimaryButton onPress={settings.save} loading={settings.saving} disabled={settings.saving}>
             Salvar
-          </Button>
+          </PrimaryButton>
         </EditFooter>
       </KeyboardAvoider>
     </Screen>
   );
 }
-
-// Botão grande: uso rápido, às vezes com o carro parado (docs/05).
-const styles = StyleSheet.create({
-  bigButton: { height: 56 },
-  bigLabel: { fontSize: 17 },
-});
 
 export default EditSettingsScreen;

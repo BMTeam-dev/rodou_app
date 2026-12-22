@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { Button, IconButton, SegmentedButtons } from 'react-native-paper';
+import { IconButton, SegmentedButtons } from 'react-native-paper';
 import { colors } from '../../configs/colors';
 import type { HistoryProps } from '../../navigation/props';
 import { DayItem } from '../../shared/components/DayItem';
@@ -9,6 +9,7 @@ import { Indicator } from '../../shared/components/Indicator';
 import { ProfitCard } from '../../shared/components/ProfitCard';
 import { today } from '../../shared/calendar';
 import { AddRecordButton } from '../records/AddRecordButton';
+import { MIN_TOUCH_SIZE, PrimaryButton } from '../../shared/components/Buttons';
 import { dayRows, emptyPeriodMessage, periodIndicators, periodLabel, type PeriodKind } from './historyRules';
 import {
   Body,
@@ -39,13 +40,14 @@ function HistoryScreen({ navigation }: HistoryProps) {
           value={kind}
           onValueChange={value => history.changeKind(value as PeriodKind)}
           buttons={[
-            { value: 'week', label: 'Semana' },
-            { value: 'month', label: 'Mês' },
+            { value: 'week', label: 'Semana', labelStyle: styles.segmentLabel },
+            { value: 'month', label: 'Mês', labelStyle: styles.segmentLabel },
           ]}
         />
         <PeriodRow>
           <IconButton
             icon="chevron-left"
+            size={PERIOD_ARROW_SIZE}
             iconColor={colors.auxiliary.white}
             onPress={history.previous}
             accessibilityLabel={kind === 'week' ? 'Semana anterior' : 'Mês anterior'}
@@ -55,6 +57,7 @@ function HistoryScreen({ navigation }: HistoryProps) {
           </PeriodLabel>
           <IconButton
             icon="chevron-right"
+            size={PERIOD_ARROW_SIZE}
             iconColor={colors.auxiliary.white}
             onPress={history.next}
             disabled={!history.canGoForward}
@@ -65,9 +68,9 @@ function HistoryScreen({ navigation }: HistoryProps) {
 
       {state.status === 'failed' && (
         <EmptyState icon="alert-circle-outline" title="Não foi possível carregar" description="Tente de novo.">
-          <Button mode="contained" style={styles.retry} onPress={history.reload}>
+          <PrimaryButton style={styles.retry} onPress={history.reload}>
             Tentar de novo
-          </Button>
+          </PrimaryButton>
         </EmptyState>
       )}
 
@@ -117,8 +120,12 @@ function HistoryScreen({ navigation }: HistoryProps) {
   );
 }
 
+// Mínimo de toque (tarefa 35): o IconButton mede o ícone + 16, e o
+// SegmentedButtons, a linha do texto + 18.
+const PERIOD_ARROW_SIZE = MIN_TOUCH_SIZE - 16;
 const styles = StyleSheet.create({
   retry: { marginTop: 24 },
+  segmentLabel: { lineHeight: MIN_TOUCH_SIZE - 18 },
 });
 
 export default HistoryScreen;

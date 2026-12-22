@@ -1,5 +1,4 @@
-import { StyleSheet } from 'react-native';
-import { Button, HelperText } from 'react-native-paper';
+import { HelperText } from 'react-native-paper';
 import type { EditShiftProps } from '../../navigation/props';
 import { ChipSelector } from '../../shared/components/ChipSelector';
 import { DayPicker } from '../../shared/components/DayPicker';
@@ -12,6 +11,7 @@ import { dayChipLabel } from '../../shared/dayChoice';
 import { PLATFORM_LABELS } from '../onboarding/onboardingOptions';
 import { DeleteRecordButton } from '../records/DeleteRecordButton';
 import { RecordUnavailable } from '../records/RecordUnavailable';
+import { PrimaryButton } from '../../shared/components/Buttons';
 import { Body, Footer, Hint, Question, Row, RowItem, Screen, Section } from './styles';
 import { useEditShift } from './useEditShift';
 
@@ -143,16 +143,9 @@ function EditShiftScreen({ navigation, route }: EditShiftProps) {
         <Footer>
           {!!editing.saveError && <HelperText type="error">{editing.saveError}</HelperText>}
           {!!editing.removeError && <HelperText type="error">{editing.removeError}</HelperText>}
-          <Button
-            mode="contained"
-            contentStyle={styles.bigButton}
-            labelStyle={styles.bigLabel}
-            onPress={editing.save}
-            loading={editing.saving}
-            disabled={editing.saving || editing.removing}
-          >
+          <PrimaryButton onPress={editing.save} loading={editing.saving} disabled={editing.saving || editing.removing}>
             Salvar
-          </Button>
+          </PrimaryButton>
           <DeleteRecordButton
             title="Excluir este turno?"
             message={
@@ -169,11 +162,5 @@ function EditShiftScreen({ navigation, route }: EditShiftProps) {
     </Screen>
   );
 }
-
-// Botões grandes: uso rápido, às vezes com o carro parado (docs/05).
-const styles = StyleSheet.create({
-  bigButton: { height: 56 },
-  bigLabel: { fontSize: 17 },
-});
 
 export default EditShiftScreen;

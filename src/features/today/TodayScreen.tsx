@@ -1,11 +1,11 @@
 import { StyleSheet } from 'react-native';
-import { Button } from 'react-native-paper';
 import type { TodayProps } from '../../navigation/props';
 import { EmptyState } from '../../shared/components/EmptyState';
 import { Indicator } from '../../shared/components/Indicator';
 import { ProfitCard } from '../../shared/components/ProfitCard';
 import { formatDayLabel } from '../../shared/clockTime';
 import { AddRecordButton } from '../records/AddRecordButton';
+import { PrimaryButton, SecondaryButton } from '../../shared/components/Buttons';
 import {
   Body,
   CardLinks,
@@ -33,9 +33,9 @@ function TodayScreen({ navigation }: TodayProps) {
     return (
       <Screen>
         <EmptyState icon="alert-circle-outline" title="Não foi possível carregar" description="Tente de novo.">
-          <Button mode="contained" style={styles.emptyButton} onPress={reload}>
+          <PrimaryButton style={styles.emptyButton} onPress={reload}>
             Tentar de novo
-          </Button>
+          </PrimaryButton>
         </EmptyState>
       </Screen>
     );
@@ -53,15 +53,9 @@ function TodayScreen({ navigation }: TodayProps) {
           title="Nenhum turno hoje"
           description="Inicie um turno para ver quanto você lucrou no dia."
         >
-          <Button
-            mode="contained"
-            style={styles.emptyButton}
-            contentStyle={styles.bigButton}
-            labelStyle={styles.bigLabel}
-            onPress={startShift}
-          >
+          <PrimaryButton style={styles.emptyButton} onPress={startShift}>
             Iniciar turno
-          </Button>
+          </PrimaryButton>
         </EmptyState>
         <AddRecordButton />
       </Screen>
@@ -84,26 +78,20 @@ function TodayScreen({ navigation }: TodayProps) {
               <Hint variant="bodyMedium">Ele entra no lucro de {formatDayLabel(openShift.date)}.</Hint>
             )}
             <ShiftActions>
-              <Button
-                mode="contained"
-                style={styles.flexButton}
-                contentStyle={styles.bigButton}
-                labelStyle={styles.bigLabel}
-                onPress={() => navigation.navigate('CloseShift')}
-              >
+              <PrimaryButton style={styles.flexButton} onPress={() => navigation.navigate('CloseShift')}>
                 Encerrar turno
-              </Button>
+              </PrimaryButton>
               {/* Atalho para o erro mais comum, o km inicial digitado errado
                   (RG5); a edição completa fica no Detalhe do dia. */}
-              <Button mode="text" onPress={() => navigation.navigate('EditShift', { shiftId: openShift.id })}>
+              <SecondaryButton onPress={() => navigation.navigate('EditShift', { shiftId: openShift.id })}>
                 Corrigir
-              </Button>
+              </SecondaryButton>
             </ShiftActions>
           </ShiftCard>
         ) : (
-          <Button mode="contained" contentStyle={styles.bigButton} labelStyle={styles.bigLabel} onPress={startShift}>
+          <PrimaryButton onPress={startShift}>
             Iniciar turno
-          </Button>
+          </PrimaryButton>
         )}
 
         {view.kind === 'day' && (
@@ -116,21 +104,19 @@ function TodayScreen({ navigation }: TodayProps) {
               )}
               <CardLinks>
                 {/* Os registros de hoje só se editam pelo Detalhe do dia (T10). */}
-                <Button
-                  mode="text"
+                <SecondaryButton
                   icon="format-list-bulleted"
                   onPress={() => navigation.navigate('DayDetail', { date: todayDate })}
                 >
                   Ver registros do dia
-                </Button>
+                </SecondaryButton>
                 {/* F5: link "Como calculamos" (T12). */}
-                <Button
-                  mode="text"
+                <SecondaryButton
                   icon="calculator-variant-outline"
                   onPress={() => navigation.navigate('HowWeCalculate')}
                 >
                   Como calculamos
-                </Button>
+                </SecondaryButton>
               </CardLinks>
             </ProfitCard>
             <IndicatorGrid>
@@ -148,10 +134,7 @@ function TodayScreen({ navigation }: TodayProps) {
   );
 }
 
-// Botões grandes: uso rápido, às vezes com o carro parado (docs/05).
 const styles = StyleSheet.create({
-  bigButton: { height: 56 },
-  bigLabel: { fontSize: 17 },
   emptyButton: { marginTop: 24 },
   flexButton: { flex: 1 },
 });
