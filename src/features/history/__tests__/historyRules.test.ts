@@ -78,7 +78,7 @@ describe('periodIndicators', () => {
       { label: 'Horas', value: '9 h 40 min' },
       { label: 'Km rodados', value: '200 km' },
       // R$ 280,00 em 580 min: pelo total, não pela média dos dias.
-      { label: 'Ganho médio por hora', value: 'R$ 28,97' },
+      { label: 'Ganho médio por hora', value: 'R$ 28,97', tone: 'profit' },
     ]);
   });
 
@@ -99,6 +99,18 @@ describe('dayRows', () => {
     expect(dayRows(days, [])).toEqual([
       { date: '2026-12-16', label: 'Qua, 16/12', netProfitCents: -2000, detail: 'Sem turno' },
       { date: '2026-12-14', label: 'Seg, 14/12', netProfitCents: 24000, detail: '8 h' },
+    ]);
+  });
+
+  it('dia com o turno ainda aberto não aparece no prejuízo (C22)', () => {
+    const open = { date: '2026-12-15', durationMinutes: null, kmDriven: null, fuelCostCents: null, earnings: [] };
+    const { days, totals } = summarizePeriod({ from: '2026-12-14', to: '2026-12-20' }, [open], [], {
+      fixedMonthlyCostCents: 260000,
+      plannedDaysPerMonth: 26,
+    });
+    expect(totals.netProfitCents).toBe(0);
+    expect(dayRows(days, [])).toEqual([
+      { date: '2026-12-15', label: 'Ter, 15/12', netProfitCents: 0, detail: 'Em andamento' },
     ]);
   });
 

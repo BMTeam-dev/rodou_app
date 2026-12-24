@@ -94,12 +94,12 @@ export function calcSections(config: PersonalFigures | null): CalcSection[] {
       ],
     },
     {
-      // C7 e C13.
+      // C7 e C22.
       key: 'fixedCost',
       title: 'Custo fixo do dia',
       paragraphs: [
         'Aluguel do carro, parcela e seguro são divididos pelos dias que você trabalha no mês.',
-        'Ele só é descontado nos dias em que você trabalhou, já a partir do momento em que inicia o turno. Num dia de folga, não sai nada.',
+        'Ele só é descontado nos dias em que você trabalhou, quando você encerra o primeiro turno do dia. Num dia de folga, não sai nada.',
         // C14.
         'Se você mudar o custo fixo em Ajustes, o valor novo vale também para os dias que já passaram, e o histórico é recalculado.',
       ],

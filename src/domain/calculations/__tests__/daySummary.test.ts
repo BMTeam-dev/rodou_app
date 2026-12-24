@@ -2,6 +2,7 @@ import {
   costPerKmCents,
   dailyFixedCostCents,
   DEFAULT_PLANNED_DAYS_PER_MONTH,
+  isProfitPending,
   profitPerHourCents,
   summarizeDay,
   type ShiftFigures,
@@ -71,10 +72,12 @@ describe('summarizeDay (F5)', () => {
     });
     expect(summary).toEqual({
       hasShift: true,
+      finishedShifts: 1,
       revenueCents: 30000,
       fuelCostCents: 12000,
       expensesCents: 2500,
       fixedCostCents: 10000,
+      pendingFixedCostCents: 0,
       totalCostsCents: 24500,
       netProfitCents: 5500,
       minutes: 600,
@@ -99,18 +102,29 @@ describe('summarizeDay (F5)', () => {
     expect(summary.netProfitCents).toBe(-12000);
   });
 
-  it('turno em andamento conta como dia trabalhado, sem km, horas nem ganhos', () => {
+  it('turno em andamento não desconta o custo fixo até encerrar (C22)', () => {
     const open = shift({ durationMinutes: null, kmDriven: null, fuelCostCents: null, earnings: [] });
     const summary = summarizeDay([open], [], {
       fixedMonthlyCostCents: 260000,
       plannedDaysPerMonth: 26,
     });
     expect(summary.hasShift).toBe(true);
-    expect(summary.fixedCostCents).toBe(10000);
-    expect(summary.netProfitCents).toBe(-10000);
+    expect(isProfitPending(summary)).toBe(true);
+    expect(summary.fixedCostCents).toBe(0);
+    expect(summary.pendingFixedCostCents).toBe(10000);
+    expect(summary.netProfitCents).toBe(0);
     expect(summary.minutes).toBe(0);
     expect(summary.profitPerHourCents).toBeNull();
     expect(summary.costPerKmCents).toBeNull();
+  });
+
+  it('com um turno já encerrado, outro em andamento não muda o lucro (C22)', () => {
+    const settings = { fixedMonthlyCostCents: 260000, plannedDaysPerMonth: 26 };
+    const open = shift({ durationMinutes: null, kmDriven: null, fuelCostCents: null, earnings: [] });
+    const summary = summarizeDay([shift({}), open], [], settings);
+    expect(isProfitPending(summary)).toBe(false);
+    expect(summary.pendingFixedCostCents).toBe(0);
+    expect(summary.netProfitCents).toBe(summarizeDay([shift({})], [], settings).netProfitCents);
   });
 
   it('turno de registro rápido sem km não tem custo por km', () => {

@@ -11,7 +11,7 @@
 ## Fluxo 2: Dia de trabalho típico (turno ao vivo)
 
 1. Em **Hoje**, o usuário toca em **Iniciar turno**.
-2. Confirma ou ajusta o km inicial (pré-preenchido) e toca em **Começar**.
+2. Confirma ou ajusta o km inicial e o preço do combustível no dia (os dois pré-preenchidos) e toca em **Começar**.
 3. A tela Hoje passa a mostrar "Turno em andamento desde HH:MM" e o botão **Encerrar turno**.
 4. No fim, toca em **Encerrar turno**, informa o km final e o faturamento por plataforma e toca em **Salvar**.
 5. A tela Hoje é atualizada com o lucro do dia.

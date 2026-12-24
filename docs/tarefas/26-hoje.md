@@ -15,9 +15,9 @@ aprovada como **C13** (turno em andamento já desconta o custo fixo).
 | Decisão | Motivo |
 |---|---|
 | De cima para baixo: o turno (faixa "Turno em andamento desde…" com "Encerrar turno", ou o botão "Iniciar turno"), o `ProfitCard` e a grade com os 5 indicadores | O botão de turno é a ação mais frequente da tela (fluxo 2), e o lucro fica logo abaixo, sem rolar |
-| Indicadores em duas colunas, na ordem de F5: faturamento, custos, ganho por hora, km rodados e custo por km | `docs/03` (F5). Horas não entram: F5 não pede, e o ganho por hora já depende delas |
+| Indicadores em duas colunas, na ordem de F5: faturamento, custos, ganho por hora, km rodados e custo por km | `docs/03` (F5). **Mudou em 24/12/2026 (C20): a duração do turno também aparece, são 6 indicadores.** Antes: horas não entram: F5 não pede, e o ganho por hora já depende delas |
 | Estado vazio só sem turno **e** sem despesa. Um dia só com despesa mostra o card (−R$ 20) com "—" no ganho por hora e no custo por km | Caso "Sem turno" de `docs/09`. O estado vazio esconderia um prejuízo que já existe. Decidido em 21/12/2026 |
-| Turno em andamento: o lucro já mostra −custo fixo (C13), com o aviso "Os ganhos e o combustível entram quando você encerrar o turno." | Sem o aviso, um lucro negativo logo depois de "Iniciar turno" parece erro |
+| **Mudou em 24/12/2026 (C22): sem lucro até encerrar, só a mensagem com o custo fixo.** Antes, turno em andamento: o lucro já mostra −custo fixo (C13), com o aviso "Os ganhos e o combustível entram quando você encerrar o turno." | Sem o aviso, um lucro negativo logo depois de "Iniciar turno" parece erro |
 | Um turno em andamento que começou em outro dia (passou da meia-noite) continua na faixa, com o dia ("desde Dom, 20/12 às 22:00") e "Ele entra no lucro de Dom, 20/12." | RG3: o turno é do dia em que começou, então não entra no lucro de hoje. Mesmo assim, ele precisa continuar fácil de encerrar |
 | Botão "Corrigir" na faixa do turno, que abre o `EditShift` (tarefa 24) | Atalho para o erro mais comum, o km inicial digitado errado, antes de existir o Detalhe do dia (tarefa 29). Decidido em 21/12/2026 |
 | O link "Como calculamos" fica para a tarefa 27 | Assim a 26 não mostra um link que leva a lugar nenhum. Decidido em 21/12/2026 |

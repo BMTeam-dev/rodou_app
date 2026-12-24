@@ -27,6 +27,10 @@ export const Hint = styled(Text)`
   color: ${colors.auxiliary.neutral};
 `;
 
+export const PendingProfit = styled(Text)`
+  color: ${colors.auxiliary.white};
+`;
+
 export const ShiftActions = styled.View`
   flex-direction: row;
   align-items: center;

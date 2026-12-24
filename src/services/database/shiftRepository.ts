@@ -12,7 +12,12 @@ import { assertEarnings } from './validation';
 type FuelCost = { fuelCostCents: Cents };
 type FuelSnapshot = { fuelPriceSnapshotCents: Cents; consumptionSnapshotTenths: number };
 
-export type StartShiftInput = { startedAt: Date; startKm: number };
+export type StartShiftInput = {
+  startedAt: Date;
+  startKm: number;
+  // Preço do dia (C23): vira o preço da configuração. Sem ele, nada muda.
+  fuelPriceCents?: Cents;
+};
 
 export type CloseShiftInput = FuelSnapshot &
   FuelCost & {
@@ -31,7 +36,7 @@ export type QuickShiftInput = FuelSnapshot &
 
 // Edição (RG5). O snapshot de preço e consumo não muda: ao editar o km, o
 // custo é recalculado com o snapshot do próprio turno (F2.3).
-export type UpdateOpenShiftInput = StartShiftInput;
+export type UpdateOpenShiftInput = Pick<StartShiftInput, 'startedAt' | 'startKm'>;
 export type UpdateClosedLiveShiftInput = FuelCost & {
   startedAt: Date;
   endedAt: Date;
@@ -172,7 +177,9 @@ export function createShiftRepository(db: DatabaseConnection, now: () => Date = 
       return withEarnings(db, rows);
     },
 
-    async start({ startedAt, startKm }: StartShiftInput): Promise<Shift> {
+    // Turno e preço do dia são gravados juntos, para não sobrar um sem o
+    // outro se algo falhar no meio.
+    async start({ startedAt, startKm, fuelPriceCents }: StartShiftInput): Promise<Shift> {
       const createdAt = timestamp();
       try {
         return await db.transaction(async tx => {
@@ -187,6 +194,15 @@ export function createShiftRepository(db: DatabaseConnection, now: () => Date = 
             // meia-noite (RG3).
             [toLocalIsoDate(startedAt), toLocalIsoDateTime(startedAt), startKm, createdAt, createdAt],
           );
+          if (fuelPriceCents !== undefined) {
+            const updated = await tx.execute(
+              'UPDATE configuracao SET preco_combustivel_centavos = ?, atualizado_em = ? WHERE id = 1 RETURNING id',
+              [fuelPriceCents, createdAt],
+            );
+            if (updated.length === 0) {
+              throw new RecordError('NOT_FOUND');
+            }
+          }
           return getById(row.id as string, tx);
         });
       } catch (error) {

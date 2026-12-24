@@ -2,17 +2,12 @@ import type { ReactNode } from 'react';
 import styled from 'styled-components/native';
 import { Text } from 'react-native-paper';
 import { colors } from '../../configs/colors';
-import { formatCents, moneyTone, type Cents, type MoneyTone } from '../money';
-
-const TONE_COLOR: Record<MoneyTone, string> = {
-  profit: colors.money.profit,
-  loss: colors.money.loss,
-  neutral: colors.auxiliary.white,
-};
+import { formatCents, moneyTone, type Cents } from '../money';
+import { MONEY_TONE_COLOR } from './moneyToneColor';
 
 type ProfitCardProps = {
   label: string; // ex: "Lucro de hoje"
-  cents: Cents;
+  cents: Cents | null; // null = ainda sem lucro para mostrar (C22); explique em children
   children?: ReactNode; // ex: o link "Como calculamos" (F5)
 };
 
@@ -23,9 +18,16 @@ export function ProfitCard({ label, cents, children }: ProfitCardProps) {
   return (
     <Card>
       <Label variant="labelLarge">{label}</Label>
-      <Value variant="displayMedium" style={{ color: TONE_COLOR[moneyTone(cents)] }} adjustsFontSizeToFit numberOfLines={1}>
-        {formatCents(cents)}
-      </Value>
+      {cents !== null && (
+        <Value
+          variant="displayMedium"
+          style={{ color: MONEY_TONE_COLOR[moneyTone(cents)] }}
+          adjustsFontSizeToFit
+          numberOfLines={1}
+        >
+          {formatCents(cents)}
+        </Value>
+      )}
       {children}
     </Card>
   );

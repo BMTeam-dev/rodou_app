@@ -92,7 +92,7 @@ function HistoryScreen({ navigation }: HistoryProps) {
           <IndicatorGrid>
             {periodIndicators(state.summary.totals).map(item => (
               <IndicatorCell key={item.label}>
-                <Indicator label={item.label} value={item.value} />
+                <Indicator label={item.label} value={item.value} tone={item.tone} />
               </IndicatorCell>
             ))}
           </IndicatorGrid>

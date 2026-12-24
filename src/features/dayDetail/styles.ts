@@ -73,6 +73,10 @@ export const RowValue = styled(Text)`
   font-weight: 700;
 `;
 
+export const PendingProfit = styled(Text)`
+  color: ${colors.auxiliary.white};
+`;
+
 export const Hint = styled(Text)`
   color: ${colors.auxiliary.neutral};
 `;

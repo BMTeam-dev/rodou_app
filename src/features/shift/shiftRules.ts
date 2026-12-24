@@ -1,5 +1,5 @@
 import { shiftFuelCostCents } from '../../domain/calculations/fuelCost';
-import type { AppConfig, Platform, PlatformEarning } from '../../services/database/models';
+import type { AppConfig, FuelType, Platform, PlatformEarning } from '../../services/database/models';
 import type {
   CloseShiftInput,
   QuickShiftInput,
@@ -15,6 +15,23 @@ import type { Cents } from '../../shared/money';
 // inteiro ou null).
 export function validateStartKm(km: number | null): string | null {
   return km === null ? 'Informe o km do painel.' : null;
+}
+
+// Preço do combustível no dia (C23), pedido ao iniciar o turno.
+export function validateFuelPrice(cents: Cents | null): string | null {
+  return cents ? null : 'Informe o preço do combustível.';
+}
+
+// Flex fica genérico: a pessoa pode estar com gasolina ou etanol no tanque.
+const FUEL_PRICE_QUESTION: Record<FuelType, string> = {
+  gasolina: 'Quanto está a gasolina hoje?',
+  etanol: 'Quanto está o etanol hoje?',
+  flex: 'Quanto está o combustível hoje?',
+  gnv: 'Quanto está o GNV hoje?',
+};
+
+export function fuelPriceQuestion(fuelType: FuelType): string {
+  return FUEL_PRICE_QUESTION[fuelType];
 }
 
 // F2.1: km_final ≥ km_inicial, bloqueando com mensagem.

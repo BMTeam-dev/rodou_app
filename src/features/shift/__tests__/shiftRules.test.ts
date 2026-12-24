@@ -1,12 +1,14 @@
 import {
   buildCloseInput,
   buildQuickInput,
+  fuelPriceQuestion,
   quickDurationMinutes,
   validateQuickShift,
   isLongShift,
   toEarnings,
   validateEndKm,
   validateEndTime,
+  validateFuelPrice,
   validateStartKm,
 } from '../shiftRules';
 
@@ -18,6 +20,19 @@ describe('validateStartKm', () => {
   it('aceita qualquer km do painel, inclusive zero (carro novo)', () => {
     expect(validateStartKm(0)).toBeNull();
     expect(validateStartKm(123456)).toBeNull();
+  });
+});
+
+describe('preço do combustível ao iniciar (C23)', () => {
+  it('exige um preço maior que zero', () => {
+    expect(validateFuelPrice(null)).toBe('Informe o preço do combustível.');
+    expect(validateFuelPrice(0)).toBe('Informe o preço do combustível.');
+    expect(validateFuelPrice(629)).toBeNull();
+  });
+
+  it('pergunta pelo combustível do veículo', () => {
+    expect(fuelPriceQuestion('gasolina')).toBe('Quanto está a gasolina hoje?');
+    expect(fuelPriceQuestion('flex')).toBe('Quanto está o combustível hoje?');
   });
 });
 

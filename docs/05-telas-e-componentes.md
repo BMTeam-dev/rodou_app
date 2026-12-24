@@ -17,7 +17,7 @@ Botão flutuante "+" (em Hoje e Histórico): Turno já encerrado | Abastecimento
 | T1 | Boas-vindas | Promessa, botões "Começar" e "Restaurar backup" | F1, F8 |
 | T2 | Onboarding | Passos curtos, um tema por passo, barra de progresso | F1 |
 | T3 | Hoje | Card de lucro (com os links "Ver registros do dia", que abre T10 com o dia de hoje, e "Como calculamos"), indicadores, estado do turno, botão iniciar/encerrar | F5, F2 |
-| T4 | Iniciar turno | Campo de km inicial | F2.1 |
+| T4 | Iniciar turno | Campo de km inicial e preço do combustível no dia | F2.1 |
 | T5 | Encerrar turno | Campo de km final + um campo de valor por plataforma | F2.1 |
 | T6 | Turno já encerrado | Data, duração, km e valores por plataforma | F2.2 |
 | T7 | Abastecimento | Valor, quantidade, km (opcional), data | F3 |
@@ -30,7 +30,7 @@ Botão flutuante "+" (em Hoje e Histórico): Turno já encerrado | Abastecimento
 ## Componentes reutilizáveis
 
 - **CardLucro:** valor grande; verde se positivo, vermelho se negativo.
-- **Indicador:** rótulo + valor (ganho/hora, km, custo/km, faturamento, custos).
+- **Indicador:** rótulo + valor (ganho/hora, duração, km, custo/km, faturamento, custos). Ganho/hora em verde ou vermelho, como o lucro (C21).
 - **CampoDinheiro:** teclado numérico, máscara `R$ 0,00`, retorna centavos.
 - **CampoNumero:** teclado numérico para km, litros e consumo.
 - **SeletorCategoria:** chips com ícone por categoria de despesa.

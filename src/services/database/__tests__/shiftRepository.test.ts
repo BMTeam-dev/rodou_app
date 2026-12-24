@@ -65,6 +65,41 @@ describe('turno ao vivo', () => {
     expect(shift.date).toBe('2026-12-20');
   });
 
+  describe('preço do dia ao iniciar (C23)', () => {
+    const startWithPrice = (fuelPriceCents: number) =>
+      repos.shifts.start({ startedAt: new Date('2026-12-20T11:00:00Z'), startKm: 1000, fuelPriceCents });
+    const saveConfig = () =>
+      repos.config.save({
+        vehicleType: 'carro',
+        fuelType: 'gasolina',
+        averageConsumptionTenths: 105,
+        fuelPriceCents: 629,
+        platforms: ['uber'],
+        fixedMonthlyCostCents: 0,
+        plannedDaysPerMonth: 22,
+        monthlyGoalCents: null,
+        onboardingCompleted: true,
+      });
+
+    it('atualiza só o preço da configuração', async () => {
+      const before = await saveConfig();
+      await startWithPrice(645);
+      expect(await repos.config.get()).toEqual({ ...before, fuelPriceCents: 645 });
+    });
+
+    it('não muda o preço se o turno não pôde começar', async () => {
+      await saveConfig();
+      await startShift();
+      await expect(startWithPrice(645)).rejects.toMatchObject({ code: 'SHIFT_ALREADY_OPEN' });
+      expect((await repos.config.get())?.fuelPriceCents).toBe(629);
+    });
+
+    it('não cria o turno se não há configuração para atualizar', async () => {
+      await expect(startWithPrice(645)).rejects.toMatchObject({ code: 'NOT_FOUND' });
+      expect(await repos.shifts.getOpen()).toBeNull();
+    });
+  });
+
   it('recusa um segundo turno em andamento', async () => {
     await startShift();
     await expect(startShift()).rejects.toMatchObject({ code: 'SHIFT_ALREADY_OPEN' });
