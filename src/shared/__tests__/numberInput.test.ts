@@ -1,4 +1,4 @@
-import { centsFromDigits, formatScaled, MAX_MONEY_DIGITS, parseScaled } from '../numberInput';
+import { centsFromDigits, centsFromEdit, formatScaled, MAX_MONEY_DIGITS, parseScaled } from '../numberInput';
 
 describe('centsFromDigits (máscara de calculadora)', () => {
   it.each([
@@ -67,5 +67,17 @@ describe('formatScaled', () => {
     for (const value of [1, 9, 10, 99, 105, 3180, 123456]) {
       expect(parseScaled(formatScaled(value, 2), 2)).toBe(value);
     }
+  });
+});
+
+describe('centsFromEdit', () => {
+  it('apagar até zerar deixa o campo vazio', () => {
+    expect(centsFromEdit('R$ 0,0', 'R$ 0,05')).toBeNull();
+    expect(centsFromEdit('R$ 0,0', 'R$ 0,00')).toBeNull();
+  });
+
+  it('digitar zero vale zero, e apagar um dígito do meio do valor continua valendo', () => {
+    expect(centsFromEdit('0', '')).toBe(0);
+    expect(centsFromEdit('R$ 12,3', 'R$ 12,34')).toBe(123);
   });
 });

@@ -3,6 +3,7 @@ import {
   canGoForward,
   currentPeriod,
   dayRows,
+  followToday,
   offsetPeriod,
   periodIndicators,
   periodLabel,
@@ -78,7 +79,7 @@ describe('periodIndicators', () => {
       { label: 'Horas', value: '9 h 40 min' },
       { label: 'Km rodados', value: '200 km' },
       // R$ 280,00 em 580 min: pelo total, não pela média dos dias.
-      { label: 'Ganho médio por hora', value: 'R$ 28,97' },
+      { label: 'Ganho médio por hora', value: 'R$ 28,97', tone: 'profit' },
     ]);
   });
 
@@ -102,6 +103,18 @@ describe('dayRows', () => {
     ]);
   });
 
+  it('dia com o turno ainda aberto não aparece no prejuízo (C22)', () => {
+    const open = { date: '2026-12-15', durationMinutes: null, kmDriven: null, fuelCostCents: null, earnings: [] };
+    const { days, totals } = summarizePeriod({ from: '2026-12-14', to: '2026-12-20' }, [open], [], {
+      fixedMonthlyCostCents: 260000,
+      plannedDaysPerMonth: 26,
+    });
+    expect(totals.netProfitCents).toBe(0);
+    expect(dayRows(days, [])).toEqual([
+      { date: '2026-12-15', label: 'Ter, 15/12', netProfitCents: 0, detail: 'Em andamento' },
+    ]);
+  });
+
   it('dia só com abastecimento entra com lucro zero; com turno, vale o turno (C11)', () => {
     const { days } = summarizePeriod(
       { from: '2026-12-14', to: '2026-12-20' },
@@ -113,5 +126,21 @@ describe('dayRows', () => {
       { date: '2026-12-17', label: 'Qui, 17/12', netProfitCents: 0, detail: 'Só abastecimento' },
       { date: '2026-12-14', label: 'Seg, 14/12', netProfitCents: 24000, detail: '8 h' },
     ]);
+  });
+});
+
+describe('followToday', () => {
+  const lastWeek = { from: '2026-12-14', to: '2026-12-20' };
+
+  it('na virada, quem estava na semana ou no mês atual passa para o novo', () => {
+    expect(followToday('week', lastWeek, '2026-12-20', '2026-12-21')).toEqual({ from: '2026-12-21', to: '2026-12-27' });
+    const december = currentPeriod('month', '2026-12-31');
+    expect(followToday('month', december, '2026-12-31', '2027-01-01').from).toBe('2027-01-01');
+  });
+
+  it('sem virada, ou num período antigo, devolve o mesmo objeto', () => {
+    expect(followToday('week', lastWeek, '2026-12-19', '2026-12-20')).toBe(lastWeek);
+    const older = { from: '2026-12-07', to: '2026-12-13' };
+    expect(followToday('week', older, '2026-12-20', '2026-12-21')).toBe(older);
   });
 });

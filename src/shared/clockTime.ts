@@ -1,5 +1,5 @@
 import { isoWeekday } from './calendar';
-import type { LocalDate } from './localDateTime';
+import type { LocalDate, LocalDateTime } from './localDateTime';
 
 // Hora do dia digitada e mostrada como "HH:MM" (24 h), sem seletor nativo.
 
@@ -25,6 +25,12 @@ export function parseClockTime(text: string): number | null {
 
 export function formatClock(date: Date): string {
   return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+// "HH:MM" como foi gravado, no fuso em que o registro foi feito: em viagem,
+// converter para o fuso do aparelho mostraria outra hora (e outro dia, RG3).
+export function clockOf(dateTime: LocalDateTime): string {
+  return dateTime.slice(11, 16);
 }
 
 // "HH:MM" de minutos desde a meia-noite: preenche o TimeField na edição.

@@ -6,13 +6,12 @@ import { RecordError } from '../../services/database/errors';
 import type { ExpenseCategory } from '../../services/database/models';
 import { today } from '../../shared/calendar';
 import type { LocalDate } from '../../shared/localDateTime';
+import { SAVE_ERROR_MESSAGE } from '../../shared/messages';
 import type { Cents } from '../../shared/money';
 import { useRecordRemoval } from '../records/useRecordRemoval';
 import { buildExpense, expenseFormFrom, validateExpense, type ExpenseErrors } from './expenseRules';
 
 type LoadState = { status: 'loading' } | { status: 'ready' } | { status: 'notFound' } | { status: 'failed' };
-
-const GENERIC_ERROR = 'Não foi possível salvar. Tente de novo.';
 
 // Sem `expenseId`: despesa nova. Com ele: edição e exclusão (RG5).
 export function useExpense(expenseId: string | undefined, onDone: () => void) {
@@ -106,7 +105,7 @@ export function useExpense(expenseId: string | undefined, onDone: () => void) {
         return;
       }
       crashReportingService.recordError(saveFailure, 'expense_save');
-      setSaveError(GENERIC_ERROR);
+      setSaveError(SAVE_ERROR_MESSAGE);
     }
   };
 

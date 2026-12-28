@@ -199,3 +199,41 @@ describe('liveShiftFormFrom', () => {
     expect(form.endMinutes).toBeNull();
   });
 });
+
+describe('edição preserva o horário gravado', () => {
+  const later = new Date(2026, 11, 21, 18, 0);
+  const build = (saved: { startedAt: string; endedAt: string }, change: Partial<LiveShiftForm> = {}) => {
+    const shift = { ...snapshot, ...saved };
+    const form = { ...liveShiftFormFrom({ ...saved, startKm: 1, endKm: 2 }), ...change };
+    return {
+      errors: validateLiveShift(form, false, later, shift),
+      input: buildClosedLiveUpdate({ shift, form, platforms: [], amounts: {} }),
+    };
+  };
+
+  it('sem mexer na hora, os segundos continuam', () => {
+    const saved = { startedAt: '2026-12-20T10:00:50-03:00', endedAt: '2026-12-20T18:00:10-03:00' };
+    expect(build(saved).input).toMatchObject(saved);
+  });
+
+  it('turno de menos de um minuto continua editável', () => {
+    const saved = { startedAt: '2026-12-20T10:00:10-03:00', endedAt: '2026-12-20T10:00:10-03:00' };
+    expect(build(saved).errors).toEqual({});
+    // Mas um fim novo ainda precisa ser depois do início.
+    expect(build(saved, { endMinutes: 9 * 60 }).errors.endTime).toBeDefined();
+  });
+
+  // O aparelho dos testes está em -03:00; o turno foi feito em -02:00.
+  it('turno de outro fuso fica no dia e na hora de lá (RG3)', () => {
+    const saved = { startedAt: '2026-12-20T00:30:00-02:00', endedAt: '2026-12-20T06:00:00-02:00' };
+    expect(liveShiftFormFrom({ ...saved, startKm: 1, endKm: 2 })).toMatchObject({
+      startDay: '2026-12-20',
+      startMinutes: 30,
+    });
+    expect(build(saved).input).toMatchObject(saved);
+    expect(build(saved, { endMinutes: 6 * 60 + 30 }).input).toMatchObject({
+      startedAt: saved.startedAt,
+      endedAt: '2026-12-20T06:30:00-02:00',
+    });
+  });
+});

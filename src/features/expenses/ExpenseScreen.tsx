@@ -1,5 +1,6 @@
 import { HelperText, TextInput } from 'react-native-paper';
 import type { ExpenseProps } from '../../navigation/props';
+import { MAX_DESCRIPTION_LENGTH } from '../../services/database/models';
 import { ChipSelector } from '../../shared/components/ChipSelector';
 import { DayPicker } from '../../shared/components/DayPicker';
 import { KeyboardAvoider } from '../../shared/components/KeyboardAvoider';
@@ -8,7 +9,7 @@ import { DeleteRecordButton } from '../records/DeleteRecordButton';
 import { RecordUnavailable } from '../records/RecordUnavailable';
 import { PrimaryButton } from '../../shared/components/Buttons';
 import { EXPENSE_CATEGORY_OPTIONS } from './expenseCategories';
-import { descriptionLength, MAX_DESCRIPTION_LENGTH } from './expenseRules';
+import { descriptionLength } from './expenseRules';
 import { Body, Footer, Hint, Question, Screen, Section } from './styles';
 import { useExpense } from './useExpense';
 

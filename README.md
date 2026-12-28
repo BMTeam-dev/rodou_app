@@ -35,6 +35,7 @@ Cada decisão relevante é marcada com um destes status:
 | [09-criterios-de-aceitacao-e-sucesso.md](docs/09-criterios-de-aceitacao-e-sucesso.md) | Critérios de aceitação, métricas e lançamento |
 | [10-decisoes.md](docs/10-decisoes.md) | Registro de decisões confirmadas, sugestões e pendências |
 | [11-eventos-analytics.md](docs/11-eventos-analytics.md) | Eventos de analytics: valores, fluxos e o que sai do aparelho |
+| [12-checklist-ios.md](docs/12-checklist-ios.md) | Fora do MVP: o que falta para o app rodar no iOS |
 
 ## Ordem de leitura recomendada
 

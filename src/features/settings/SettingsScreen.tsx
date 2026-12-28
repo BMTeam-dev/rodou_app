@@ -39,24 +39,21 @@ function SettingsScreen({ navigation }: SettingsProps) {
   const backup = useBackup(reload);
   const privacy = usePrivacy();
 
-  if (state.status === 'failed') {
-    return (
-      <Screen>
-        <EmptyState icon="alert-circle-outline" title="Não foi possível carregar" description="Tente de novo.">
-          <PrimaryButton style={styles.retry} onPress={reload}>
-            Tentar de novo
-          </PrimaryButton>
-        </EmptyState>
-      </Screen>
-    );
-  }
-
   return (
     <Screen>
       <Body>
-        {state.status === 'ready' && (
+        {/* Só a configuração some: sem ela, "Importar backup" (logo abaixo) é
+            o jeito de recuperar o app. */}
+        {state.status === 'failed' && (
+          <EmptyState icon="alert-circle-outline" title="Não foi possível carregar" description="Tente de novo.">
+            <PrimaryButton style={styles.retry} onPress={reload}>
+              Tentar de novo
+            </PrimaryButton>
+          </EmptyState>
+        )}
+        {state.status !== 'loading' && (
           <SectionList>
-            {SETTINGS_SECTIONS.map(section => {
+            {state.status === 'ready' && SETTINGS_SECTIONS.map(section => {
               const summary = sectionSummary(section, state.config);
               return (
                 <Row
@@ -176,8 +173,8 @@ function SettingsScreen({ navigation }: SettingsProps) {
           </SecondaryButton>
         )}
       </Body>
-      <Snackbar visible={comingSoon.thanksVisible} onDismiss={comingSoon.hideThanks} duration={4000}>
-        Valeu! Isso nos ajuda a decidir o que vem primeiro.
+      <Snackbar visible={comingSoon.message !== null} onDismiss={comingSoon.hideMessage} duration={5000}>
+        {comingSoon.message ?? ''}
       </Snackbar>
       <Snackbar visible={backup.message !== null} onDismiss={backup.hideMessage} duration={5000}>
         {backup.message ?? ''}

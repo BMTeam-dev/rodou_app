@@ -16,6 +16,18 @@ export function centsFromDigits(text: string): Cents | null {
   return digits === '' ? null : Number(digits);
 }
 
+// Edição do campo: ao apagar até só sobrarem zeros, o campo fica vazio. Sem
+// isto o "R$ 0,00" nunca sairia, e um campo opcional (a meta) não poderia
+// voltar a ficar em branco. Digitar "0" continua valendo zero.
+export function centsFromEdit(typed: string, previousText: string): Cents | null {
+  const cents = centsFromDigits(typed);
+  return cents === 0 && typed.length < previousText.length ? null : cents;
+}
+
+// Valor de um campo numérico OPCIONAL. 'invalid' = há algo escrito que não é
+// um número aceito: tratar como vazio gravaria "8,5" horas como zero.
+export type NumberInput = number | null | 'invalid';
+
 const MAX_INTEGER_DIGITS = 7;
 
 // Lê km, litros ou consumo digitados ("10,5", "10.5", "31,80", "45210") como

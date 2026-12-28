@@ -1,11 +1,13 @@
-import type { Expense, ExpenseCategory, ExpenseInput } from '../../services/database/models';
+import {
+  MAX_DESCRIPTION_LENGTH,
+  type Expense,
+  type ExpenseCategory,
+  type ExpenseInput,
+} from '../../services/database/models';
 import { characterCount } from '../../services/database/validation';
 import { validatePastDate } from '../../shared/dayChoice';
 import type { LocalDate } from '../../shared/localDateTime';
 import type { Cents } from '../../shared/money';
-
-// docs/06: descrição de até 100 caracteres (mesmo limite do CHECK do banco).
-export const MAX_DESCRIPTION_LENGTH = 100;
 
 export type ExpenseForm = {
   date: LocalDate | null;

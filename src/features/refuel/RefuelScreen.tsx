@@ -84,7 +84,14 @@ function RefuelScreen({ navigation, route }: RefuelProps) {
               Qual o km do painel?
             </Question>
             <Hint variant="bodyMedium">Opcional.</Hint>
-            <NumberField label="km do painel" value={refuel.odometerKm} onChangeValue={refuel.changeOdometer} suffix="km" />
+            <NumberField
+              label="km do painel"
+              value={refuel.odometerKm}
+              onChangeValue={refuel.changeOdometer}
+              onInvalid={() => refuel.changeOdometer('invalid')}
+              suffix="km"
+              error={errors.odometerKm}
+            />
           </Section>
 
           <Section>

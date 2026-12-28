@@ -1,11 +1,13 @@
 import { StyleSheet } from 'react-native';
 import { Icon } from 'react-native-paper';
 import { colors } from '../../configs/colors';
+import { isProfitPending } from '../../domain/calculations/daySummary';
 import type { DayDetailProps } from '../../navigation/props';
+import { today } from '../../shared/calendar';
 import { EmptyState } from '../../shared/components/EmptyState';
 import { Indicator } from '../../shared/components/Indicator';
 import { ProfitCard } from '../../shared/components/ProfitCard';
-import { todayIndicators } from '../today/todayRules';
+import { pendingProfitMessage, todayIndicators } from '../today/todayRules';
 import { PrimaryButton } from '../../shared/components/Buttons';
 import type { RecordRow } from './dayDetailRules';
 import {
@@ -16,6 +18,7 @@ import {
   IndicatorGrid,
   List,
   OutOfProfitTag,
+  PendingProfit,
   Row,
   RowSubtitle,
   RowText,
@@ -32,6 +35,7 @@ import { useDayDetail } from './useDayDetail';
 // fica dentro da tela de edição, com confirmação.
 function DayDetailScreen({ navigation, route }: DayDetailProps) {
   const { state, reload } = useDayDetail(route.params.date);
+  const isToday = route.params.date === today();
 
   if (state.status === 'loading') {
     return <Screen />;
@@ -98,11 +102,15 @@ function DayDetailScreen({ navigation, route }: DayDetailProps) {
           <EmptyText variant="bodyMedium">Nenhum registro neste dia.</EmptyText>
         ) : (
           <>
-            <ProfitCard label="Lucro do dia" cents={summary.netProfitCents} />
+            <ProfitCard label="Lucro do dia" cents={isProfitPending(summary) ? null : summary.netProfitCents}>
+              {isProfitPending(summary) && (
+                <PendingProfit variant="bodyLarge">{pendingProfitMessage(summary, isToday)}</PendingProfit>
+              )}
+            </ProfitCard>
             <IndicatorGrid>
               {todayIndicators(summary).map(item => (
                 <IndicatorCell key={item.label}>
-                  <Indicator label={item.label} value={item.value} />
+                  <Indicator label={item.label} value={item.value} tone={item.tone} />
                 </IndicatorCell>
               ))}
             </IndicatorGrid>

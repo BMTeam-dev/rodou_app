@@ -1,10 +1,11 @@
 import { summarizeDay, type DaySummary, type FixedCostSettings } from '../../domain/calculations/daySummary';
-import type { Expense, Refuel, Shift } from '../../services/database/models';
-import { formatClock } from '../../shared/clockTime';
-import { formatDuration, formatKm, formatLiters } from '../../shared/formatNumber';
+import type { AppConfig, Expense, Refuel, Shift } from '../../services/database/models';
+import { clockOf } from '../../shared/clockTime';
+import { formatDuration, formatKm, formatFuelQuantity } from '../../shared/formatNumber';
 import { formatCents } from '../../shared/money';
 import { expenseCategoryLabel } from '../expenses/expenseCategories';
 import { PLATFORM_LABELS } from '../onboarding/onboardingOptions';
+import { fuelUnit } from '../onboarding/onboardingRules';
 import { shiftEditRoute } from '../records/editRoutes';
 
 // Regras do Detalhe do dia (T10), sem tela nem banco.
@@ -34,14 +35,15 @@ export function dayDetailView(
   shifts: ReadonlyArray<Shift>,
   expenses: ReadonlyArray<Expense>,
   refuels: ReadonlyArray<Refuel>,
-  settings: FixedCostSettings,
+  settings: FixedCostSettings & Pick<AppConfig, 'fuelType'>,
 ): DayDetailView {
   const empty = shifts.length === 0 && expenses.length === 0 && refuels.length === 0;
+  const unit = fuelUnit(settings.fuelType);
   return {
     summary: empty ? null : summarizeDay(shifts, expenses, settings),
     shifts: shifts.map(shiftRow),
     expenses: expenses.map(expenseRow),
-    refuels: refuels.map(refuelRow),
+    refuels: refuels.map(refuel => refuelRow(refuel, unit)),
   };
 }
 
@@ -55,14 +57,14 @@ export function shiftRow(shift: Shift): RecordRow {
   const revenue = shift.earnings.reduce((sum, e) => sum + e.amountCents, 0);
   const route = shiftEditRoute(shift);
   if (shift.entryType === 'ao_vivo' && shift.endedAt === null) {
-    const since = shift.startedAt ? `Desde ${formatClock(new Date(shift.startedAt))}` : null;
+    const since = shift.startedAt ? `Desde ${clockOf(shift.startedAt)}` : null;
     return { key: shift.id, title: 'Turno em andamento', subtitle: since, value: '—', route };
   }
   const parts: string[] = [];
   if (shift.entryType === 'rapido') {
     parts.push('Registro rápido');
   } else if (shift.startedAt && shift.endedAt) {
-    parts.push(`${formatClock(new Date(shift.startedAt))} a ${formatClock(new Date(shift.endedAt))}`);
+    parts.push(`${clockOf(shift.startedAt)} a ${clockOf(shift.endedAt)}`);
   }
   if (shift.durationMinutes !== null) {
     parts.push(formatDuration(shift.durationMinutes));
@@ -83,11 +85,11 @@ export function expenseRow(expense: Expense): RecordRow {
   };
 }
 
-export function refuelRow(refuel: Refuel): RecordRow {
+export function refuelRow(refuel: Refuel, unit: 'l' | 'm³'): RecordRow {
   return {
     key: refuel.id,
     title: 'Abastecimento',
-    subtitle: formatLiters(refuel.quantityHundredths),
+    subtitle: formatFuelQuantity(refuel.quantityHundredths, unit),
     value: formatCents(refuel.amountCents),
     route: { name: 'Refuel', params: { refuelId: refuel.id } },
   };

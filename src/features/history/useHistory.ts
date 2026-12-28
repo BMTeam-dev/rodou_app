@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
+import { AppState } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import {
   goalProgress,
@@ -11,7 +12,7 @@ import { getRepositories } from '../../services/database/database.service';
 import { today, type DateRange } from '../../shared/calendar';
 import type { LocalDate } from '../../shared/localDateTime';
 import type { Cents } from '../../shared/money';
-import { canGoForward, currentPeriod, offsetPeriod, type PeriodKind } from './historyRules';
+import { canGoForward, currentPeriod, followToday, offsetPeriod, type PeriodKind } from './historyRules';
 
 type HistoryState =
   | { status: 'loading' }
@@ -31,6 +32,7 @@ export function useHistory() {
   const [range, setRange] = useState<DateRange>(() => currentPeriod('week', today()));
   const [state, setState] = useState<HistoryState>({ status: 'loading' });
   const latestLoad = useRef(0);
+  const lastToday = useRef(today());
 
   const load = useCallback(async (loadKind: PeriodKind, loadRange: DateRange) => {
     const loadId = ++latestLoad.current;
@@ -65,10 +67,28 @@ export function useHistory() {
   }, []);
 
   // Roda ao focar a aba (volta de editar ou excluir) e, com ela em foco, de
-  // novo a cada troca de aba ou de período.
+  // novo a cada troca de aba ou de período. Também ao voltar ao primeiro
+  // plano: o dia, a semana ou o mês podem ter virado.
   useFocusEffect(
     useCallback(() => {
-      load(kind, range);
+      const refresh = () => {
+        const todayDate = today();
+        const next = followToday(kind, range, lastToday.current, todayDate);
+        lastToday.current = todayDate;
+        if (next !== range) {
+          setState({ status: 'loading' });
+          setRange(next); // refaz este efeito, que carrega o período novo
+          return;
+        }
+        load(kind, range);
+      };
+      refresh();
+      const subscription = AppState.addEventListener('change', appState => {
+        if (appState === 'active') {
+          refresh();
+        }
+      });
+      return () => subscription.remove();
     }, [load, kind, range]),
   );
 

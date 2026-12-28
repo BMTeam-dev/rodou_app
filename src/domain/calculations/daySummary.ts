@@ -24,10 +24,14 @@ export type FixedCostSettings = {
 
 export type DaySummary = {
   hasShift: boolean;
+  // Turnos que entram em `minutes`; o que está em andamento ainda não tem duração
+  finishedShifts: number;
   revenueCents: Cents;
   fuelCostCents: Cents;
   expensesCents: Cents;
   fixedCostCents: Cents;
+  // Custo fixo que ainda vai sair, quando o primeiro turno do dia encerrar (C22)
+  pendingFixedCostCents: Cents;
   totalCostsCents: Cents;
   netProfitCents: Cents;
   minutes: number;
@@ -43,6 +47,11 @@ export function dailyFixedCostCents(settings: FixedCostSettings): Cents {
   return divideRounded(settings.fixedMonthlyCostCents, days);
 }
 
+// Só turno em andamento: ainda não há lucro para mostrar (C22).
+export function isProfitPending(summary: DaySummary): boolean {
+  return summary.hasShift && summary.finishedShifts === 0;
+}
+
 export function profitPerHourCents(netProfitCents: Cents, minutes: number): Cents | null {
   return minutes > 0 ? divideRounded(netProfitCents * 60, minutes) : null;
 }
@@ -55,8 +64,9 @@ export function costPerKmCents(totalCostsCents: Cents, kmDriven: number): Cents 
 // entram (F3, C10): o combustível já está no custo de cada turno.
 //
 // Um turno em andamento ainda não tem km, duração nem ganhos, e conta como 0
-// nessas somas. Ele já faz do dia um dia de trabalho, então o custo fixo é
-// descontado desde o início do turno.
+// nessas somas. O custo fixo só sai quando o primeiro turno do dia encerra
+// (C22): antes disso não há ganho para comparar, e o dia começaria no
+// prejuízo.
 export function summarizeDay(
   shifts: ReadonlyArray<ShiftFigures>,
   expenses: ReadonlyArray<ExpenseFigures>,
@@ -65,6 +75,7 @@ export function summarizeDay(
   let revenueCents = 0;
   let fuelCostCents = 0;
   let minutes = 0;
+  let finishedShifts = 0;
   let kmDriven = 0;
   for (const shift of shifts) {
     for (const earning of shift.earnings) {
@@ -72,6 +83,7 @@ export function summarizeDay(
     }
     fuelCostCents += shift.fuelCostCents ?? 0;
     minutes += shift.durationMinutes ?? 0;
+    finishedShifts += shift.durationMinutes === null ? 0 : 1;
     kmDriven += shift.kmDriven ?? 0;
   }
 
@@ -82,16 +94,19 @@ export function summarizeDay(
 
   const hasShift = shifts.length > 0;
   // F5: num dia sem turno o custo fixo não é descontado.
-  const fixedCostCents = hasShift ? dailyFixedCostCents(settings) : 0;
+  const dayFixedCostCents = hasShift ? dailyFixedCostCents(settings) : 0;
+  const fixedCostCents = finishedShifts > 0 ? dayFixedCostCents : 0;
   const totalCostsCents = fuelCostCents + expensesCents + fixedCostCents;
   const netProfitCents = revenueCents - totalCostsCents;
 
   return {
     hasShift,
+    finishedShifts,
     revenueCents,
     fuelCostCents,
     expensesCents,
     fixedCostCents,
+    pendingFixedCostCents: dayFixedCostCents - fixedCostCents,
     totalCostsCents,
     netProfitCents,
     minutes,

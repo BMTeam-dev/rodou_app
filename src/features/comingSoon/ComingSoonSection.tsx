@@ -1,9 +1,7 @@
-import styled from 'styled-components/native';
-import { Text } from 'react-native-paper';
-import { colors } from '../../configs/colors';
 import type { ProFeature } from '../../services/analytics/analytics.service';
 import { ComingSoonCard } from '../../shared/components/ComingSoonCard';
 import { PRO_FEATURE_CARDS } from './proFeatures';
+import { Intro, Section, Title } from './styles';
 
 type ComingSoonSectionProps = {
   isWanted: (feature: ProFeature) => boolean;
@@ -32,17 +30,3 @@ export function ComingSoonSection({ isWanted, onWant }: ComingSoonSectionProps) 
     </Section>
   );
 }
-
-const Section = styled.View`
-  gap: 8px;
-  margin-top: 8px;
-`;
-
-const Title = styled(Text)`
-  color: ${colors.auxiliary.white};
-`;
-
-const Intro = styled(Text)`
-  color: ${colors.auxiliary.neutral};
-  margin-bottom: 4px;
-`;

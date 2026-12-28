@@ -1,5 +1,5 @@
 import { shiftFuelCostCents } from '../../domain/calculations/fuelCost';
-import type { AppConfig, Platform, PlatformEarning } from '../../services/database/models';
+import type { AppConfig, FuelType, Platform, PlatformEarning } from '../../services/database/models';
 import type {
   CloseShiftInput,
   QuickShiftInput,
@@ -8,6 +8,7 @@ import { formatClock } from '../../shared/clockTime';
 import { validatePastDate } from '../../shared/dayChoice';
 import type { LocalDate } from '../../shared/localDateTime';
 import type { Cents } from '../../shared/money';
+import type { NumberInput } from '../../shared/numberInput';
 
 // Regras dos formulários de turno (F2), sem tela nem banco.
 
@@ -15,6 +16,23 @@ import type { Cents } from '../../shared/money';
 // inteiro ou null).
 export function validateStartKm(km: number | null): string | null {
   return km === null ? 'Informe o km do painel.' : null;
+}
+
+// Preço do combustível no dia (C23), pedido ao iniciar o turno.
+export function validateFuelPrice(cents: Cents | null): string | null {
+  return cents ? null : 'Informe o preço do combustível.';
+}
+
+// Flex fica genérico: a pessoa pode estar com gasolina ou etanol no tanque.
+const FUEL_PRICE_QUESTION: Record<FuelType, string> = {
+  gasolina: 'Quanto está a gasolina hoje?',
+  etanol: 'Quanto está o etanol hoje?',
+  flex: 'Quanto está o combustível hoje?',
+  gnv: 'Quanto está o GNV hoje?',
+};
+
+export function fuelPriceQuestion(fuelType: FuelType): string {
+  return FUEL_PRICE_QUESTION[fuelType];
 }
 
 // F2.1: km_final ≥ km_inicial, bloqueando com mensagem.
@@ -87,15 +105,19 @@ export function buildCloseInput(params: {
 
 export type QuickShiftForm = {
   date: LocalDate | null;
-  hours: number | null;
-  minutes: number | null;
+  hours: NumberInput;
+  minutes: NumberInput;
   kmDriven: number | null;
 };
 
 export type QuickShiftErrors = Partial<Record<'date' | 'duration' | 'kmDriven', string>>;
 
-// Horas e minutos em branco contam como zero: "2 h" sem minutos é comum.
+// Horas e minutos em branco contam como zero: "2 h" sem minutos é comum. Um
+// campo inválido zera tudo, para nunca gravar só a metade que deu para ler.
 export function quickDurationMinutes(form: Pick<QuickShiftForm, 'hours' | 'minutes'>): number {
+  if (form.hours === 'invalid' || form.minutes === 'invalid') {
+    return 0;
+  }
   return (form.hours ?? 0) * 60 + (form.minutes ?? 0);
 }
 
@@ -107,7 +129,9 @@ export function validateQuickShift(form: QuickShiftForm, todayDate: LocalDate): 
   if (dateError) {
     errors.date = dateError;
   }
-  if (form.minutes !== null && form.minutes > 59) {
+  if (form.hours === 'invalid' || form.minutes === 'invalid') {
+    errors.duration = 'Use só números inteiros. Meia hora são 30 minutos.';
+  } else if (form.minutes !== null && form.minutes > 59) {
     errors.duration = 'Os minutos vão de 0 a 59.';
   } else if (quickDurationMinutes(form) <= 0) {
     errors.duration = 'Informe quanto tempo durou o turno.';

@@ -2,7 +2,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { analyticsService } from '../../services/analytics/analytics.service';
 import { crashReportingService } from '../../services/crashReporting/crashReporting.service';
 import { getRepositories } from '../../services/database/database.service';
+import { RecordError } from '../../services/database/errors';
 import type { AppConfig } from '../../services/database/models';
+import { SAVE_ERROR_MESSAGE } from '../../shared/messages';
 import { toConfigInput, type OnboardingDraft, type StepErrors } from '../onboarding/onboardingRules';
 import { draftFromConfig, goalWasSet, validateSection, type SettingsSection } from './settingsRules';
 
@@ -66,9 +68,13 @@ export function useEditSettings(section: SettingsSection, onSaved: () => void) {
       }
       onSaved();
     } catch (saveFailure) {
-      crashReportingService.recordError(saveFailure, 'settings_save');
-      setSaveError('Não foi possível salvar. Tente de novo.');
       setSaving(false);
+      if (saveFailure instanceof RecordError) {
+        setSaveError(saveFailure.message);
+        return;
+      }
+      crashReportingService.recordError(saveFailure, 'settings_save');
+      setSaveError(SAVE_ERROR_MESSAGE);
     }
   };
 

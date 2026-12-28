@@ -56,7 +56,9 @@ Restrições do MVP que moldam o código:
   APIs nativas), sem depender de nenhuma tela. Hoje: `analytics/`,
   `crashReporting/`, `database/` e `backup/` (arquivo do backup: gravar,
   compartilhar, escolher e ler; o formato e a validação ficam em
-  `database/backupFormat.ts`, e o SQL em `database/backupRepository.ts`). Services nunca importam de `features/`; a dependência é
+  `database/backupFormat.ts`, e o SQL em `database/backupRepository.ts`). O backup recusa números acima de `MAX_BACKUP_NUMBER` e turnos cujos campos
+  não batem entre si: campo novo no turno pede revisão de `isCoherentShift`.
+  Services nunca importam de `features/`; a dependência é
   sempre features → services.
 - `features/<nome>/` - uma tela (ou grupo pequeno de telas relacionadas) +
   tudo que só ela usa. `features/records/AddRecordButton` é o "+" de Hoje e
@@ -76,7 +78,9 @@ Restrições do MVP que moldam o código:
   teclado, com `shared/clockTime.ts`), `DateField` (data "DD/MM/AAAA", com
   `shared/dateInput.ts`) e `DayPicker` (dia de um registro: Hoje, Ontem...
   e "Outro dia", com `shared/dayChoice.ts`). Sem seletor nativo de data/hora. Campo de dinheiro ou número em tela
-  usa esses, nunca um `TextInput` com conversão própria. `GoalBar` =
+  usa esses, nunca um `TextInput` com conversão própria. `NumberField` em
+  campo opcional precisa de `onInvalid` (valor `NumberInput`), senão um texto
+  inválido é salvo como vazio. `GoalBar` =
   BarraMeta e `DayItem` = ItemDia recebem os números prontos de
   `domain/calculations` (`shared/` não importa de `domain/`).
   `ComingSoonCard` = CardEmBreve. Botão sempre por `Buttons.tsx`, nunca o
@@ -90,7 +94,8 @@ Restrições do MVP que moldam o código:
   (decisões em `docs/tarefas/13-calculos.md`). Ficam fora de `features/`
   porque Hoje e Histórico usam as mesmas; dependem só de `shared/`.
   - `refuelUnitPriceCents` (F3): preço novo do combustível a cada
-    abastecimento, gravado com `refuels.createUpdatingFuelPrice`.
+    abastecimento, gravado com `refuels.createUpdatingFuelPrice` (que só troca
+    o preço se não houver um mais recente, C24).
   - `shiftFuelCostCents` (F2.3): chamada ao encerrar/salvar e ao editar o km
     de um turno, sempre com o snapshot de preço e consumo do próprio turno.
   - `summarizeDay` (F5) e `summarizePeriod` (F6) recebem direto os `Shift` e
@@ -123,6 +128,10 @@ SQLite com `@op-engineering/op-sqlite` (docs/10, C6); decisões em
   conta de data somando milissegundos na hora local.
 - Testes de banco usam `testing/nodeSqliteConnection.ts` (SQLite do Node,
   em memória) com `initializeDatabase`, as mesmas migrações do app.
+- Toda chamada passa pela fila de `serializeConnection.ts`. Dentro de
+  `transaction`, use só o `tx` recebido: chamar `db` lá dentro trava o banco.
+- Horário já gravado é editado em texto, com o fuso original (`clockOf`,
+  `shiftEditRules.ts`): converter para o fuso do aparelho muda o dia (RG3).
 
 ## Como adicionar um módulo/feature novo
 
@@ -216,6 +225,9 @@ biblioteca, uma armadilha de API. Nunca o "o quê".
   `@dr.pogodin/react-native-fs` fica na 2.40.4: a 2.41 usa `ArrayBuffer` na
   especificação do módulo, e o codegen do RN 0.87 recusa (a build do Android
   falha em `generateCodegenArtifactsFromSchema`).
+- **Release exige `android/keystore.properties`**; para testar sem ele,
+  `./gradlew assembleRelease -PallowDebugSigning`. O release usa R8: teste-o
+  no aparelho ao adicionar biblioteca nativa.
 - **Crashlytics não funciona em build de debug**: é um gate nativo
   (`BuildConfig.DEBUG`). Ver comentário em
   `services/crashReporting/crashReporting.service.ts`.

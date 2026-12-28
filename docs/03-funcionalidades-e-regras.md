@@ -36,7 +36,7 @@ Regras gerais (valem para todo o app):
 **Por que existe:** o turno é a unidade de trabalho do motorista e a base de todos os cálculos.
 
 ### F2.1 Turno ao vivo
-- **Iniciar turno:** informa o km inicial do odômetro. O campo vem pré-preenchido com o último km final registrado. A hora de início é registrada automaticamente.
+- **Iniciar turno:** informa o km inicial do odômetro. O campo vem pré-preenchido com o último km final registrado. Pede também o preço do combustível no dia, pré-preenchido com o último informado; ele atualiza a configuração do veículo, como o abastecimento (C23). A hora de início é registrada automaticamente.
 - **Encerrar turno:** informa o km final e o faturamento de cada plataforma selecionada no onboarding. A hora de fim é registrada automaticamente.
 - Regras:
   - Só pode existir **um turno em andamento** por vez.
@@ -62,7 +62,7 @@ Regras gerais (valem para todo o app):
 **Por que existe:** mantém o preço do combustível atualizado sem esforço do usuário.
 
 - Campos: data, valor pago (R$), quantidade (litros ou m³), km do odômetro (opcional).
-- Ao salvar: `preco_combustivel = valor_pago / quantidade`, que atualiza a configuração do veículo.
+- Ao salvar: `preco_combustivel = valor_pago / quantidade`, que atualiza a configuração do veículo, se não houver um preço mais recente: outro abastecimento ou um turno ao vivo num dia posterior (C24).
 - **O valor do abastecimento NÃO entra como despesa no lucro** (C10). O combustível já é contado pelo km rodado (F2.3). Isso evita contar duas vezes e evita que "dia de abastecer" pareça dia de prejuízo.
 - Editar ou excluir um abastecimento **não muda** o preço do combustível (C12).
 
@@ -93,11 +93,11 @@ km_dia            = soma dos km rodados dos turnos do dia
 custo_por_km      = (combustivel_dia + despesas_dia + custo_fixo_dia) / km_dia
 ```
 
-- Destaque principal: **lucro líquido do dia**. Valor negativo aparece em vermelho.
-- Exibir também: faturamento bruto, total de custos, ganho por hora, km rodados e custo por km.
+- Destaque principal: **lucro líquido do dia**. Valor negativo aparece em vermelho. O ganho por hora segue a mesma cor (C21).
+- Exibir também: faturamento bruto, total de custos, ganho por hora, duração do turno (soma, se houver mais de um; `—` até encerrar o primeiro), km rodados e custo por km (C20).
 - Link **"Como calculamos"**, que explica as fórmulas em linguagem simples.
 - Num dia sem turno, o custo fixo não é descontado, e a tela mostra um estado vazio com um botão para iniciar turno.
-- Um turno em andamento já conta como dia trabalhado: o custo fixo é descontado desde o início do turno (C13).
+- O custo fixo só é descontado quando o primeiro turno do dia é encerrado. Até lá, no lugar do lucro, a tela mostra o custo fixo do dia e avisa que o lucro aparece ao encerrar (C22). Uma despesa já registrada conta normalmente no período.
 
 ## F6. Histórico e meta
 

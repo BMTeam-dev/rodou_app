@@ -15,9 +15,13 @@ const instance = getCrashlytics();
 // nível nativo (checa BuildConfig.DEBUG antes mesmo do JS carregar) - não
 // dá pra contornar isso chamando setCrashlyticsCollectionEnabled(true) no
 // JS, é um gate nativo. Funciona normalmente em build de release. Se
-// precisar testar em debug mesmo assim, crie um `firebase.json` na raiz com
-// `{"react-native": {"crashlytics_debug_enabled": true}}` e rebuilde (só
-// funciona lido na inicialização nativa, não em runtime).
+// precisar testar em debug mesmo assim, ACRESCENTE
+// `"crashlytics_debug_enabled": true` ao `firebase.json` da raiz, sem tirar as
+// opções de privacidade que estão lá (C18), e rebuilde (só funciona lido na
+// inicialização nativa, não em runtime). Não commite essa linha.
+//
+// Exceção não tratada não passa por aqui: `getCrashlytics()` acima já instala
+// o tratador global do React Native Firebase (ver index.js).
 export const crashReportingService = {
   // Erro real, com stack trace - aparece no Console como "não fatal" (não
   // derruba o app, só registra).

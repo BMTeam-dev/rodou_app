@@ -1,3 +1,4 @@
+import { DEFAULT_PLANNED_DAYS_PER_MONTH } from '../../domain/calculations/daySummary';
 import type { AppConfig } from '../../services/database/models';
 import { formatCents, type Cents } from '../../shared/money';
 import { formatConsumption } from '../howWeCalculate/howWeCalculateContent';
@@ -75,7 +76,7 @@ export function sectionSummary(section: SettingsSection, config: AppConfig): str
     case 'costs': {
       const fixed =
         config.fixedMonthlyCostCents > 0
-          ? `Custo fixo ${formatCents(config.fixedMonthlyCostCents)}/mês em ${config.plannedDaysPerMonth ?? 26} dias`
+          ? `Custo fixo ${formatCents(config.fixedMonthlyCostCents)}/mês em ${config.plannedDaysPerMonth ?? DEFAULT_PLANNED_DAYS_PER_MONTH} dias`
           : 'Sem custo fixo';
       const goal = config.monthlyGoalCents === null ? 'Sem meta' : `Meta ${formatCents(config.monthlyGoalCents)}`;
       return `${fixed} · ${goal}`;

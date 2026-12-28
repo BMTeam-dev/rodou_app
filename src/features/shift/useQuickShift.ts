@@ -6,7 +6,9 @@ import { RecordError } from '../../services/database/errors';
 import type { AppConfig, Platform, Shift } from '../../services/database/models';
 import { today } from '../../shared/calendar';
 import type { LocalDate } from '../../shared/localDateTime';
+import { SAVE_ERROR_MESSAGE } from '../../shared/messages';
 import type { Cents } from '../../shared/money';
+import type { NumberInput } from '../../shared/numberInput';
 import {
   buildQuickInput,
   quickDurationMinutes,
@@ -22,8 +24,6 @@ type LoadState =
   | { status: 'notFound' }
   | { status: 'failed' };
 
-const GENERIC_ERROR = 'Não foi possível salvar. Tente de novo.';
-
 // Sem `shiftId`: registro novo. Com ele: edição e exclusão de um registro
 // rápido (RG5), com o custo recalculado pelo snapshot do turno (F2.3).
 export function useQuickShift(shiftId: string | undefined, onSaved: () => void) {
@@ -32,8 +32,8 @@ export function useQuickShift(shiftId: string | undefined, onSaved: () => void) 
   const todayDate = useMemo(() => today(), []);
   const [load, setLoad] = useState<LoadState>({ status: 'loading' });
   const [date, setDate] = useState<LocalDate | null>(todayDate);
-  const [hours, setHours] = useState<number | null>(null);
-  const [minutes, setMinutes] = useState<number | null>(null);
+  const [hours, setHours] = useState<NumberInput>(null);
+  const [minutes, setMinutes] = useState<NumberInput>(null);
   const [kmDriven, setKmDriven] = useState<number | null>(null);
   const [amounts, setAmounts] = useState<Partial<Record<Platform, Cents | null>>>({});
   const [errors, setErrors] = useState<QuickShiftErrors>({});
@@ -154,7 +154,7 @@ export function useQuickShift(shiftId: string | undefined, onSaved: () => void) 
         return;
       }
       crashReportingService.recordError(saveFailure, 'quick_shift_save');
-      setSaveError(GENERIC_ERROR);
+      setSaveError(SAVE_ERROR_MESSAGE);
     }
   };
 
@@ -168,12 +168,12 @@ export function useQuickShift(shiftId: string | undefined, onSaved: () => void) 
       clearError('date');
     },
     hours,
-    changeHours: (value: number | null) => {
+    changeHours: (value: NumberInput) => {
       setHours(value);
       clearError('duration');
     },
     minutes,
-    changeMinutes: (value: number | null) => {
+    changeMinutes: (value: NumberInput) => {
       setMinutes(value);
       clearError('duration');
     },

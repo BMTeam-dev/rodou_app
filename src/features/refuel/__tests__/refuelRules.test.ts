@@ -1,4 +1,4 @@
-import { buildRefuel, priceUpdatedMessage, refuelFormFrom, validateRefuel } from '../refuelRules';
+import { buildRefuel, refuelFormFrom, refuelSavedMessage, validateRefuel } from '../refuelRules';
 
 const valid = { date: '2026-12-20', amountCents: 20000, quantityHundredths: 3180, odometerKm: null };
 
@@ -33,6 +33,12 @@ describe('validateRefuel (F3)', () => {
     ).toBe('Confira o valor e a quantidade.');
   });
 
+  it('km inválido é recusado, não salvo como vazio', () => {
+    const form = { ...valid, odometerKm: 'invalid' as const };
+    expect(validateRefuel(form, '2026-12-20', 'l').odometerKm).toBeDefined();
+    expect(() => buildRefuel(form)).toThrow();
+  });
+
   it('dia obrigatório e não no futuro', () => {
     expect(validateRefuel({ ...valid, date: null }, '2026-12-20', 'l').date).toBe('Escolha o dia.');
     expect(validateRefuel({ ...valid, date: '2026-12-21' }, '2026-12-20', 'l').date).toBe(
@@ -54,9 +60,13 @@ describe('buildRefuel', () => {
   });
 });
 
-describe('priceUpdatedMessage', () => {
+describe('refuelSavedMessage', () => {
   it('mensagem do fluxo 4', () => {
-    expect(priceUpdatedMessage(629)).toBe('Preço do combustível atualizado para R$ 6,29.');
+    expect(refuelSavedMessage(629, true)).toBe('Preço do combustível atualizado para R$ 6,29.');
+  });
+
+  it('abastecimento antigo: diz que o preço não mudou (C24)', () => {
+    expect(refuelSavedMessage(629, false)).toMatch('continua o mesmo');
   });
 });
 

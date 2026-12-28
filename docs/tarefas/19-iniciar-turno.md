@@ -13,7 +13,7 @@ A tela T4 / F2.1: o motorista confirma ou ajusta o km do painel e toca em
 
 | Decisão | Motivo |
 |---|---|
-| Uma pergunta só, "Qual o km do painel agora?", com o km já preenchido pelo último km final | F2.1. No caso comum a pessoa só confere e toca em "Começar" |
+| **Mudou em 24/12/2026 (C23): a tela também pergunta o preço do combustível no dia.** Antes: uma pergunta só, "Qual o km do painel agora?", com o km já preenchido pelo último km final | F2.1. No caso comum a pessoa só confere e toca em "Começar" |
 | Quando não há turno anterior, o campo vem vazio e já focado, com o teclado aberto; quando vem preenchido, não abre o teclado | Sem km anterior, digitar é a única coisa a fazer. Com o km preenchido, o teclado só cobriria o botão |
 | O campo só aparece depois de carregar o km anterior | Se aparecesse vazio, o valor carregado poderia chegar depois e apagar o que a pessoa já estava digitando |
 | A hora de início é a do toque em "Começar", com o aviso "A hora de início é marcada quando você tocar em Começar." | F2.1: hora automática. O aviso evita que a pessoa ache que precisa informar a hora |

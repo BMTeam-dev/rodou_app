@@ -43,13 +43,14 @@ export function personalFuelLine(config: PersonalFigures): string {
   );
 }
 
-// C7: custo fixo do mês ÷ dias planejados (26 se não informou).
+// C7: custo fixo do mês ÷ dias planejados (ou o padrão, se não informou).
 export function personalFixedCostLine(config: PersonalFigures): string {
   if (config.fixedMonthlyCostCents === 0) {
     return 'Você não informou custo fixo, então nada é descontado. Dá para mudar em Ajustes.';
   }
   const days = config.plannedDaysPerMonth ?? DEFAULT_PLANNED_DAYS_PER_MONTH;
-  const daysNote = config.plannedDaysPerMonth === null ? ' (você não informou os dias, então contamos 26)' : '';
+  const daysNote =
+    config.plannedDaysPerMonth === null ? ` (você não informou os dias, então contamos ${days})` : '';
   return (
     `${formatCents(config.fixedMonthlyCostCents)} por mês ÷ ${days} dias${daysNote} = ` +
     `${formatCents(dailyFixedCostCents(config))} em cada dia trabalhado.`
@@ -90,16 +91,16 @@ export function calcSections(config: PersonalFigures | null): CalcSection[] {
       title: 'Abastecimento não entra no lucro',
       paragraphs: [
         'O combustível já é cobrado pelos km de cada turno. Se o valor do abastecimento também entrasse, você pagaria o mesmo combustível duas vezes, e o dia de abastecer pareceria dia de prejuízo.',
-        'O abastecimento serve para atualizar o preço do combustível. Corrigir ou excluir um abastecimento não muda o preço.',
+        'O abastecimento serve para atualizar o preço do combustível, se não houver um preço mais recente. Corrigir ou excluir um abastecimento não muda o preço.',
       ],
     },
     {
-      // C7 e C13.
+      // C7 e C22.
       key: 'fixedCost',
       title: 'Custo fixo do dia',
       paragraphs: [
         'Aluguel do carro, parcela e seguro são divididos pelos dias que você trabalha no mês.',
-        'Ele só é descontado nos dias em que você trabalhou, já a partir do momento em que inicia o turno. Num dia de folga, não sai nada.',
+        'Ele só é descontado nos dias em que você trabalhou, quando você encerra o primeiro turno do dia. Num dia de folga, não sai nada.',
         // C14.
         'Se você mudar o custo fixo em Ajustes, o valor novo vale também para os dias que já passaram, e o histórico é recalculado.',
       ],

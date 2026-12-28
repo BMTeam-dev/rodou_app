@@ -1,6 +1,7 @@
 import { initializeDatabase } from './initializeDatabase';
 import { openOpSqliteConnection } from './opSqliteConnection';
 import { createRepositories, type Repositories } from './repositories';
+import { serializeConnection } from './serializeConnection';
 import type { DatabaseConnection } from './types';
 
 const DATABASE_NAME = 'rodou.db';
@@ -11,7 +12,7 @@ let databasePromise: Promise<DatabaseConnection> | null = null;
 // Se a abertura falhar, a próxima chamada tenta de novo.
 export function getDatabase(): Promise<DatabaseConnection> {
   if (!databasePromise) {
-    databasePromise = initializeDatabase(openOpSqliteConnection(DATABASE_NAME)).catch(error => {
+    databasePromise = initializeDatabase(serializeConnection(openOpSqliteConnection(DATABASE_NAME))).catch(error => {
       databasePromise = null;
       throw error;
     });

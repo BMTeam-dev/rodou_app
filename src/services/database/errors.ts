@@ -1,3 +1,5 @@
+import { MAX_DESCRIPTION_LENGTH } from './models';
+
 // Erro de regra de negócio com código estável (para a tela decidir o que
 // fazer) e mensagem em português pronta para mostrar. Os erros crus do
 // SQLite ("UNIQUE constraint failed...") nunca devem chegar à pessoa.
@@ -27,7 +29,7 @@ const MESSAGES: Record<RecordErrorCode, string> = {
   INVALID_PLATFORM: 'Plataforma desconhecida.',
   DUPLICATE_PLATFORM: 'A mesma plataforma foi informada mais de uma vez.',
   NO_PLATFORMS: 'Escolha pelo menos uma plataforma.',
-  DESCRIPTION_TOO_LONG: 'A descrição pode ter no máximo 100 caracteres.',
+  DESCRIPTION_TOO_LONG: `A descrição pode ter no máximo ${MAX_DESCRIPTION_LENGTH} caracteres.`,
 };
 
 export class RecordError extends Error {

@@ -52,10 +52,22 @@ function QuickShiftScreen({ navigation, route }: QuickShiftProps) {
             </Question>
             <Row>
               <RowItem>
-                <NumberField label="Horas" value={quick.hours} onChangeValue={quick.changeHours} suffix="h" />
+                <NumberField
+                  label="Horas"
+                  value={quick.hours}
+                  onChangeValue={quick.changeHours}
+                  onInvalid={() => quick.changeHours('invalid')}
+                  suffix="h"
+                />
               </RowItem>
               <RowItem>
-                <NumberField label="Minutos" value={quick.minutes} onChangeValue={quick.changeMinutes} suffix="min" />
+                <NumberField
+                  label="Minutos"
+                  value={quick.minutes}
+                  onChangeValue={quick.changeMinutes}
+                  onInvalid={() => quick.changeMinutes('invalid')}
+                  suffix="min"
+                />
               </RowItem>
             </Row>
             {!!errors.duration && <HelperText type="error">{errors.duration}</HelperText>}

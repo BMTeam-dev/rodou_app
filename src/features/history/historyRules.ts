@@ -1,10 +1,11 @@
+import { isProfitPending, type DaySummary } from '../../domain/calculations/daySummary';
 import type { DayEntry, PeriodTotals } from '../../domain/calculations/periodSummary';
 import { monthOf, offsetMonth, offsetWeek, weekOf, type DateRange } from '../../shared/calendar';
 import { formatDayLabel } from '../../shared/clockTime';
 import { formatDuration, formatKm } from '../../shared/formatNumber';
 import type { LocalDate } from '../../shared/localDateTime';
 import { formatCents } from '../../shared/money';
-import type { IndicatorItem } from '../today/todayRules';
+import { perHourIndicator, type IndicatorItem } from '../today/todayRules';
 
 // Regras da tela Histórico (T9 / F6), sem tela nem banco.
 
@@ -16,6 +17,19 @@ export function currentPeriod(kind: PeriodKind, todayDate: LocalDate): DateRange
 
 export function offsetPeriod(kind: PeriodKind, range: DateRange, steps: number): DateRange {
   return kind === 'week' ? offsetWeek(range, steps) : offsetMonth(range, steps);
+}
+
+// Quem estava no período atual continua nele quando o dia vira (a aba fica
+// montada por dias). Quem navegou para um período antigo fica onde está.
+export function followToday(
+  kind: PeriodKind,
+  range: DateRange,
+  previousToday: LocalDate,
+  todayDate: LocalDate,
+): DateRange {
+  const wasCurrent = range.from === currentPeriod(kind, previousToday).from;
+  const next = currentPeriod(kind, todayDate);
+  return wasCurrent && next.from !== range.from ? next : range;
 }
 
 // O período atual é o último: não há o que ver no futuro. Para trás, sem
@@ -71,10 +85,7 @@ export function periodIndicators(totals: PeriodTotals): IndicatorItem[] {
     { label: 'Custos', value: formatCents(totals.totalCostsCents) },
     { label: 'Horas', value: formatDuration(totals.minutes) },
     { label: 'Km rodados', value: formatKm(totals.kmDriven) },
-    {
-      label: 'Ganho médio por hora',
-      value: totals.profitPerHourCents === null ? null : formatCents(totals.profitPerHourCents),
-    },
+    perHourIndicator('Ganho médio por hora', totals.profitPerHourCents),
   ];
 }
 
@@ -82,7 +93,7 @@ export type DayRow = {
   date: LocalDate;
   label: string; // "Seg, 21/12"
   netProfitCents: number;
-  detail: string; // horas, "Sem turno" ou "Só abastecimento"
+  detail: string; // horas, "Em andamento", "Sem turno" ou "Só abastecimento"
 };
 
 // Lista de dias (ItemDia), do mais recente para o mais antigo: o que a
@@ -101,11 +112,18 @@ export function dayRows(days: ReadonlyArray<DayEntry>, refuelDates: ReadonlyArra
       date,
       label: formatDayLabel(date),
       netProfitCents: summary.netProfitCents,
-      detail: summary.hasShift ? formatDuration(summary.minutes) : 'Sem turno',
+      detail: dayDetailText(summary),
     });
   }
   // 'AAAA-MM-DD' em ordem alfabética é a ordem cronológica.
   return [...rows.values()].sort((a, b) => (a.date < b.date ? 1 : -1));
+}
+
+function dayDetailText(summary: DaySummary): string {
+  if (!summary.hasShift) {
+    return 'Sem turno';
+  }
+  return isProfitPending(summary) ? 'Em andamento' : formatDuration(summary.minutes);
 }
 
 export function emptyPeriodMessage(kind: PeriodKind): string {

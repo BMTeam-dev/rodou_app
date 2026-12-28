@@ -2,6 +2,8 @@ import { useCallback, useState } from 'react';
 import { analyticsService } from '../../services/analytics/analytics.service';
 import { crashReportingService } from '../../services/crashReporting/crashReporting.service';
 import { getRepositories } from '../../services/database/database.service';
+import { RecordError } from '../../services/database/errors';
+import { SAVE_ERROR_MESSAGE } from '../../shared/messages';
 import { persistedSliceActions } from '../../redux/persistedSlice';
 import { useAppDispatch } from '../../redux/store';
 import {
@@ -60,9 +62,13 @@ export function useOnboarding() {
         analyticsService.logGoalSet();
       }
     } catch (error) {
-      crashReportingService.recordError(error, 'onboarding_save');
-      setSaveError('Não foi possível salvar. Tente de novo.');
       setSaving(false);
+      if (error instanceof RecordError) {
+        setSaveError(error.message);
+        return;
+      }
+      crashReportingService.recordError(error, 'onboarding_save');
+      setSaveError(SAVE_ERROR_MESSAGE);
     }
   };
 

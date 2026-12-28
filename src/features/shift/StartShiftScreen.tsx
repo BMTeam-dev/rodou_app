@@ -1,18 +1,32 @@
 import { StyleSheet } from 'react-native';
+import { HelperText } from 'react-native-paper';
 import { StartShiftProps } from '../../navigation/props';
 import { EmptyState } from '../../shared/components/EmptyState';
 import { KeyboardAvoider } from '../../shared/components/KeyboardAvoider';
+import { MoneyField } from '../../shared/components/MoneyField';
 import { NumberField } from '../../shared/components/NumberField';
 import { PrimaryButton } from '../../shared/components/Buttons';
-import { Body, Footer, Hint, Question, Screen } from './styles';
+import { fuelUnit } from '../onboarding/onboardingRules';
+import { fuelPriceQuestion } from './shiftRules';
+import { Body, Footer, Hint, Question, Screen, Section } from './styles';
 import { useStartShift } from './useStartShift';
 
-// T4 / F2.1 (docs/03, 04 e 05): confirma ou ajusta o km inicial e toca em
-// "Começar" (fluxo 2).
+// T4 / F2.1 (docs/03, 04 e 05): confirma ou ajusta o km inicial e o preço do
+// combustível no dia (C23) e toca em "Começar" (fluxo 2).
 function StartShiftScreen({ navigation }: StartShiftProps) {
-  const { load, startKm, kmFromLastShift, changeStartKm, error, saving, start } = useStartShift(() =>
-    navigation.goBack(),
-  );
+  const {
+    load,
+    startKm,
+    kmFromLastShift,
+    changeStartKm,
+    kmError,
+    fuelPriceCents,
+    changeFuelPrice,
+    priceError,
+    saveError,
+    saving,
+    start,
+  } = useStartShift(() => navigation.goBack());
 
   if (load.status === 'loading') {
     // O campo só aparece com o km pré-preenchido já carregado: se aparecesse
@@ -70,11 +84,26 @@ function StartShiftScreen({ navigation }: StartShiftProps) {
             value={startKm}
             onChangeValue={changeStartKm}
             suffix="km"
-            error={error ?? undefined}
+            error={kmError ?? undefined}
             autoFocus={startKm === null}
           />
+          <Section>
+            <Question variant="headlineSmall" accessibilityRole="header">
+              {fuelPriceQuestion(load.fuelType)}
+            </Question>
+            <Hint variant="bodyMedium">
+              É o último preço que você informou. Se mudou, corrija para o lucro sair certo.
+            </Hint>
+            <MoneyField
+              label={fuelUnit(load.fuelType) === 'm³' ? 'Preço do m³' : 'Preço do litro'}
+              value={fuelPriceCents}
+              onChangeValue={changeFuelPrice}
+              error={priceError ?? undefined}
+            />
+          </Section>
         </Body>
         <Footer>
+          {saveError && <HelperText type="error">{saveError}</HelperText>}
           <Hint variant="bodyMedium">A hora de início é marcada quando você tocar em Começar.</Hint>
           <PrimaryButton onPress={start} loading={saving} disabled={saving}>
             Começar

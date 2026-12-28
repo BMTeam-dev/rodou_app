@@ -1,23 +1,26 @@
 import { StyleSheet } from 'react-native';
 import type { TodayProps } from '../../navigation/props';
 import { EmptyState } from '../../shared/components/EmptyState';
+import { isProfitPending } from '../../domain/calculations/daySummary';
 import { Indicator } from '../../shared/components/Indicator';
 import { ProfitCard } from '../../shared/components/ProfitCard';
 import { formatDayLabel } from '../../shared/clockTime';
 import { AddRecordButton } from '../records/AddRecordButton';
 import { PrimaryButton, SecondaryButton } from '../../shared/components/Buttons';
+import { DebugShiftDuration } from './DebugShiftDuration';
 import {
   Body,
   CardLinks,
   Hint,
   IndicatorCell,
   IndicatorGrid,
+  PendingProfit,
   Screen,
   ShiftActions,
   ShiftCard,
   ShiftTitle,
 } from './styles';
-import { openShiftSince, todayIndicators } from './todayRules';
+import { openShiftSince, pendingProfitMessage, todayIndicators } from './todayRules';
 import { useToday } from './useToday';
 
 // T3 / F5 (docs/03, 04 e 05): lucro do dia em destaque, os indicadores e o
@@ -87,6 +90,7 @@ function TodayScreen({ navigation }: TodayProps) {
                 Corrigir
               </SecondaryButton>
             </ShiftActions>
+            {__DEV__ && <DebugShiftDuration shift={openShift} onChanged={reload} />}
           </ShiftCard>
         ) : (
           <PrimaryButton onPress={startShift}>
@@ -96,11 +100,19 @@ function TodayScreen({ navigation }: TodayProps) {
 
         {view.kind === 'day' && (
           <>
-            <ProfitCard label="Lucro de hoje" cents={view.summary.netProfitCents}>
-              {openShift && !openFromAnotherDay && (
-                // C13: o custo fixo já sai no início do turno; o resto entra
-                // ao encerrar.
-                <Hint variant="bodyMedium">Os ganhos e o combustível entram quando você encerrar o turno.</Hint>
+            <ProfitCard
+              label="Lucro de hoje"
+              cents={isProfitPending(view.summary) ? null : view.summary.netProfitCents}
+            >
+              {isProfitPending(view.summary) ? (
+                <PendingProfit variant="bodyLarge">{pendingProfitMessage(view.summary, true)}</PendingProfit>
+              ) : (
+                openShift &&
+                !openFromAnotherDay && (
+                  <Hint variant="bodyMedium">
+                    Os ganhos e o combustível deste turno entram quando você encerrar.
+                  </Hint>
+                )
               )}
               <CardLinks>
                 {/* Os registros de hoje só se editam pelo Detalhe do dia (T10). */}
@@ -122,7 +134,7 @@ function TodayScreen({ navigation }: TodayProps) {
             <IndicatorGrid>
               {todayIndicators(view.summary).map(item => (
                 <IndicatorCell key={item.label}>
-                  <Indicator label={item.label} value={item.value} />
+                  <Indicator label={item.label} value={item.value} tone={item.tone} />
                 </IndicatorCell>
               ))}
             </IndicatorGrid>

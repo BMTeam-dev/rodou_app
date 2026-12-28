@@ -1,13 +1,8 @@
 import styled from 'styled-components/native';
 import { Icon, Text } from 'react-native-paper';
 import { colors } from '../../configs/colors';
-import { formatCents, moneyTone, type Cents, type MoneyTone } from '../money';
-
-const TONE_COLOR: Record<MoneyTone, string> = {
-  profit: colors.money.profit,
-  loss: colors.money.loss,
-  neutral: colors.auxiliary.white,
-};
+import { formatCents, moneyTone, type Cents } from '../money';
+import { MONEY_TONE_COLOR } from './moneyToneColor';
 
 type DayItemProps = {
   label: string; // "Seg, 21/12"
@@ -28,7 +23,7 @@ export function DayItem({ label, profitCents, detail, onPress }: DayItemProps) {
     >
       <Day variant="titleSmall">{label}</Day>
       <Right>
-        <Profit variant="titleMedium" style={{ color: TONE_COLOR[moneyTone(profitCents)] }}>
+        <Profit variant="titleMedium" style={{ color: MONEY_TONE_COLOR[moneyTone(profitCents)] }}>
           {formatCents(profitCents)}
         </Profit>
         <Hours variant="bodySmall">{detail}</Hours>

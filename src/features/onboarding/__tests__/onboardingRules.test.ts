@@ -153,3 +153,10 @@ describe('togglePlatform', () => {
     expect(tapped).toEqual(['uber', '99', 'loggi']);
   });
 });
+
+describe('dias planejados inválidos', () => {
+  it('bloqueiam o passo, em vez de virar "não informado"', () => {
+    const draft: OnboardingDraft = { ...EMPTY_DRAFT, plannedDaysPerMonth: 'invalid' };
+    expect(validateStep('fixedCost', draft).plannedDaysPerMonth).toBe('Informe de 1 a 31 dias.');
+  });
+});

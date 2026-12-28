@@ -5,6 +5,7 @@ import { RecordError } from '../../services/database/errors';
 import type { Platform, Shift } from '../../services/database/models';
 import { today } from '../../shared/calendar';
 import type { LocalDate } from '../../shared/localDateTime';
+import { SAVE_ERROR_MESSAGE } from '../../shared/messages';
 import type { Cents } from '../../shared/money';
 import { useRecordRemoval } from '../records/useRecordRemoval';
 import {
@@ -33,8 +34,6 @@ const EMPTY_FORM: LiveShiftForm = {
   endMinutes: null,
   endKm: null,
 };
-
-const GENERIC_ERROR = 'Não foi possível salvar. Tente de novo.';
 
 // Edição de um turno ao vivo (RG5). Em andamento: só início e km inicial
 // (o fim é do "Encerrar turno"). Encerrado: início, fim, km e valores, com o
@@ -129,7 +128,7 @@ export function useEditShift(shiftId: string, onDone: () => void) {
     if (!ready || saving) {
       return;
     }
-    const formErrors = validateLiveShift(form, ready.isOpen, new Date());
+    const formErrors = validateLiveShift(form, ready.isOpen, new Date(), ready.shift);
     setErrors(formErrors);
     if (Object.keys(formErrors).length > 0) {
       return;
@@ -139,7 +138,7 @@ export function useEditShift(shiftId: string, onDone: () => void) {
     try {
       const { shifts } = await getRepositories();
       if (ready.isOpen) {
-        await shifts.updateOpen(shiftId, buildOpenUpdate(form));
+        await shifts.updateOpen(shiftId, buildOpenUpdate(form, ready.shift));
       } else {
         await shifts.updateClosedLive(
           shiftId,
@@ -165,7 +164,7 @@ export function useEditShift(shiftId: string, onDone: () => void) {
         return;
       }
       crashReportingService.recordError(saveFailure, 'edit_shift_save');
-      setSaveError(GENERIC_ERROR);
+      setSaveError(SAVE_ERROR_MESSAGE);
     }
   };
 

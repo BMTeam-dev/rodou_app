@@ -148,8 +148,9 @@ uma decisão **P**, confirme a decisão em `docs/10-decisoes.md`.
   - [x] 🤖 Link e chave "Estatísticas de uso" em Ajustes (22/12/2026)
   - [x] 👤 Publicar no GitHub Pages: https://bmteam-dev.github.io/rodou_app_privacy_page/ (22/12/2026)
   - [ ] 👤 Revisar o texto, conferir a retenção no Google Analytics e abrir o link pelo app
-- [x] **39.** 👤 Gerar a keystore de release, guardá-la fora do repositório e configurar a assinatura. 🤖 Ajustar `android/app/build.gradle` (lê `android/keystore.properties`; sem ele, cai na chave de debug) (20/12/2026)
+- [x] **39.** 👤 Gerar a keystore de release, guardá-la fora do repositório e configurar a assinatura. 🤖 Ajustar `android/app/build.gradle` (lê `android/keystore.properties`; sem ele, o release falha, a não ser com `-PallowDebugSigning`; tarefa 49) (20/12/2026)
 - [ ] **40.** 🤖 Build de release (`yarn release:android`). 👤 Testar o AAB num aparelho intermediário: abre em menos de 2 s e o Crashlytics recebe um erro de teste
+- [x] **49.** 🤖 Revisão de segurança e de padrão do código inteiro (28/12/2026, decisões em `docs/tarefas/49-revisao-de-seguranca.md`; C24 a C27)
 
 ---
 
