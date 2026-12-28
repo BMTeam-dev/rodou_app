@@ -21,40 +21,47 @@ async function insert(tx: SqlExecutor, table: string, values: BackupRow) {
   );
 }
 
+// CHECK, UNIQUE, NOT NULL e FOREIGN KEY ("... constraint failed") ou tipo
+// errado numa tabela STRICT ("cannot store REAL value in INTEGER column").
+const isRefusedValue = (error: unknown) => /constraint failed|cannot store/i.test(String(error));
+
 // Backup (F8): lê o banco inteiro e troca tudo pelo conteúdo de um backup.
 // O formato e a validação estão em backupFormat.ts.
 export function createBackupRepository(db: DatabaseConnection) {
   return {
     // Tudo, na ordem em que o app lista (por data e horário), para o arquivo
     // sair igual a cada exportação dos mesmos dados.
-    async dump(): Promise<BackupData> {
-      const [configRow] = await db.execute('SELECT * FROM configuracao WHERE id = 1');
-      const shifts = await db.execute('SELECT * FROM turno ORDER BY data, COALESCE(inicio, criado_em), criado_em, id');
-      // Na ordem de gravação, a mesma em que o app mostra os ganhos (rowid,
-      // como em shiftRepository): reimportar na mesma ordem refaz os rowid
-      // na mesma sequência.
-      const earnings = await db.execute('SELECT * FROM ganho_plataforma ORDER BY rowid');
-      const refuels = await db.execute('SELECT * FROM abastecimento ORDER BY data, criado_em, id');
-      const expenses = await db.execute('SELECT * FROM despesa ORDER BY data, criado_em, id');
+    // Numa transação, para nenhuma gravação cair entre uma tabela e outra.
+    dump(): Promise<BackupData> {
+      return db.transaction(async tx => {
+        const [configRow] = await tx.execute('SELECT * FROM configuracao WHERE id = 1');
+        const shifts = await tx.execute('SELECT * FROM turno ORDER BY data, COALESCE(inicio, criado_em), criado_em, id');
+        // Na ordem de gravação, a mesma em que o app mostra os ganhos (rowid,
+        // como em shiftRepository): reimportar na mesma ordem refaz os rowid
+        // na mesma sequência.
+        const earnings = await tx.execute('SELECT * FROM ganho_plataforma ORDER BY rowid');
+        const refuels = await tx.execute('SELECT * FROM abastecimento ORDER BY data, criado_em, id');
+        const expenses = await tx.execute('SELECT * FROM despesa ORDER BY data, criado_em, id');
 
-      const earningsByShift = new Map<string, BackupRow[]>();
-      for (const earning of earnings) {
-        const list = earningsByShift.get(earning.turno_id as string) ?? [];
-        list.push(pick(earning, EARNING_COLUMNS));
-        earningsByShift.set(earning.turno_id as string, list);
-      }
+        const earningsByShift = new Map<string, BackupRow[]>();
+        for (const earning of earnings) {
+          const list = earningsByShift.get(earning.turno_id as string) ?? [];
+          list.push(pick(earning, EARNING_COLUMNS));
+          earningsByShift.set(earning.turno_id as string, list);
+        }
 
-      return {
-        configuracao: configRow
-          ? { ...pick(configRow, CONFIG_COLUMNS), plataformas: JSON.parse(configRow.plataformas as string) }
-          : null,
-        turnos: shifts.map(shift => ({
-          ...pick(shift, SHIFT_COLUMNS),
-          ganhos: earningsByShift.get(shift.id as string) ?? [],
-        })),
-        abastecimentos: refuels.map(refuel => pick(refuel, REFUEL_COLUMNS)),
-        despesas: expenses.map(expense => pick(expense, EXPENSE_COLUMNS)),
-      };
+        return {
+          configuracao: configRow
+            ? { ...pick(configRow, CONFIG_COLUMNS), plataformas: JSON.parse(configRow.plataformas as string) }
+            : null,
+          turnos: shifts.map(shift => ({
+            ...pick(shift, SHIFT_COLUMNS),
+            ganhos: earningsByShift.get(shift.id as string) ?? [],
+          })),
+          abastecimentos: refuels.map(refuel => pick(refuel, REFUEL_COLUMNS)),
+          despesas: expenses.map(expense => pick(expense, EXPENSE_COLUMNS)),
+        };
+      });
     },
 
     // Apaga e grava tudo numa transação só: se qualquer linha for recusada
@@ -88,12 +95,11 @@ export function createBackupRepository(db: DatabaseConnection) {
           }
         });
       } catch (error) {
-        if (error instanceof BackupError) {
-          throw error;
-        }
-        // CHECK, UNIQUE ou FOREIGN KEY: o arquivo tem um valor que o app não
-        // aceita. A mensagem crua do SQLite nunca chega à pessoa.
-        throw new BackupError('INVALID');
+        // O arquivo tem um valor que o app não aceita. Qualquer outra falha
+        // (sem espaço, banco inacessível) não é culpa dele e segue como veio:
+        // chamar o arquivo de corrompido faria a pessoa jogar fora um backup
+        // bom.
+        throw isRefusedValue(error) ? new BackupError('INVALID') : error;
       }
     },
   };

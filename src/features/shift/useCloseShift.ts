@@ -7,6 +7,7 @@ import type { AppConfig, Platform, Shift } from '../../services/database/models'
 import { daysIn, today } from '../../shared/calendar';
 import { atLocalTime } from '../../shared/clockTime';
 import type { LocalDate } from '../../shared/localDateTime';
+import { SAVE_ERROR_MESSAGE } from '../../shared/messages';
 import type { Cents } from '../../shared/money';
 import { buildCloseInput, isLongShift, validateEndKm, validateEndTime } from './shiftRules';
 
@@ -15,8 +16,6 @@ type LoadState =
   | { status: 'ready'; shift: Shift & { startedAt: string; startKm: number }; config: AppConfig }
   | { status: 'noOpenShift' }
   | { status: 'failed' };
-
-const GENERIC_ERROR = 'Não foi possível salvar. Tente de novo.';
 
 export function useCloseShift(onClosed: () => void) {
   const [load, setLoad] = useState<LoadState>({ status: 'loading' });
@@ -112,7 +111,13 @@ export function useCloseShift(onClosed: () => void) {
         if (saveFailure.code === 'END_KM_BELOW_START') {
           setEndKmError(saveFailure.message);
         } else if (saveFailure.code === 'END_BEFORE_START') {
-          setEndTimeError(saveFailure.message);
+          if (adjustingEnd) {
+            setEndTimeError(saveFailure.message);
+          } else {
+            // A hora de fim foi a do aparelho, e o campo dela nem está na
+            // tela: só o relógio atrasado explica um fim antes do início.
+            setSaveError(`${saveFailure.message} Confira a data e a hora do celular.`);
+          }
         } else if (saveFailure.code === 'SHIFT_NOT_OPEN' || saveFailure.code === 'NOT_FOUND') {
           setLoad({ status: 'noOpenShift' });
         } else {
@@ -121,7 +126,7 @@ export function useCloseShift(onClosed: () => void) {
         return;
       }
       crashReportingService.recordError(saveFailure, 'close_shift_save');
-      setSaveError(GENERIC_ERROR);
+      setSaveError(SAVE_ERROR_MESSAGE);
     }
   };
 

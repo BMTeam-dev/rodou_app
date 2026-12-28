@@ -6,13 +6,15 @@ import { RecordError } from '../../services/database/errors';
 import type { FuelType } from '../../services/database/models';
 import { today } from '../../shared/calendar';
 import type { LocalDate } from '../../shared/localDateTime';
+import { SAVE_ERROR_MESSAGE } from '../../shared/messages';
 import type { Cents } from '../../shared/money';
+import type { NumberInput } from '../../shared/numberInput';
 import { fuelUnit } from '../onboarding/onboardingRules';
 import { useRecordRemoval } from '../records/useRecordRemoval';
 import {
   buildRefuel,
-  priceUpdatedMessage,
   refuelFormFrom,
+  refuelSavedMessage,
   validateRefuel,
   type RefuelErrors,
 } from './refuelRules';
@@ -24,8 +26,6 @@ type ScreenState =
   | { status: 'notFound' }
   | { status: 'failed' };
 
-const GENERIC_ERROR = 'Não foi possível salvar. Tente de novo.';
-
 // Sem `refuelId`: abastecimento novo, que atualiza o preço (F3). Com ele:
 // edição e exclusão (RG5), que não mexem no preço (C12).
 export function useRefuel(refuelId: string | undefined, onEdited: () => void) {
@@ -35,7 +35,7 @@ export function useRefuel(refuelId: string | undefined, onEdited: () => void) {
   const [date, setDate] = useState<LocalDate | null>(todayDate);
   const [amountCents, setAmountCents] = useState<Cents | null>(null);
   const [quantityHundredths, setQuantityHundredths] = useState<number | null>(null);
-  const [odometerKm, setOdometerKm] = useState<number | null>(null);
+  const [odometerKm, setOdometerKm] = useState<NumberInput>(null);
   const [errors, setErrors] = useState<RefuelErrors>({});
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -118,9 +118,9 @@ export function useRefuel(refuelId: string | undefined, onEdited: () => void) {
         onEdited();
         return;
       }
-      await refuels.createUpdatingFuelPrice(input, fuelPriceCents);
+      const { priceUpdated } = await refuels.createUpdatingFuelPrice(input, fuelPriceCents);
       analyticsService.logRefuelRegistered();
-      setState({ status: 'saved', message: priceUpdatedMessage(fuelPriceCents) });
+      setState({ status: 'saved', message: refuelSavedMessage(fuelPriceCents, priceUpdated) });
     } catch (saveFailure) {
       setSaving(false);
       if (saveFailure instanceof RecordError) {
@@ -128,7 +128,7 @@ export function useRefuel(refuelId: string | undefined, onEdited: () => void) {
         return;
       }
       crashReportingService.recordError(saveFailure, 'refuel_save');
-      setSaveError(GENERIC_ERROR);
+      setSaveError(SAVE_ERROR_MESSAGE);
     }
   };
 
@@ -149,7 +149,10 @@ export function useRefuel(refuelId: string | undefined, onEdited: () => void) {
       clearError('quantityHundredths');
     },
     odometerKm,
-    changeOdometer: setOdometerKm,
+    changeOdometer: (value: NumberInput) => {
+      setOdometerKm(value);
+      clearError('odometerKm');
+    },
     changeDate: (value: LocalDate | null) => {
       setDate(value);
       clearError('date');

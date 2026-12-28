@@ -6,6 +6,7 @@ import {
   type VehicleType,
 } from '../../services/database/models';
 import type { Cents } from '../../shared/money';
+import type { NumberInput } from '../../shared/numberInput';
 
 // F1 (docs/03) em passos, na ordem do fluxo 1 (docs/04). Custo fixo e dias
 // planejados dividem um passo porque os dias só servem para ratear o custo
@@ -30,7 +31,7 @@ export type OnboardingDraft = {
   fuelPriceCents: Cents | null;
   platforms: Platform[];
   fixedMonthlyCostCents: Cents | null;
-  plannedDaysPerMonth: number | null;
+  plannedDaysPerMonth: NumberInput;
   monthlyGoalCents: Cents | null;
 };
 
@@ -83,7 +84,7 @@ export function validateStep(step: OnboardingStep, draft: OnboardingDraft): Step
     case 'fixedCost':
       if (
         draft.plannedDaysPerMonth !== null &&
-        (draft.plannedDaysPerMonth < 1 || draft.plannedDaysPerMonth > 31)
+        (draft.plannedDaysPerMonth === 'invalid' || draft.plannedDaysPerMonth < 1 || draft.plannedDaysPerMonth > 31)
       ) {
         errors.plannedDaysPerMonth = 'Informe de 1 a 31 dias.';
       }
@@ -121,8 +122,8 @@ export function toConfigInput(draft: OnboardingDraft): AppConfigInput {
   if (invalid) {
     throw new Error(`Onboarding incompleto no passo ${invalid}`);
   }
-  const { vehicleType, fuelType, consumptionTenths, fuelPriceCents } = draft;
-  if (!vehicleType || !fuelType || !consumptionTenths || !fuelPriceCents) {
+  const { vehicleType, fuelType, consumptionTenths, fuelPriceCents, plannedDaysPerMonth } = draft;
+  if (!vehicleType || !fuelType || !consumptionTenths || !fuelPriceCents || plannedDaysPerMonth === 'invalid') {
     throw new Error('Onboarding incompleto');
   }
   return {
@@ -132,8 +133,8 @@ export function toConfigInput(draft: OnboardingDraft): AppConfigInput {
     fuelPriceCents,
     platforms: draft.platforms,
     fixedMonthlyCostCents: draft.fixedMonthlyCostCents ?? 0,
-    // null = não informado; o cálculo usa 26 (C7)
-    plannedDaysPerMonth: draft.plannedDaysPerMonth,
+    // null = não informado; o cálculo usa o padrão (C7)
+    plannedDaysPerMonth,
     monthlyGoalCents: draft.monthlyGoalCents,
     onboardingCompleted: true,
   };

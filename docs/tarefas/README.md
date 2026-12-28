@@ -41,3 +41,4 @@ fora ou pendente, e como foi verificado.
 | 36. Critérios de aceitação | [36-criterios-de-aceitacao.md](36-criterios-de-aceitacao.md) |
 | 37. Privacidade do analytics | [37-privacidade-do-analytics.md](37-privacidade-do-analytics.md) |
 | 38. Política de privacidade | [38-politica-de-privacidade.md](38-politica-de-privacidade.md) |
+| 49. Revisão de segurança | [49-revisao-de-seguranca.md](49-revisao-de-seguranca.md) |

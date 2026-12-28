@@ -4,6 +4,7 @@ import { crashReportingService } from '../../services/crashReporting/crashReport
 import { getRepositories } from '../../services/database/database.service';
 import { RecordError } from '../../services/database/errors';
 import type { FuelType } from '../../services/database/models';
+import { SAVE_ERROR_MESSAGE } from '../../shared/messages';
 import type { Cents } from '../../shared/money';
 import { validateFuelPrice, validateStartKm } from './shiftRules';
 
@@ -12,8 +13,6 @@ type LoadState =
   | { status: 'ready'; fuelType: FuelType }
   | { status: 'alreadyOpen' } // F2.1: só um turno em andamento por vez
   | { status: 'failed' };
-
-const GENERIC_ERROR = 'Não foi possível salvar. Tente de novo.';
 
 export function useStartShift(onStarted: () => void) {
   const [load, setLoad] = useState<LoadState>({ status: 'loading' });
@@ -85,12 +84,16 @@ export function useStartShift(onStarted: () => void) {
       onStarted();
     } catch (startError) {
       setSaving(false);
-      if (startError instanceof RecordError && startError.code === 'SHIFT_ALREADY_OPEN') {
-        setLoad({ status: 'alreadyOpen' });
+      if (startError instanceof RecordError) {
+        if (startError.code === 'SHIFT_ALREADY_OPEN') {
+          setLoad({ status: 'alreadyOpen' });
+        } else {
+          setSaveError(startError.message);
+        }
         return;
       }
       crashReportingService.recordError(startError, 'start_shift_save');
-      setSaveError(GENERIC_ERROR);
+      setSaveError(SAVE_ERROR_MESSAGE);
     }
   };
 

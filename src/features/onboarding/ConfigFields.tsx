@@ -1,6 +1,7 @@
 import { StyleSheet } from 'react-native';
 import { Checkbox, HelperText, RadioButton } from 'react-native-paper';
 import { colors } from '../../configs/colors';
+import { DEFAULT_PLANNED_DAYS_PER_MONTH } from '../../domain/calculations/daySummary';
 import { PLATFORMS } from '../../services/database/models';
 import { MoneyField } from '../../shared/components/MoneyField';
 import { NumberField } from '../../shared/components/NumberField';
@@ -122,10 +123,13 @@ export function FixedCostFields({ draft, errors, update }: ConfigFieldsProps) {
         label="Dias de trabalho por mês"
         value={draft.plannedDaysPerMonth}
         onChangeValue={value => update('plannedDaysPerMonth', value)}
+        onInvalid={() => update('plannedDaysPerMonth', 'invalid')}
         suffix="dias"
         error={errors.plannedDaysPerMonth}
       />
-      {!errors.plannedDaysPerMonth && <Hint variant="bodyMedium">Se deixar em branco, contamos 26 dias.</Hint>}
+      {!errors.plannedDaysPerMonth && (
+        <Hint variant="bodyMedium">Se deixar em branco, contamos {DEFAULT_PLANNED_DAYS_PER_MONTH} dias.</Hint>
+      )}
     </Fields>
   );
 }

@@ -3,15 +3,16 @@ import type { Refuel, RefuelInput } from '../../services/database/models';
 import { validatePastDate } from '../../shared/dayChoice';
 import type { LocalDate } from '../../shared/localDateTime';
 import { formatCents, type Cents } from '../../shared/money';
+import type { NumberInput } from '../../shared/numberInput';
 
 export type RefuelForm = {
   date: LocalDate | null;
   amountCents: Cents | null;
   quantityHundredths: number | null;
-  odometerKm: number | null;
+  odometerKm: NumberInput;
 };
 
-export type RefuelErrors = Partial<Record<'date' | 'amountCents' | 'quantityHundredths', string>>;
+export type RefuelErrors = Partial<Record<'date' | 'amountCents' | 'quantityHundredths' | 'odometerKm', string>>;
 
 // F3 e docs/06: valor > 0 e quantidade > 0; km opcional.
 export function validateRefuel(
@@ -39,13 +40,16 @@ export function validateRefuel(
     // digitação, e a configuração não aceita preço zero.
     errors.quantityHundredths = 'Confira o valor e a quantidade.';
   }
+  if (form.odometerKm === 'invalid') {
+    errors.odometerKm = 'Confira o km do painel: só números inteiros.';
+  }
   return errors;
 }
 
 // F3: preço novo = valor ÷ quantidade, gravado na configuração junto com o
 // abastecimento. Só chamar com o formulário já validado.
 export function buildRefuel(form: RefuelForm): { input: RefuelInput; fuelPriceCents: Cents } {
-  if (!form.date || !form.amountCents || !form.quantityHundredths) {
+  if (!form.date || !form.amountCents || !form.quantityHundredths || form.odometerKm === 'invalid') {
     throw new Error('Abastecimento incompleto');
   }
   return {
@@ -59,8 +63,11 @@ export function buildRefuel(form: RefuelForm): { input: RefuelInput; fuelPriceCe
   };
 }
 
-// Fluxo 4 de docs/04.
-export function priceUpdatedMessage(fuelPriceCents: Cents): string {
+// Fluxo 4 de docs/04. Sem atualizar (C24), a tela diz por quê.
+export function refuelSavedMessage(fuelPriceCents: Cents, priceUpdated: boolean): string {
+  if (!priceUpdated) {
+    return 'O preço do combustível continua o mesmo, porque você já informou um mais recente.';
+  }
   return `Preço do combustível atualizado para ${formatCents(fuelPriceCents)}.`;
 }
 

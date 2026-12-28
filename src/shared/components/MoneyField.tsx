@@ -1,7 +1,7 @@
 import styled from 'styled-components/native';
 import { HelperText, TextInput } from 'react-native-paper';
 import { formatCents, type Cents } from '../money';
-import { centsFromDigits } from '../numberInput';
+import { centsFromEdit } from '../numberInput';
 
 type MoneyFieldProps = {
   label: string;
@@ -23,7 +23,7 @@ export function MoneyField({ label, value, onChangeValue, error, autoFocus }: Mo
         label={label}
         value={text}
         placeholder={formatCents(0)}
-        onChangeText={typed => onChangeValue(centsFromDigits(typed))}
+        onChangeText={typed => onChangeValue(centsFromEdit(typed, text))}
         keyboardType="number-pad"
         // Os dígitos sempre entram pela direita; com o cursor no meio, o
         // número digitado iria para o lugar errado.

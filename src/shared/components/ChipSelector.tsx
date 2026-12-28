@@ -16,6 +16,12 @@ type ChipSelectorProps<T extends string> = {
   onChange: (value: T) => void;
 };
 
+// Função que desenha o ícone, e não um componente criado a cada render: o
+// Paper a chama direto, com o tamanho do chip.
+function chipIcon(source: string, color: string) {
+  return ({ size }: { size: number }) => <Icon source={source} size={size} color={color} />;
+}
+
 // SeletorCategoria (docs/05): chips com ícone, escolha única. Genérico
 // porque shared/ não pode importar de services/ (onde estão as categorias);
 // as opções de despesa ficam em features/expenses/expenseCategories.ts.
@@ -33,7 +39,7 @@ export function ChipSelector<T extends string>({ options, value, onChange }: Chi
         return (
           <Chip
             key={option.value}
-            icon={({ size }) => <Icon source={option.icon} size={size} color={iconColor} />}
+            icon={chipIcon(option.icon, iconColor)}
             selected={selected}
             onPress={() => onChange(option.value)}
             style={{ backgroundColor: selected ? colors.brand.accent : colors.base.primary }}

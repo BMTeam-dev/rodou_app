@@ -1,10 +1,8 @@
 import { toLocalIsoDateTime } from '../../shared/localDateTime';
 import { RecordError } from './errors';
-import type { Expense, ExpenseCategory, ExpenseInput, LocalDate } from './models';
+import { MAX_DESCRIPTION_LENGTH, type Expense, type ExpenseCategory, type ExpenseInput, type LocalDate } from './models';
 import type { DatabaseConnection, SqlRow } from './types';
 import { characterCount } from './validation';
-
-const MAX_DESCRIPTION = 100;
 
 function toExpense(row: SqlRow): Expense {
   return {
@@ -20,7 +18,7 @@ function toExpense(row: SqlRow): Expense {
 // Descrição é opcional (F4): só espaços conta como não informada.
 function normalizeDescription(description: string | null): string | null {
   const trimmed = description?.trim() ?? '';
-  if (characterCount(trimmed) > MAX_DESCRIPTION) {
+  if (characterCount(trimmed) > MAX_DESCRIPTION_LENGTH) {
     throw new RecordError('DESCRIPTION_TOO_LONG');
   }
   return trimmed === '' ? null : trimmed;

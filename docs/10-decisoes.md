@@ -29,6 +29,10 @@ Atualize este arquivo sempre que uma decisão for tomada. Quando uma sugestão f
 | C21 | O ganho por hora segue a cor do lucro: verde se positivo, vermelho se negativo, branco se for zero ou não houver valor. Vale em Hoje, Detalhe do dia e Histórico; os outros indicadores continuam brancos | 2026-12-24 |
 | C22 | Substitui a C13: o custo fixo do dia só é descontado ao encerrar o primeiro turno. Enquanto isso, Hoje e Detalhe do dia mostram "Seu custo fixo de hoje é R$ X. O lucro aparece quando você encerrar o turno.", e o Histórico mostra "Em andamento". Motivo: começar o dia no vermelho parecia prejuízo | 2026-12-24 |
 | C23 | Iniciar turno pede o preço do combustível no dia, porque ele muda quase diariamente. O campo vem com o último preço, é obrigatório e atualiza a configuração do veículo. O custo do turno continua usando o preço configurado no encerramento (F2.3), então um abastecimento no meio do turno ainda vale | 2026-12-24 |
+| C24 | O abastecimento só atualiza o preço do combustível (F3) se não houver um preço mais recente: outro abastecimento ou um turno ao vivo (C23) num dia posterior ao dele. Antes, lançar um abastecimento de meses atrás trocava o preço de hoje. A tela avisa quando o preço não muda | 2026-12-28 |
+| C25 | O banco local não é criptografado no MVP: fica na área privada do app, protegida pelo Android, e o app não tem login nem dado bancário. O risco aceito é um aparelho com root ou uma extração forense. Se mudar, a op-sqlite aceita SQLCipher, com a chave no Android Keystore. O app também não pede permissão de armazenamento | 2026-12-28 |
+| C26 | Os dados também não vão na transferência do Android para um celular novo, nem no backup em nuvem do sistema (RG6). Para trocar de celular, a pessoa usa o backup em arquivo (F8) | 2026-12-28 |
+| C27 | Com as "Estatísticas de uso" desligadas (C19), tocar em "Quero!" avisa que o pedido não foi enviado e não o marca como feito, para a pessoa poder ligar e pedir de novo | 2026-12-28 |
 
 ## Sugestões (aguardando aprovação)
 

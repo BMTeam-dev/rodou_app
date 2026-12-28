@@ -291,3 +291,11 @@ describe('consulta e exclusão', () => {
     await expect(repos.shifts.close('nao-existe', closeInput())).rejects.toMatchObject({ code: 'NOT_FOUND' });
   });
 });
+
+describe('horário em texto na edição', () => {
+  it('é gravado como veio, e o dia é o do texto (RG3)', async () => {
+    const { id } = await repos.shifts.start({ startedAt: new Date('2026-12-20T11:00:00Z'), startKm: 10 });
+    const updated = await repos.shifts.updateOpen(id, { startedAt: '2026-12-20T00:30:00-02:00', startKm: 10 });
+    expect(updated).toMatchObject({ date: '2026-12-20', startedAt: '2026-12-20T00:30:00-02:00' });
+  });
+});

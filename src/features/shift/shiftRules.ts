@@ -8,6 +8,7 @@ import { formatClock } from '../../shared/clockTime';
 import { validatePastDate } from '../../shared/dayChoice';
 import type { LocalDate } from '../../shared/localDateTime';
 import type { Cents } from '../../shared/money';
+import type { NumberInput } from '../../shared/numberInput';
 
 // Regras dos formulários de turno (F2), sem tela nem banco.
 
@@ -104,15 +105,19 @@ export function buildCloseInput(params: {
 
 export type QuickShiftForm = {
   date: LocalDate | null;
-  hours: number | null;
-  minutes: number | null;
+  hours: NumberInput;
+  minutes: NumberInput;
   kmDriven: number | null;
 };
 
 export type QuickShiftErrors = Partial<Record<'date' | 'duration' | 'kmDriven', string>>;
 
-// Horas e minutos em branco contam como zero: "2 h" sem minutos é comum.
+// Horas e minutos em branco contam como zero: "2 h" sem minutos é comum. Um
+// campo inválido zera tudo, para nunca gravar só a metade que deu para ler.
 export function quickDurationMinutes(form: Pick<QuickShiftForm, 'hours' | 'minutes'>): number {
+  if (form.hours === 'invalid' || form.minutes === 'invalid') {
+    return 0;
+  }
   return (form.hours ?? 0) * 60 + (form.minutes ?? 0);
 }
 
@@ -124,7 +129,9 @@ export function validateQuickShift(form: QuickShiftForm, todayDate: LocalDate): 
   if (dateError) {
     errors.date = dateError;
   }
-  if (form.minutes !== null && form.minutes > 59) {
+  if (form.hours === 'invalid' || form.minutes === 'invalid') {
+    errors.duration = 'Use só números inteiros. Meia hora são 30 minutos.';
+  } else if (form.minutes !== null && form.minutes > 59) {
     errors.duration = 'Os minutos vão de 0 a 59.';
   } else if (quickDurationMinutes(form) <= 0) {
     errors.duration = 'Informe quanto tempo durou o turno.';

@@ -59,7 +59,7 @@ react {
 /**
  * Set this to true to Run Proguard on Release builds to minify the Java bytecode.
  */
-def enableProguardInReleaseBuilds = false
+def enableProguardInReleaseBuilds = true
 
 /**
  * The preferred build flavor of JavaScriptCore (JSC)
@@ -75,8 +75,10 @@ def enableProguardInReleaseBuilds = false
 def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 
 // Chave de upload da Play Store: fica fora do git (android/keystore.properties
-// + app/rodou-upload.keystore). Sem o arquivo, o release cai na chave de debug
-// para o build continuar funcionando em outra máquina.
+// + app/rodou-upload.keystore). Sem o arquivo, o build de release falha: a
+// chave de debug é pública, e qualquer um assinaria uma "atualização" do app.
+// Para testar um release em outra máquina, sem distribuir:
+//   ./gradlew assembleRelease -PallowDebugSigning
 // Versão do app: o package.json é a fonte única (Ajustes mostra a mesma, F8).
 // O versionCode continua aqui e sobe a cada envio à Play Store.
 def appVersion = new groovy.json.JsonSlurper().parse(file("../../package.json")).version
@@ -85,6 +87,19 @@ def keystorePropertiesFile = rootProject.file('keystore.properties')
 def keystoreProperties = new Properties()
 if (keystorePropertiesFile.exists()) {
     keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+}
+
+def allowDebugSigning = project.hasProperty('allowDebugSigning')
+def missingReleaseKey = !keystorePropertiesFile.exists() && !allowDebugSigning
+tasks.matching { it.name == 'preReleaseBuild' }.configureEach {
+    doFirst {
+        if (missingReleaseKey) {
+            throw new GradleException(
+                "Falta android/keystore.properties para assinar o release. " +
+                "Para um teste local com a chave de debug, use -PallowDebugSigning."
+            )
+        }
+    }
 }
 
 android {
@@ -123,6 +138,7 @@ android {
         release {
             signingConfig keystorePropertiesFile.exists() ? signingConfigs.release : signingConfigs.debug
             minifyEnabled enableProguardInReleaseBuilds
+            shrinkResources enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }
     }

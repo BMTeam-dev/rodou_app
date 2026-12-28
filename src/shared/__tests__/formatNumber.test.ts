@@ -1,4 +1,4 @@
-import { formatDuration, formatInteger, formatKm, formatLiters } from '../formatNumber';
+import { formatDuration, formatInteger, formatKm, formatFuelQuantity } from '../formatNumber';
 
 describe('formatInteger e formatKm', () => {
   it('separador de milhar com ponto', () => {
@@ -20,10 +20,10 @@ describe('formatDuration', () => {
   });
 });
 
-describe('formatLiters', () => {
+describe('formatFuelQuantity', () => {
   it('centésimos de litro com vírgula', () => {
-    expect(formatLiters(3180)).toBe('31,80 l');
-    expect(formatLiters(5)).toBe('0,05 l');
-    expect(formatLiters(123456)).toBe('1.234,56 l');
+    expect(formatFuelQuantity(3180, 'l')).toBe('31,80 l');
+    expect(formatFuelQuantity(5, 'l')).toBe('0,05 l');
+    expect(formatFuelQuantity(123456, 'l')).toBe('1.234,56 l');
   });
 });

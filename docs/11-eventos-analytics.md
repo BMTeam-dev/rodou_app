@@ -25,6 +25,7 @@ Código: `src/services/analytics/analytics.service.ts`, uma função por evento.
 | `feedback_aberto` | nenhum | Toque em "Sugerir melhoria" |
 | `backup_exportado` | nenhum | O seletor de compartilhamento do backup fecha |
 | `backup_importado` | nenhum | Um backup substitui os dados |
+| `app_exception` | `fatal`, `timestamp` | O app fecha por um erro. Quem envia é o React Native Firebase, não o nosso código |
 
 ## Valores dos parâmetros
 
@@ -36,6 +37,7 @@ Código: `src/services/analytics/analytics.service.ts`, uma função por evento.
 | `platforms_count` | 0 a 7 | Quantas plataformas tiveram ganho **neste turno**, não quantas estão configuradas. Zero: turno sem ganhos. Quais são e quanto renderam não vai |
 | `category` | `alimentacao`, `lavagem`, `manutencao`, `pedagio`, `estacionamento`, `outros` | O valor e a descrição não vão |
 | `feature` | `relatorios`, `comparacao_plataformas`, `exportar_pdf`, `backup_nuvem` | |
+| `fatal`, `timestamp` | `1` e a hora do erro | Só no `app_exception`. A mensagem do erro não vai no evento, só no Crashlytics |
 | `screen_name`, `screen_class` | Nome da tela (tabela abaixo) | Os dois são iguais. O dia ou o id do registro aberto não vai |
 
 No console, verdadeiro e falso aparecem como `1` e `0`.

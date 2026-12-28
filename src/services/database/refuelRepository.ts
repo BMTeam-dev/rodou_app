@@ -49,9 +49,23 @@ export function createRefuelRepository(db: DatabaseConnection, now: () => Date =
 
     // F3: grava o abastecimento e o preço novo na configuração juntos, para
     // não sobrar um sem o outro se algo falhar no meio.
-    createUpdatingFuelPrice(input: RefuelInput, fuelPriceCents: number): Promise<Refuel> {
+    //
+    // C24: o preço só muda se não houver um mais recente, informado em outro
+    // abastecimento ou ao iniciar um turno (C23) num dia posterior.
+    createUpdatingFuelPrice(
+      input: RefuelInput,
+      fuelPriceCents: number,
+    ): Promise<{ refuel: Refuel; priceUpdated: boolean }> {
       return db.transaction(async tx => {
         const refuel = await insert(tx, input);
+        const newer = await tx.execute(
+          `SELECT 1 FROM abastecimento WHERE data > ?
+           UNION ALL SELECT 1 FROM turno WHERE tipo_registro = 'ao_vivo' AND data > ? LIMIT 1`,
+          [input.date, input.date],
+        );
+        if (newer.length > 0) {
+          return { refuel, priceUpdated: false };
+        }
         const updated = await tx.execute(
           'UPDATE configuracao SET preco_combustivel_centavos = ?, atualizado_em = ? WHERE id = 1 RETURNING id',
           [fuelPriceCents, toLocalIsoDateTime(now())],
@@ -59,7 +73,7 @@ export function createRefuelRepository(db: DatabaseConnection, now: () => Date =
         if (updated.length === 0) {
           throw new RecordError('NOT_FOUND');
         }
-        return refuel;
+        return { refuel, priceUpdated: true };
       });
     },
 

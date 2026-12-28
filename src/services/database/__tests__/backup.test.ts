@@ -1,4 +1,11 @@
-import { BACKUP_SCHEMA_VERSION, BackupError, buildBackup, parseBackup, type BackupFile } from '../backupFormat';
+import {
+  BACKUP_SCHEMA_VERSION,
+  BackupError,
+  buildBackup,
+  MAX_BACKUP_NUMBER,
+  parseBackup,
+  type BackupFile,
+} from '../backupFormat';
 import { initializeDatabase } from '../initializeDatabase';
 import { createRepositories, type Repositories } from '../repositories';
 import { openNodeSqliteConnection } from '../testing/nodeSqliteConnection';
@@ -186,12 +193,38 @@ describe('backup: arquivo ruim é recusado sem apagar nada (docs/09)', () => {
     expect(code(() => parseBackup(variant(file => (file.exportado_em = 'hoje'))))).toBe('INVALID');
   });
 
+  it('número grande demais, que estouraria os cálculos do dia', () => {
+    expect(code(() => parseBackup(variant(file => (file.turnos[1].ganhos[0].valor_centavos = 9007199254740991))))).toBe(
+      'INVALID',
+    );
+    expect(code(() => parseBackup(variant(file => (file.despesas[0].valor_centavos = MAX_BACKUP_NUMBER + 1))))).toBe(
+      'INVALID',
+    );
+  });
+
+  // turnos[1] é o ao vivo encerrado; turnos[2], o que está em andamento.
+  it.each<[string, (file: Record<string, any>) => void]>([
+    ['fim antes do início', file => (file.turnos[1].fim = '2026-12-19T07:00:00-03:00')],
+    ['km final menor', file => (file.turnos[1].km_final = 10)],
+    ['km rodados que não batem', file => (file.turnos[1].km_rodados = 999)],
+    ['duração que não bate', file => (file.turnos[1].duracao_minutos = 1)],
+    ['dia diferente do início', file => (file.turnos[1].data = '2026-12-18')],
+    ['em andamento com duração', file => (file.turnos[2].duracao_minutos = 60)],
+  ])('turno contraditório: %s', (_name, change) => {
+    expect(code(() => parseBackup(variant(change)))).toBe('INVALID');
+  });
+
+  it('falha que não é do arquivo segue como veio', async () => {
+    const full = new Error('database or disk is full');
+    const broken: DatabaseConnection = { ...db, transaction: () => Promise.reject(full) };
+    await expect(createRepositories(broken).backup.replaceAll(parseBackup(JSON.stringify(valid)))).rejects.toBe(full);
+  });
+
   it('valor que o banco recusa: nada muda', async () => {
     const before = await exportText(repos);
     const bad = [
       variant(file => (file.despesas[0].categoria = 'cerveja')),
-      // turnos[1] é o ao vivo (o [0], registro rápido, não tem km inicial).
-      variant(file => (file.turnos[1].km_final = 10)),
+      variant(file => (file.turnos[0].custo_combustivel_centavos = -1)),
       variant(file => file.abastecimentos.push(file.abastecimentos[0])),
     ];
     for (const text of bad) {

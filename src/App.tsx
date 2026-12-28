@@ -13,6 +13,7 @@ import { store, persistor } from './redux/store';
 import { paperTheme } from './configs/paperTheme';
 import { colors } from './configs/colors';
 import { analyticsService } from './services/analytics/analytics.service';
+import { removeOldExports } from './services/backup/backup.service';
 import { navigationRef } from './navigation/navigationRef';
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
 
   useEffect(() => {
     analyticsService.logAppOpened();
+    removeOldExports();
   }, []);
 
   return (

@@ -28,7 +28,7 @@
 1. Toca em "+" e escolhe **Abastecimento**.
 2. Informa o valor pago e a quantidade (e o km, opcional).
 3. Salva. O preço do combustível do veículo é atualizado.
-4. Mensagem: "Preço do combustível atualizado para R$ X,XX".
+4. Mensagem: "Preço do combustível atualizado para R$ X,XX". Num abastecimento antigo, com preço mais recente já informado, o preço não muda e a mensagem diz isso (C24).
 
 ## Fluxo 5: Registrar uma despesa
 

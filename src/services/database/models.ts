@@ -39,7 +39,7 @@ export type AppConfig = {
   fuelPriceCents: Cents;
   platforms: Platform[];
   fixedMonthlyCostCents: Cents;
-  plannedDaysPerMonth: number | null; // null = não informado; o cálculo usa 26 (C7)
+  plannedDaysPerMonth: number | null; // null = não informado; o cálculo usa o padrão (C7)
   monthlyGoalCents: Cents | null;
   onboardingCompleted: boolean;
   createdAt: LocalDateTime;
@@ -92,5 +92,8 @@ export type Expense = {
   description: string | null;
   createdAt: LocalDateTime;
 };
+
+// docs/06, o mesmo limite do CHECK da migração 001.
+export const MAX_DESCRIPTION_LENGTH = 100;
 
 export type ExpenseInput = Omit<Expense, 'id' | 'createdAt'>;

@@ -1,7 +1,7 @@
 import type { Expense, Refuel, Shift } from '../../../services/database/models';
 import { dayDetailView, expenseRow, refuelRow, shiftRow } from '../dayDetailRules';
 
-const settings = { fixedMonthlyCostCents: 0, plannedDaysPerMonth: null };
+const settings = { fixedMonthlyCostCents: 0, plannedDaysPerMonth: null, fuelType: 'gasolina' as const };
 
 const baseShift: Shift = {
   id: 's1',
@@ -96,8 +96,14 @@ describe('expenseRow e refuelRow', () => {
     });
   });
 
+  it('abastecimento de GNV em m³', () => {
+    expect(refuelRow(refuel, 'm³').subtitle).toBe('31,80 m³');
+    const view = dayDetailView([], [], [refuel], { ...settings, fuelType: 'gnv' });
+    expect(view.refuels[0].subtitle).toBe('31,80 m³');
+  });
+
   it('abastecimento com litros', () => {
-    expect(refuelRow(refuel)).toEqual({
+    expect(refuelRow(refuel, 'l')).toEqual({
       key: 'r1',
       title: 'Abastecimento',
       subtitle: '31,80 l',

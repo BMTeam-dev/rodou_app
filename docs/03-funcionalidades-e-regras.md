@@ -62,7 +62,7 @@ Regras gerais (valem para todo o app):
 **Por que existe:** mantém o preço do combustível atualizado sem esforço do usuário.
 
 - Campos: data, valor pago (R$), quantidade (litros ou m³), km do odômetro (opcional).
-- Ao salvar: `preco_combustivel = valor_pago / quantidade`, que atualiza a configuração do veículo.
+- Ao salvar: `preco_combustivel = valor_pago / quantidade`, que atualiza a configuração do veículo, se não houver um preço mais recente: outro abastecimento ou um turno ao vivo num dia posterior (C24).
 - **O valor do abastecimento NÃO entra como despesa no lucro** (C10). O combustível já é contado pelo km rodado (F2.3). Isso evita contar duas vezes e evita que "dia de abastecer" pareça dia de prejuízo.
 - Editar ou excluir um abastecimento **não muda** o preço do combustível (C12).
 

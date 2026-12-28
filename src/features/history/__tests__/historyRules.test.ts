@@ -3,6 +3,7 @@ import {
   canGoForward,
   currentPeriod,
   dayRows,
+  followToday,
   offsetPeriod,
   periodIndicators,
   periodLabel,
@@ -125,5 +126,21 @@ describe('dayRows', () => {
       { date: '2026-12-17', label: 'Qui, 17/12', netProfitCents: 0, detail: 'Só abastecimento' },
       { date: '2026-12-14', label: 'Seg, 14/12', netProfitCents: 24000, detail: '8 h' },
     ]);
+  });
+});
+
+describe('followToday', () => {
+  const lastWeek = { from: '2026-12-14', to: '2026-12-20' };
+
+  it('na virada, quem estava na semana ou no mês atual passa para o novo', () => {
+    expect(followToday('week', lastWeek, '2026-12-20', '2026-12-21')).toEqual({ from: '2026-12-21', to: '2026-12-27' });
+    const december = currentPeriod('month', '2026-12-31');
+    expect(followToday('month', december, '2026-12-31', '2027-01-01').from).toBe('2027-01-01');
+  });
+
+  it('sem virada, ou num período antigo, devolve o mesmo objeto', () => {
+    expect(followToday('week', lastWeek, '2026-12-19', '2026-12-20')).toBe(lastWeek);
+    const older = { from: '2026-12-07', to: '2026-12-13' };
+    expect(followToday('week', older, '2026-12-20', '2026-12-21')).toBe(older);
   });
 });

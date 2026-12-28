@@ -1,7 +1,7 @@
 import type { Cents } from '../../shared/money';
 import { toLocalIsoDate, toLocalIsoDateTime } from '../../shared/localDateTime';
 import { RecordError } from './errors';
-import type { LocalDate, Platform, PlatformEarning, Shift, ShiftEntryType } from './models';
+import type { LocalDate, LocalDateTime, Platform, PlatformEarning, Shift, ShiftEntryType } from './models';
 import type { DatabaseConnection, SqlExecutor, SqlRow } from './types';
 import { assertEarnings } from './validation';
 
@@ -36,10 +36,13 @@ export type QuickShiftInput = FuelSnapshot &
 
 // Edição (RG5). O snapshot de preço e consumo não muda: ao editar o km, o
 // custo é recalculado com o snapshot do próprio turno (F2.3).
-export type UpdateOpenShiftInput = Pick<StartShiftInput, 'startedAt' | 'startKm'>;
+//
+// Um horário em texto é gravado como veio, com o fuso em que foi registrado:
+// convertê-lo para o fuso do aparelho poderia mudar o dia do turno (RG3).
+export type UpdateOpenShiftInput = { startedAt: Date | LocalDateTime; startKm: number };
 export type UpdateClosedLiveShiftInput = FuelCost & {
-  startedAt: Date;
-  endedAt: Date;
+  startedAt: Date | LocalDateTime;
+  endedAt: Date | LocalDateTime;
   startKm: number;
   endKm: number;
   earnings: PlatformEarning[];
@@ -66,13 +69,16 @@ function toShift(row: SqlRow, earnings: PlatformEarning[]): Shift {
   };
 }
 
+const toText = (time: Date | LocalDateTime): LocalDateTime =>
+  typeof time === 'string' ? time : toLocalIsoDateTime(time);
+
 const isOpen = (row: SqlRow) => row.tipo_registro === 'ao_vivo' && row.fim === null;
 
 // Minutos inteiros entre início e fim; os segundos que sobram são descartados.
-const minutesBetween = (start: string | Date, end: Date) =>
+const minutesBetween = (start: LocalDateTime, end: Date) =>
   Math.floor((end.getTime() - new Date(start).getTime()) / 60000);
 
-function assertLiveTimes(startedAt: Date | string, endedAt: Date) {
+function assertLiveTimes(startedAt: LocalDateTime, endedAt: Date) {
   if (endedAt.getTime() < new Date(startedAt).getTime()) {
     throw new RecordError('END_BEFORE_START');
   }
@@ -275,14 +281,15 @@ export function createShiftRepository(db: DatabaseConnection, now: () => Date = 
 
     // Corrige início e km inicial de um turno ainda em andamento.
     async updateOpen(id: string, input: UpdateOpenShiftInput): Promise<Shift> {
+      const startedAt = toText(input.startedAt);
       return db.transaction(async tx => {
         const row = await findRow(tx, id);
         if (!isOpen(row)) {
           throw new RecordError('SHIFT_NOT_OPEN');
         }
         await tx.execute('UPDATE turno SET data = ?, inicio = ?, km_inicial = ?, atualizado_em = ? WHERE id = ?', [
-          toLocalIsoDate(input.startedAt),
-          toLocalIsoDateTime(input.startedAt),
+          startedAt.slice(0, 10),
+          startedAt,
           input.startKm,
           timestamp(),
           id,
@@ -292,7 +299,9 @@ export function createShiftRepository(db: DatabaseConnection, now: () => Date = 
     },
 
     async updateClosedLive(id: string, input: UpdateClosedLiveShiftInput): Promise<Shift> {
-      assertLiveTimes(input.startedAt, input.endedAt);
+      const startedAt = toText(input.startedAt);
+      const endedAt = toText(input.endedAt);
+      assertLiveTimes(startedAt, new Date(endedAt));
       assertKm(input.startKm, input.endKm);
       assertEarnings(input.earnings);
       return db.transaction(async tx => {
@@ -309,12 +318,12 @@ export function createShiftRepository(db: DatabaseConnection, now: () => Date = 
              km_rodados = ?, custo_combustivel_centavos = ?, atualizado_em = ?
            WHERE id = ?`,
           [
-            toLocalIsoDate(input.startedAt),
-            toLocalIsoDateTime(input.startedAt),
-            toLocalIsoDateTime(input.endedAt),
+            startedAt.slice(0, 10),
+            startedAt,
+            endedAt,
             input.startKm,
             input.endKm,
-            minutesBetween(input.startedAt, input.endedAt),
+            minutesBetween(startedAt, new Date(endedAt)),
             input.endKm - input.startKm,
             input.fuelCostCents,
             timestamp(),

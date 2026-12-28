@@ -166,6 +166,12 @@ describe('validateQuickShift (F2.2)', () => {
     expect(validateQuickShift({ ...valid, date: '2026-12-20' }, '2026-12-20')).toEqual({});
   });
 
+  it('horas ou minutos inválidos bloqueiam, em vez de contar como zero', () => {
+    const form = { ...valid, hours: 'invalid' as const, minutes: 30 };
+    expect(validateQuickShift(form, '2026-12-20').duration).toMatch('números inteiros');
+    expect(quickDurationMinutes(form)).toBe(0);
+  });
+
   it('duração maior que zero', () => {
     expect(
       validateQuickShift({ ...valid, hours: null, minutes: null }, '2026-12-20').duration,

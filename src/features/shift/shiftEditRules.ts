@@ -11,8 +11,8 @@ import type {
   UpdateQuickShiftInput,
 } from '../../services/database/shiftRepository';
 import { addDays } from '../../shared/calendar';
-import { atLocalTime, formatClock } from '../../shared/clockTime';
-import { toLocalIsoDate, type LocalDate } from '../../shared/localDateTime';
+import { atLocalTime, clockOf, formatMinutesOfDay, parseClockTime } from '../../shared/clockTime';
+import { toLocalIsoDateTime, type LocalDate, type LocalDateTime } from '../../shared/localDateTime';
 import type { Cents } from '../../shared/money';
 import { toEarnings } from './shiftRules';
 
@@ -81,15 +81,51 @@ export type LiveShiftForm = {
 
 export type LiveShiftErrors = Partial<Record<'startTime' | 'startKm' | 'endTime' | 'endKm', string>>;
 
-const instant = (day: LocalDate | null, minutes: number | null) =>
-  day && minutes !== null ? atLocalTime(day, minutes) : null;
+type SavedTimes = Pick<Shift, 'startedAt' | 'endedAt'>;
+
+const dayOf = (dateTime: LocalDateTime): LocalDate => dateTime.slice(0, 10);
+const minutesOf = (dateTime: LocalDateTime) => parseClockTime(clockOf(dateTime));
+
+const isUnchanged = (day: LocalDate | null, minutes: number | null, saved: LocalDateTime | null | undefined) =>
+  !!saved && day === dayOf(saved) && minutes === minutesOf(saved);
+
+// O horário do formulário, pronto para gravar. O campo só tem hora e minuto:
+// - se a pessoa não mexeu, vale o que está gravado, com os segundos (senão
+//   corrigir um ganho mudaria a duração);
+// - se o turno é de outro fuso, a hora digitada é a de lá (RG3: o dia é o da
+//   data local do início).
+function resolveTime(
+  day: LocalDate | null,
+  minutes: number | null,
+  saved: LocalDateTime | null | undefined,
+): Date | LocalDateTime | null {
+  if (!day || minutes === null) {
+    return null;
+  }
+  if (saved && isUnchanged(day, minutes, saved)) {
+    return saved;
+  }
+  const local = atLocalTime(day, minutes);
+  const sameZone = !saved || toLocalIsoDateTime(new Date(saved)) === saved;
+  return sameZone ? local : `${day}T${formatMinutesOfDay(minutes)}:00${saved.slice(19)}`;
+}
+
+const instant = (...args: Parameters<typeof resolveTime>): Date | null => {
+  const time = resolveTime(...args);
+  return time === null ? null : new Date(time);
+};
 
 // Turno em andamento: só início e km inicial (o fim ainda não existe).
 // Encerrado: as regras de F2.1, com fim depois do início e km final ≥
 // inicial. Nada no futuro.
-export function validateLiveShift(form: LiveShiftForm, isOpen: boolean, now: Date): LiveShiftErrors {
+export function validateLiveShift(
+  form: LiveShiftForm,
+  isOpen: boolean,
+  now: Date,
+  saved?: SavedTimes,
+): LiveShiftErrors {
   const errors: LiveShiftErrors = {};
-  const startedAt = instant(form.startDay, form.startMinutes);
+  const startedAt = instant(form.startDay, form.startMinutes, saved?.startedAt);
   if (!startedAt) {
     errors.startTime = form.startDay ? 'Informe a hora de início.' : 'Escolha o dia.';
   } else if (startedAt.getTime() > now.getTime()) {
@@ -102,13 +138,17 @@ export function validateLiveShift(form: LiveShiftForm, isOpen: boolean, now: Dat
     return errors;
   }
 
-  const endedAt = instant(form.endDay, form.endMinutes);
+  const endedAt = instant(form.endDay, form.endMinutes, saved?.endedAt);
+  // Um turno gravado com menos de um minuto continua editável.
+  const sameTimes =
+    isUnchanged(form.startDay, form.startMinutes, saved?.startedAt) &&
+    isUnchanged(form.endDay, form.endMinutes, saved?.endedAt);
   if (!endedAt) {
     errors.endTime = 'Informe a hora em que você parou.';
   } else if (endedAt.getTime() > now.getTime()) {
     errors.endTime = 'O fim não pode ser depois de agora.';
-  } else if (startedAt && endedAt.getTime() <= startedAt.getTime()) {
-    errors.endTime = `O fim precisa ser depois do início (${formatClock(startedAt)}).`;
+  } else if (!sameTimes && startedAt && form.startMinutes !== null && endedAt.getTime() <= startedAt.getTime()) {
+    errors.endTime = `O fim precisa ser depois do início (${formatMinutesOfDay(form.startMinutes)}).`;
   }
   if (form.endKm === null) {
     errors.endKm = 'Informe o km do painel.';
@@ -127,8 +167,8 @@ export function endDayOptions(startDay: LocalDate, savedEndDay: LocalDate | null
 }
 
 // Só chamar com o formulário já validado.
-export function buildOpenUpdate(form: LiveShiftForm): UpdateOpenShiftInput {
-  const startedAt = instant(form.startDay, form.startMinutes);
+export function buildOpenUpdate(form: LiveShiftForm, saved?: SavedTimes): UpdateOpenShiftInput {
+  const startedAt = resolveTime(form.startDay, form.startMinutes, saved?.startedAt);
   if (!startedAt || form.startKm === null) {
     throw new Error('Turno em andamento incompleto');
   }
@@ -137,14 +177,14 @@ export function buildOpenUpdate(form: LiveShiftForm): UpdateOpenShiftInput {
 
 // Só chamar com o formulário já validado.
 export function buildClosedLiveUpdate(params: {
-  shift: Pick<Shift, 'fuelPriceSnapshotCents' | 'consumptionSnapshotTenths'>;
+  shift: Pick<Shift, 'fuelPriceSnapshotCents' | 'consumptionSnapshotTenths'> & Partial<SavedTimes>;
   form: LiveShiftForm;
   platforms: readonly Platform[];
   amounts: Amounts;
 }): UpdateClosedLiveShiftInput {
   const { shift, form, platforms, amounts } = params;
-  const startedAt = instant(form.startDay, form.startMinutes);
-  const endedAt = instant(form.endDay, form.endMinutes);
+  const startedAt = resolveTime(form.startDay, form.startMinutes, shift.startedAt);
+  const endedAt = resolveTime(form.endDay, form.endMinutes, shift.endedAt);
   if (!startedAt || !endedAt || form.startKm === null || form.endKm === null) {
     throw new Error('Turno encerrado incompleto');
   }
@@ -158,15 +198,11 @@ export function buildClosedLiveUpdate(params: {
   };
 }
 
-// Formulário preenchido com o turno gravado.
+// Formulário preenchido com o turno gravado, na hora local do registro (não
+// na do fuso atual do aparelho).
 export function liveShiftFormFrom(shift: Pick<Shift, 'startedAt' | 'endedAt' | 'startKm' | 'endKm'>): LiveShiftForm {
-  const split = (value: string | null) => {
-    if (!value) {
-      return { day: null, minutes: null };
-    }
-    const date = new Date(value);
-    return { day: toLocalIsoDate(date), minutes: date.getHours() * 60 + date.getMinutes() };
-  };
+  const split = (value: LocalDateTime | null) =>
+    value ? { day: dayOf(value), minutes: minutesOf(value) } : { day: null, minutes: null };
   const start = split(shift.startedAt);
   const end = split(shift.endedAt);
   return {

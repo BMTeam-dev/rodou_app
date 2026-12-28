@@ -19,6 +19,19 @@ export function offsetPeriod(kind: PeriodKind, range: DateRange, steps: number):
   return kind === 'week' ? offsetWeek(range, steps) : offsetMonth(range, steps);
 }
 
+// Quem estava no período atual continua nele quando o dia vira (a aba fica
+// montada por dias). Quem navegou para um período antigo fica onde está.
+export function followToday(
+  kind: PeriodKind,
+  range: DateRange,
+  previousToday: LocalDate,
+  todayDate: LocalDate,
+): DateRange {
+  const wasCurrent = range.from === currentPeriod(kind, previousToday).from;
+  const next = currentPeriod(kind, todayDate);
+  return wasCurrent && next.from !== range.from ? next : range;
+}
+
 // O período atual é o último: não há o que ver no futuro. Para trás, sem
 // limite (F6: o MVP guarda tudo).
 export function canGoForward(range: DateRange, todayDate: LocalDate): boolean {
