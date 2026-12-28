@@ -37,6 +37,10 @@ export const ShiftActions = styled.View`
   gap: 8px;
 `;
 
+export const DebugFields = styled.View`
+  gap: 12px;
+`;
+
 export const IndicatorGrid = styled.View`
   flex-direction: row;
   flex-wrap: wrap;

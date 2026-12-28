@@ -1,4 +1,11 @@
-import { openShiftSince, pendingProfitMessage, perHourIndicator, todayIndicators, todayView } from '../todayRules';
+import {
+  openShiftSince,
+  pendingProfitMessage,
+  perHourIndicator,
+  startedAtFor,
+  todayIndicators,
+  todayView,
+} from '../todayRules';
 
 const noFixedCost = { fixedMonthlyCostCents: 0, plannedDaysPerMonth: null };
 const fixedCost = { fixedMonthlyCostCents: 85000, plannedDaysPerMonth: 26 };
@@ -116,5 +123,12 @@ describe('openShiftSince', () => {
 
   it('com o dia para turno que começou antes', () => {
     expect(openShiftSince(new Date(2026, 11, 20, 22, 0), '2026-12-21')).toBe('desde Dom, 20/12 às 22:00');
+  });
+});
+
+describe('startedAtFor (debug)', () => {
+  it('recua o início, inclusive para o dia anterior', () => {
+    expect(startedAtFor(new Date(2026, 11, 28, 12, 0), 150)).toEqual(new Date(2026, 11, 28, 9, 30));
+    expect(startedAtFor(new Date(2026, 11, 28, 2, 0), 480)).toEqual(new Date(2026, 11, 27, 18, 0));
   });
 });

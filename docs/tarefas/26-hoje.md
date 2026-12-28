@@ -33,9 +33,10 @@ aprovada como **C13** (turno em andamento já desconta o custo fixo).
 
 ## Observação
 
-Ao salvar a edição de um turno (tarefa 24), o início perde os segundos
-(15:13:27 vira 15:13:00), porque o campo de hora só tem minutos. A
-duração continua em minutos inteiros, então nenhum cálculo muda.
+Só em desenvolvimento (`__DEV__`), o card do turno em andamento tem o botão
+"Simular duração (debug)": a pessoa informa há quanto tempo o turno começou e
+o início é recuado no banco (`updateOpen`). Serve para testar o ganho por hora
+sem esperar. Num build de release o botão não aparece.
 
 ## Como foi verificado
 

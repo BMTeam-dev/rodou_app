@@ -7,6 +7,7 @@ import { ProfitCard } from '../../shared/components/ProfitCard';
 import { formatDayLabel } from '../../shared/clockTime';
 import { AddRecordButton } from '../records/AddRecordButton';
 import { PrimaryButton, SecondaryButton } from '../../shared/components/Buttons';
+import { DebugShiftDuration } from './DebugShiftDuration';
 import {
   Body,
   CardLinks,
@@ -89,6 +90,7 @@ function TodayScreen({ navigation }: TodayProps) {
                 Corrigir
               </SecondaryButton>
             </ShiftActions>
+            {__DEV__ && <DebugShiftDuration shift={openShift} onChanged={reload} />}
           </ShiftCard>
         ) : (
           <PrimaryButton onPress={startShift}>

@@ -69,3 +69,8 @@ export function openShiftSince(startedAt: Date, todayDate: LocalDate): string {
     ? `desde ${formatClock(startedAt)}`
     : `desde ${formatDayLabel(startDay)} às ${formatClock(startedAt)}`;
 }
+
+// Início de um turno que já dura `elapsedMinutes` (botão de debug de Hoje).
+export function startedAtFor(now: Date, elapsedMinutes: number): Date {
+  return new Date(now.getTime() - elapsedMinutes * 60000);
+}
